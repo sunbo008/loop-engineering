@@ -1,0 +1,265 @@
+{
+  "nodes": [
+    {
+      "id": "document:examples/codex/changelog-drafter.md",
+      "type": "document",
+      "name": "changelog-drafter.md",
+      "filePath": "examples/codex/changelog-drafter.md",
+      "summary": "Codex 应用下的 Changelog Drafter 自动化示例，描述每日扫描变更、起草发布说明并更新状态文件的 L1 流程，合并前需人工审核。",
+      "tags": ["documentation", "codex", "changelog-drafter", "automation", "pattern-example"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:examples/codex/ci-sweeper.md",
+      "type": "document",
+      "name": "ci-sweeper.md",
+      "filePath": "examples/codex/ci-sweeper.md",
+      "summary": "Codex 15 分钟定时 CI Sweeper 示例，说明如何用 ci-triage 技能诊断失败检查、在隔离 checkout 中尝试最小修复，并在同一根因失败三次后停止。",
+      "tags": ["documentation", "codex", "ci-sweeper", "automation", "pattern-example"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:examples/codex/daily-triage.md",
+      "type": "document",
+      "name": "daily-triage.md",
+      "filePath": "examples/codex/daily-triage.md",
+      "summary": "Codex Automations 标签页配置 Daily Triage 的完整指南，涵盖调度设置、loop-triage 提示词、技能安装、L2 修复阶段及 Triage Inbox 审阅流程。",
+      "tags": ["documentation", "codex", "daily-triage", "loop-triage", "automation"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:examples/codex/dependency-sweeper.md",
+      "type": "document",
+      "name": "dependency-sweeper.md",
+      "filePath": "examples/codex/dependency-sweeper.md",
+      "summary": "Codex 6 小时 Dependency Sweeper 自动化示例，说明扫描锁文件与安全公告、仅补丁级修复及主版本升级需人工审批的流程。",
+      "tags": ["documentation", "codex", "dependency-sweeper", "automation", "pattern-example"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:examples/codex/issue-triage.md",
+      "type": "document",
+      "name": "issue-triage.md",
+      "filePath": "examples/codex/issue-triage.md",
+      "summary": "Codex Issue Triage 低风险的 Issue 队列健康循环指南，包含 L1 仅报告提示词、状态 schema、L2 白名单自动标签及与 Daily Triage 的配对说明。",
+      "tags": ["documentation", "codex", "issue-triage", "automation", "pattern-example"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:examples/codex/post-merge-cleanup.md",
+      "type": "document",
+      "name": "post-merge-cleanup.md",
+      "filePath": "examples/codex/post-merge-cleanup.md",
+      "summary": "Codex 每日 Post-Merge Cleanup 自动化示例，描述 post-merge-scan 扫描近期合并、更新状态文件及可选 docs/lint 最小修复的步骤。",
+      "tags": ["documentation", "codex", "post-merge-cleanup", "automation", "pattern-example"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:examples/codex/pr-babysitter.md",
+      "type": "document",
+      "name": "pr-babysitter.md",
+      "filePath": "examples/codex/pr-babysitter.md",
+      "summary": "Codex PR Babysitter 自动化配置指南，定义 pr-review-triage 提示模板、verifier 子代理 TOML 结构及通过 GitHub MCP 连接器操作 PR 的方式。",
+      "tags": ["documentation", "codex", "pr-babysitter", "automation", "pattern-example"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:examples/codex/changelog-drafter.md",
+      "target": "document:examples/grok/changelog-drafter.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/changelog-drafter.md",
+      "target": "document:patterns/changelog-drafter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/changelog-drafter.md",
+      "target": "document:starters/changelog-drafter/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/ci-sweeper.md",
+      "target": "document:patterns/ci-sweeper.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/ci-sweeper.md",
+      "target": "document:starters/ci-sweeper/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/daily-triage.md",
+      "target": "document:patterns/daily-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/daily-triage.md",
+      "target": "file:templates/SKILL.md.loop-triage",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/daily-triage.md",
+      "target": "document:skills/loop-triage/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/daily-triage.md",
+      "target": "document:starters/minimal-loop-codex/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/daily-triage.md",
+      "target": "document:examples/claude-code/daily-triage.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/daily-triage.md",
+      "target": "document:examples/grok/daily-triage.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/dependency-sweeper.md",
+      "target": "document:patterns/dependency-sweeper.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/dependency-sweeper.md",
+      "target": "document:starters/dependency-sweeper/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/issue-triage.md",
+      "target": "document:patterns/issue-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/issue-triage.md",
+      "target": "document:examples/codex/daily-triage.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/issue-triage.md",
+      "target": "document:docs/primitives-matrix.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/issue-triage.md",
+      "target": "file:templates/SKILL.md.issue-triage",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/issue-triage.md",
+      "target": "document:tools/loop-init/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/issue-triage.md",
+      "target": "document:examples/claude-code/issue-triage.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/post-merge-cleanup.md",
+      "target": "document:patterns/post-merge-cleanup.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/post-merge-cleanup.md",
+      "target": "document:starters/post-merge-cleanup/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/post-merge-cleanup.md",
+      "target": "document:skills/minimal-fix/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/pr-babysitter.md",
+      "target": "document:patterns/pr-babysitter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/pr-babysitter.md",
+      "target": "document:starters/pr-babysitter/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/pr-babysitter.md",
+      "target": "file:templates/SKILL.md.verifier",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/pr-babysitter.md",
+      "target": "document:skills/minimal-fix/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/pr-babysitter.md",
+      "target": "document:examples/mcp/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/codex/pr-babysitter.md",
+      "target": "document:examples/claude-code/pr-babysitter.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

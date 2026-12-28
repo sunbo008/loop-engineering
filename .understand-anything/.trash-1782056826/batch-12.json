@@ -1,0 +1,482 @@
+{
+  "nodes": [
+    {
+      "id": "document:patterns/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "patterns/README.md",
+      "summary": "Loop 模式目录入口，汇总 7 种可复用 loop 模式的调度频率、风险等级与文档链接，并说明如何通过 loop-init 脚手架、starters 与 loop-audit 审计来选用和扩展模式。",
+      "tags": ["documentation", "patterns", "entry-point", "registry"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:patterns/changelog-drafter.md",
+      "type": "document",
+      "name": "changelog-drafter.md",
+      "filePath": "patterns/changelog-drafter.md",
+      "summary": "Changelog Drafter 模式规范：扫描已合并 PR 与提交，按类别起草发布说明或 CHANGELOG 条目，L1 报告模式下由人工审核后发布，适用于低风险的离峰或 sprint 结束场景。",
+      "tags": ["documentation", "patterns", "changelog", "release-notes"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:patterns/ci-sweeper.md",
+      "type": "document",
+      "name": "ci-sweeper.md",
+      "filePath": "patterns/ci-sweeper.md",
+      "summary": "CI Sweeper 模式规范：快速响应 main 或活跃分支上的 CI 失败，进行诊断、最小修复与升级上报；推荐 5–15 分钟高频调度，L2 模式，Token 成本极高且需 early-exit。",
+      "tags": ["documentation", "patterns", "ci", "high-frequency"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:patterns/daily-triage.md",
+      "type": "document",
+      "name": "daily-triage.md",
+      "filePath": "patterns/daily-triage.md",
+      "summary": "Daily Triage 模式规范：每日（或每 2 小时）扫描 CI、Issue、PR 与聊天，生成优先级行动清单；推荐 L1 仅报告模式运行 1–2 周后再启用 minimal-fix 自动修复。",
+      "tags": ["documentation", "patterns", "triage", "low-risk"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:patterns/dependency-sweeper.md",
+      "type": "document",
+      "name": "dependency-sweeper.md",
+      "filePath": "patterns/dependency-sweeper.md",
+      "summary": "Dependency Sweeper 模式规范：发现过时或存在漏洞的依赖，在隔离 worktree 中应用最小安全更新并验证；主版本升级、高危 CVE 与 denylist 包须人工门禁，L2 模式。",
+      "tags": ["documentation", "patterns", "dependencies", "security"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:patterns/issue-triage.md",
+      "type": "document",
+      "name": "issue-triage.md",
+      "filePath": "patterns/issue-triage.md",
+      "summary": "Issue Triage 模式规范：持续发现、去重、优先级排序与标签化 incoming Issue 与讨论，维护干净的可执行队列；极低风险，可与 Daily Triage 配对作为常驻 companion loop。",
+      "tags": ["documentation", "patterns", "issue-triage", "low-risk"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:patterns/post-merge-cleanup.md",
+      "type": "document",
+      "name": "post-merge-cleanup.md",
+      "filePath": "patterns/post-merge-cleanup.md",
+      "summary": "Post-Merge Cleanup 模式规范：合并到 main 后扫描后续技术债、TODO、废弃 feature flag 与文档缺口；低优先级（1d–6h 调度），L1 模式，不阻塞合并本身。",
+      "complexity": "moderate",
+      "tags": ["documentation", "patterns", "tech-debt", "post-merge"]
+    },
+    {
+      "id": "document:patterns/pr-babysitter.md",
+      "type": "document",
+      "name": "pr-babysitter.md",
+      "filePath": "patterns/pr-babysitter.md",
+      "summary": "PR Babysitter 模式规范：在 5–15 分钟周期内监护 PR 的 review、CI、rebase 与 merge 流程，减少人工跟催时间；中等风险，L1 起步，安全/支付/认证变更须人工门禁。",
+      "tags": ["documentation", "patterns", "pull-request", "medium-risk"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:patterns/registry.schema.json",
+      "type": "config",
+      "name": "registry.schema.json",
+      "filePath": "patterns/registry.schema.json",
+      "summary": "模式注册表的 JSON Schema 定义，约束 registry.yaml 中每条 pattern 的必填字段（id、goal、cadence、risk、tools、skills、phases、human_gates、cost 等）及枚举值与格式正则。",
+      "tags": ["configuration", "json-schema", "validation", "patterns"],
+      "complexity": "moderate",
+      "languageNotes": "Draft 2020-12 JSON Schema，cadence 字段使用 m/h/d 时间单位正则，tools 枚举涵盖 grok、claude-code、codex、github-actions 等。"
+    },
+    {
+      "id": "config:patterns/registry.yaml",
+      "type": "config",
+      "name": "registry.yaml",
+      "filePath": "patterns/registry.yaml",
+      "summary": "7 种 loop 模式的机器可读注册表，为 loop-audit、loop-cost、文档站点与 loop-init 提供统一的元数据索引，包含调度频率、风险、技能、阶段、人工门禁、starter 路径与 Token 成本估算。",
+      "tags": ["configuration", "registry", "patterns", "cost-metadata"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:patterns/README.md",
+      "target": "document:patterns/pr-babysitter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/README.md",
+      "target": "document:patterns/daily-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/README.md",
+      "target": "document:patterns/issue-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/README.md",
+      "target": "document:patterns/ci-sweeper.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/README.md",
+      "target": "document:patterns/post-merge-cleanup.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/README.md",
+      "target": "document:patterns/dependency-sweeper.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/README.md",
+      "target": "document:patterns/changelog-drafter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/README.md",
+      "target": "config:patterns/registry.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/README.md",
+      "target": "document:docs/pattern-picker.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/README.md",
+      "target": "document:CONTRIBUTING.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/README.md",
+      "target": "document:templates/pattern-template.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/README.md",
+      "target": "file:tools/loop-init/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/README.md",
+      "target": "file:tools/loop-audit/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:patterns/registry.schema.json",
+      "target": "config:patterns/registry.yaml",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "config:patterns/registry.schema.json",
+      "target": "file:scripts/validate-registry.mjs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:patterns/registry.yaml",
+      "target": "document:patterns/pr-babysitter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:patterns/registry.yaml",
+      "target": "document:patterns/daily-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:patterns/registry.yaml",
+      "target": "document:patterns/ci-sweeper.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:patterns/registry.yaml",
+      "target": "document:patterns/post-merge-cleanup.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:patterns/registry.yaml",
+      "target": "document:patterns/dependency-sweeper.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:patterns/registry.yaml",
+      "target": "document:patterns/changelog-drafter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:patterns/registry.yaml",
+      "target": "document:patterns/issue-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:patterns/registry.yaml",
+      "target": "document:starters/pr-babysitter/README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:patterns/registry.yaml",
+      "target": "document:starters/minimal-loop/README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:patterns/registry.yaml",
+      "target": "document:starters/ci-sweeper/README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:patterns/registry.yaml",
+      "target": "document:starters/post-merge-cleanup/README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:patterns/registry.yaml",
+      "target": "document:starters/dependency-sweeper/README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:patterns/registry.yaml",
+      "target": "document:starters/changelog-drafter/README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:patterns/registry.yaml",
+      "target": "file:tools/loop-audit/src/auditor.ts",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:patterns/registry.yaml",
+      "target": "file:tools/loop-cost/src/cli.ts",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:patterns/registry.yaml",
+      "target": "file:tools/loop-init/src/cli.ts",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:patterns/registry.yaml",
+      "target": "file:scripts/validate-registry.mjs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:patterns/registry.yaml",
+      "target": "pipeline:.github/workflows/validate-patterns.yml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/daily-triage.md",
+      "target": "file:templates/SKILL.md.loop-triage",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/daily-triage.md",
+      "target": "config:examples/github-actions/daily-triage.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/daily-triage.md",
+      "target": "document:docs/operating-loops.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/daily-triage.md",
+      "target": "file:tools/loop-cost/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/ci-sweeper.md",
+      "target": "config:examples/github-actions/ci-sweeper.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/ci-sweeper.md",
+      "target": "file:tools/loop-cost/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/ci-sweeper.md",
+      "target": "document:stories/why-we-killed-ci-sweeper.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/pr-babysitter.md",
+      "target": "file:tools/loop-cost/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/pr-babysitter.md",
+      "target": "document:stories/pr-babysitter-week-one.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/changelog-drafter.md",
+      "target": "config:examples/github-actions/changelog-drafter.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/changelog-drafter.md",
+      "target": "file:tools/loop-cost/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/changelog-drafter.md",
+      "target": "document:stories/changelog-drafter-week-one.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/dependency-sweeper.md",
+      "target": "config:examples/github-actions/dependency-sweeper.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/dependency-sweeper.md",
+      "target": "file:tools/loop-cost/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/dependency-sweeper.md",
+      "target": "document:stories/dependency-sweeper-week-one.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/post-merge-cleanup.md",
+      "target": "config:examples/github-actions/post-merge-cleanup.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/post-merge-cleanup.md",
+      "target": "file:tools/loop-cost/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/post-merge-cleanup.md",
+      "target": "document:stories/post-merge-cleanup-honest-win.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/issue-triage.md",
+      "target": "config:examples/github-actions/issue-triage.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/issue-triage.md",
+      "target": "document:patterns/daily-triage.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/daily-triage.md",
+      "target": "document:patterns/issue-triage.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:patterns/daily-triage.md",
+      "target": "document:stories/daily-triage-report-only.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

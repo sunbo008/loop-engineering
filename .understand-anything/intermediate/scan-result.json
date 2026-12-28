@@ -1,0 +1,1534 @@
+{
+  "name": "loop-engineering",
+  "description": "Loop engineering 是面向 AI 编码 agent（Grok、Claude Code、Codex、Cursor 等）的模式库与工具集：提供 7 个生产级 loop 模式、可克隆的 starter kit，以及 loop-audit、loop-init、loop-cost 三个 CLI 工具，用于审计 loop 就绪度、脚手架初始化与 token 成本估算。 Note: 本项目包含超过 100 个源文件；如需更快分析，可考虑将范围限定到子目录（如 tools/ 或 patterns/）。",
+  "languages": [
+    "css",
+    "example",
+    "html",
+    "issue-triage",
+    "javascript",
+    "json",
+    "loop-budget",
+    "loop-triage",
+    "markdown",
+    "minimal-fix",
+    "shell",
+    "template",
+    "toml",
+    "typescript",
+    "unknown",
+    "verifier",
+    "yaml"
+  ],
+  "frameworks": [
+    "ajv",
+    "GitHub Actions",
+    "TypeScript",
+    "yaml"
+  ],
+  "files": [
+    {
+      "path": "_config.yml",
+      "language": "yaml",
+      "sizeLines": 21,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "language": "yaml",
+      "sizeLines": 19,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".github/FUNDING.yml",
+      "language": "yaml",
+      "sizeLines": 1,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug-report.md",
+      "language": "markdown",
+      "sizeLines": 27,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "language": "yaml",
+      "sizeLines": 25,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/pattern-request.md",
+      "language": "markdown",
+      "sizeLines": 27,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/share-story.md",
+      "language": "markdown",
+      "sizeLines": 25,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "language": "markdown",
+      "sizeLines": 27,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".github/ruleset-main-protection.json",
+      "language": "json",
+      "sizeLines": 36,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".github/workflows/audit.yml",
+      "language": "yaml",
+      "sizeLines": 59,
+      "fileCategory": "infra"
+    },
+    {
+      "path": ".github/workflows/changelog-drafter.yml",
+      "language": "yaml",
+      "sizeLines": 85,
+      "fileCategory": "infra"
+    },
+    {
+      "path": ".github/workflows/daily-triage.yml",
+      "language": "yaml",
+      "sizeLines": 227,
+      "fileCategory": "infra"
+    },
+    {
+      "path": ".github/workflows/release-loop-audit.yml",
+      "language": "yaml",
+      "sizeLines": 38,
+      "fileCategory": "infra"
+    },
+    {
+      "path": ".github/workflows/release-loop-cost.yml",
+      "language": "yaml",
+      "sizeLines": 38,
+      "fileCategory": "infra"
+    },
+    {
+      "path": ".github/workflows/release-loop-init.yml",
+      "language": "yaml",
+      "sizeLines": 32,
+      "fileCategory": "infra"
+    },
+    {
+      "path": ".github/workflows/validate-patterns.yml",
+      "language": "yaml",
+      "sizeLines": 19,
+      "fileCategory": "infra"
+    },
+    {
+      "path": ".understand-anything/.understandignore",
+      "language": "unknown",
+      "sizeLines": 64,
+      "fileCategory": "code"
+    },
+    {
+      "path": ".understand-anything/config.json",
+      "language": "json",
+      "sizeLines": 1,
+      "fileCategory": "config"
+    },
+    {
+      "path": "AGENTS.md",
+      "language": "markdown",
+      "sizeLines": 38,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "CODEOWNERS",
+      "language": "unknown",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "language": "markdown",
+      "sizeLines": 59,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/_config.yml",
+      "language": "yaml",
+      "sizeLines": 10,
+      "fileCategory": "config"
+    },
+    {
+      "path": "docs/adopters.md",
+      "language": "markdown",
+      "sizeLines": 35,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/anti-patterns.md",
+      "language": "markdown",
+      "sizeLines": 82,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/assets/css/showcase.css",
+      "language": "css",
+      "sizeLines": 714,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "docs/concepts.md",
+      "language": "markdown",
+      "sizeLines": 92,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/failure-modes.md",
+      "language": "markdown",
+      "sizeLines": 196,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/GITHUB_PAGES.md",
+      "language": "markdown",
+      "sizeLines": 13,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/index.html",
+      "language": "html",
+      "sizeLines": 687,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "docs/loop-design-checklist.md",
+      "language": "markdown",
+      "sizeLines": 97,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/multi-loop.md",
+      "language": "markdown",
+      "sizeLines": 72,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/operating-loops.md",
+      "language": "markdown",
+      "sizeLines": 124,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/pattern-picker.md",
+      "language": "markdown",
+      "sizeLines": 69,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/primitives-matrix.md",
+      "language": "markdown",
+      "sizeLines": 92,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/primitives.md",
+      "language": "markdown",
+      "sizeLines": 97,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/RELEASE.md",
+      "language": "markdown",
+      "sizeLines": 64,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/safety.md",
+      "language": "markdown",
+      "sizeLines": 95,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/claude-code/changelog-drafter.md",
+      "language": "markdown",
+      "sizeLines": 6,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/claude-code/ci-sweeper.md",
+      "language": "markdown",
+      "sizeLines": 6,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/claude-code/daily-triage.md",
+      "language": "markdown",
+      "sizeLines": 39,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/claude-code/dependency-sweeper.md",
+      "language": "markdown",
+      "sizeLines": 6,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/claude-code/issue-triage.md",
+      "language": "markdown",
+      "sizeLines": 60,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/claude-code/post-merge-cleanup.md",
+      "language": "markdown",
+      "sizeLines": 6,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/claude-code/pr-babysitter.md",
+      "language": "markdown",
+      "sizeLines": 27,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/codex/changelog-drafter.md",
+      "language": "markdown",
+      "sizeLines": 9,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/codex/ci-sweeper.md",
+      "language": "markdown",
+      "sizeLines": 9,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/codex/daily-triage.md",
+      "language": "markdown",
+      "sizeLines": 47,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/codex/dependency-sweeper.md",
+      "language": "markdown",
+      "sizeLines": 9,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/codex/issue-triage.md",
+      "language": "markdown",
+      "sizeLines": 73,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/codex/post-merge-cleanup.md",
+      "language": "markdown",
+      "sizeLines": 9,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/codex/pr-babysitter.md",
+      "language": "markdown",
+      "sizeLines": 37,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/github-actions/changelog-drafter.yml",
+      "language": "yaml",
+      "sizeLines": 43,
+      "fileCategory": "config"
+    },
+    {
+      "path": "examples/github-actions/ci-sweeper.yml",
+      "language": "yaml",
+      "sizeLines": 42,
+      "fileCategory": "config"
+    },
+    {
+      "path": "examples/github-actions/daily-triage.yml",
+      "language": "yaml",
+      "sizeLines": 53,
+      "fileCategory": "config"
+    },
+    {
+      "path": "examples/github-actions/dependency-sweeper.yml",
+      "language": "yaml",
+      "sizeLines": 24,
+      "fileCategory": "config"
+    },
+    {
+      "path": "examples/github-actions/issue-triage.yml",
+      "language": "yaml",
+      "sizeLines": 52,
+      "fileCategory": "config"
+    },
+    {
+      "path": "examples/github-actions/post-merge-cleanup.yml",
+      "language": "yaml",
+      "sizeLines": 34,
+      "fileCategory": "config"
+    },
+    {
+      "path": "examples/github-actions/pr-babysitter.yml",
+      "language": "yaml",
+      "sizeLines": 22,
+      "fileCategory": "config"
+    },
+    {
+      "path": "examples/github-actions/README.md",
+      "language": "markdown",
+      "sizeLines": 35,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/grok/changelog-drafter.md",
+      "language": "markdown",
+      "sizeLines": 21,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/grok/ci-sweeper.md",
+      "language": "markdown",
+      "sizeLines": 6,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/grok/daily-triage.md",
+      "language": "markdown",
+      "sizeLines": 59,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/grok/dependency-sweeper.md",
+      "language": "markdown",
+      "sizeLines": 6,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/grok/issue-triage.md",
+      "language": "markdown",
+      "sizeLines": 72,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/grok/post-merge-cleanup.md",
+      "language": "markdown",
+      "sizeLines": 6,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/grok/pr-babysitter.md",
+      "language": "markdown",
+      "sizeLines": 6,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/grok/README.md",
+      "language": "markdown",
+      "sizeLines": 21,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/mcp/github-propose.json",
+      "language": "json",
+      "sizeLines": 10,
+      "fileCategory": "config"
+    },
+    {
+      "path": "examples/mcp/github-readonly.mcp.json",
+      "language": "json",
+      "sizeLines": 10,
+      "fileCategory": "config"
+    },
+    {
+      "path": "examples/mcp/linear.json",
+      "language": "json",
+      "sizeLines": 10,
+      "fileCategory": "config"
+    },
+    {
+      "path": "examples/mcp/README.md",
+      "language": "markdown",
+      "sizeLines": 43,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/mcp/safe-write-pattern.md",
+      "language": "markdown",
+      "sizeLines": 38,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "examples/mcp/slack-read.json",
+      "language": "json",
+      "sizeLines": 5,
+      "fileCategory": "config"
+    },
+    {
+      "path": "examples/README.md",
+      "language": "markdown",
+      "sizeLines": 34,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "loop-budget.md",
+      "language": "markdown",
+      "sizeLines": 27,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "loop-run-log.md",
+      "language": "markdown",
+      "sizeLines": 30,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "LOOP.md",
+      "language": "markdown",
+      "sizeLines": 80,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "package.json",
+      "language": "json",
+      "sizeLines": 17,
+      "fileCategory": "config"
+    },
+    {
+      "path": "patterns/changelog-drafter.md",
+      "language": "markdown",
+      "sizeLines": 124,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "patterns/ci-sweeper.md",
+      "language": "markdown",
+      "sizeLines": 117,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "patterns/daily-triage.md",
+      "language": "markdown",
+      "sizeLines": 115,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "patterns/dependency-sweeper.md",
+      "language": "markdown",
+      "sizeLines": 111,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "patterns/issue-triage.md",
+      "language": "markdown",
+      "sizeLines": 94,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "patterns/post-merge-cleanup.md",
+      "language": "markdown",
+      "sizeLines": 115,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "patterns/pr-babysitter.md",
+      "language": "markdown",
+      "sizeLines": 108,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "patterns/README.md",
+      "language": "markdown",
+      "sizeLines": 37,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "patterns/registry.schema.json",
+      "language": "json",
+      "sizeLines": 104,
+      "fileCategory": "config"
+    },
+    {
+      "path": "patterns/registry.yaml",
+      "language": "yaml",
+      "sizeLines": 150,
+      "fileCategory": "config"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "sizeLines": 223,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "resources/sources.md",
+      "language": "markdown",
+      "sizeLines": 46,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "scripts/append-run-log.mjs",
+      "language": "javascript",
+      "sizeLines": 47,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/before-after-demo.sh",
+      "language": "shell",
+      "sizeLines": 55,
+      "fileCategory": "script"
+    },
+    {
+      "path": "scripts/check-loop-init-sync.mjs",
+      "language": "javascript",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/ci-audit-gates.sh",
+      "language": "shell",
+      "sizeLines": 40,
+      "fileCategory": "script"
+    },
+    {
+      "path": "scripts/ci-validate-gates.sh",
+      "language": "shell",
+      "sizeLines": 35,
+      "fileCategory": "script"
+    },
+    {
+      "path": "scripts/upload-social-preview.sh",
+      "language": "shell",
+      "sizeLines": 29,
+      "fileCategory": "script"
+    },
+    {
+      "path": "scripts/validate-registry.mjs",
+      "language": "javascript",
+      "sizeLines": 116,
+      "fileCategory": "code"
+    },
+    {
+      "path": "SECURITY.md",
+      "language": "markdown",
+      "sizeLines": 37,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "skills/loop-budget/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 39,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "skills/loop-triage/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 45,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "skills/loop-verifier/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 47,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "skills/minimal-fix/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 51,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/changelog-drafter/.claude/agents/verifier.md",
+      "language": "markdown",
+      "sizeLines": 4,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/changelog-drafter/.claude/skills/changelog-scan/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 10,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/changelog-drafter/.claude/skills/draft-release-notes/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 10,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/changelog-drafter/.codex/agents/verifier.toml",
+      "language": "toml",
+      "sizeLines": 11,
+      "fileCategory": "config"
+    },
+    {
+      "path": "starters/changelog-drafter/.codex/skills/changelog-scan/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 8,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/changelog-drafter/.codex/skills/draft-release-notes/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 8,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/changelog-drafter/.grok/skills/changelog-scan/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 52,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/changelog-drafter/.grok/skills/draft-release-notes/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 64,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/changelog-drafter/.grok/skills/loop-verifier/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 39,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/changelog-drafter/changelog-drafter-state.md.example",
+      "language": "example",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "starters/changelog-drafter/LOOP.md",
+      "language": "markdown",
+      "sizeLines": 31,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/changelog-drafter/README.md",
+      "language": "markdown",
+      "sizeLines": 47,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/ci-sweeper/.claude/agents/loop-verifier.md",
+      "language": "markdown",
+      "sizeLines": 34,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/ci-sweeper/.claude/skills/ci-triage/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 28,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/ci-sweeper/.codex/agents/verifier.toml",
+      "language": "toml",
+      "sizeLines": 14,
+      "fileCategory": "config"
+    },
+    {
+      "path": "starters/ci-sweeper/.codex/skills/ci-triage/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 28,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/ci-sweeper/.grok/skills/ci-triage/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 28,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/ci-sweeper/ci-sweeper-state.md.example",
+      "language": "example",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "starters/ci-sweeper/README.md",
+      "language": "markdown",
+      "sizeLines": 26,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/dependency-sweeper/.claude/agents/loop-verifier.md",
+      "language": "markdown",
+      "sizeLines": 34,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/dependency-sweeper/.claude/skills/dependency-triage/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 35,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/dependency-sweeper/.codex/agents/verifier.toml",
+      "language": "toml",
+      "sizeLines": 14,
+      "fileCategory": "config"
+    },
+    {
+      "path": "starters/dependency-sweeper/.codex/skills/dependency-triage/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 35,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/dependency-sweeper/.grok/skills/dependency-triage/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 35,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/dependency-sweeper/dependency-sweeper-state.md.example",
+      "language": "example",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "starters/dependency-sweeper/LOOP.md",
+      "language": "markdown",
+      "sizeLines": 29,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/dependency-sweeper/README.md",
+      "language": "markdown",
+      "sizeLines": 45,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/issue-triage/.claude/agents/loop-verifier.md",
+      "language": "markdown",
+      "sizeLines": 34,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/issue-triage/.claude/skills/issue-triage/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 65,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/issue-triage/.codex/agents/verifier.toml",
+      "language": "toml",
+      "sizeLines": 14,
+      "fileCategory": "config"
+    },
+    {
+      "path": "starters/issue-triage/.codex/skills/issue-triage/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 65,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/issue-triage/.grok/skills/issue-triage/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 65,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/issue-triage/.grok/skills/loop-verifier/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 47,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/issue-triage/issue-triage-state.md.example",
+      "language": "example",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": "starters/issue-triage/LOOP.md",
+      "language": "markdown",
+      "sizeLines": 27,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/issue-triage/README.md",
+      "language": "markdown",
+      "sizeLines": 35,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/minimal-loop-claude/.claude/agents/loop-verifier.md",
+      "language": "markdown",
+      "sizeLines": 34,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/minimal-loop-claude/.claude/skills/loop-triage/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 45,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/minimal-loop-claude/LOOP.md",
+      "language": "markdown",
+      "sizeLines": 31,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/minimal-loop-claude/README.md",
+      "language": "markdown",
+      "sizeLines": 41,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/minimal-loop-claude/STATE.md.example",
+      "language": "example",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "starters/minimal-loop-codex/.codex/agents/verifier.toml",
+      "language": "toml",
+      "sizeLines": 14,
+      "fileCategory": "config"
+    },
+    {
+      "path": "starters/minimal-loop-codex/.codex/skills/loop-triage/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 45,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/minimal-loop-codex/LOOP.md",
+      "language": "markdown",
+      "sizeLines": 31,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/minimal-loop-codex/README.md",
+      "language": "markdown",
+      "sizeLines": 48,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/minimal-loop-codex/STATE.md.example",
+      "language": "example",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "starters/minimal-loop/.grok/skills/loop-triage/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 45,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/minimal-loop/LOOP.md",
+      "language": "markdown",
+      "sizeLines": 24,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/minimal-loop/README.md",
+      "language": "markdown",
+      "sizeLines": 40,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/minimal-loop/STATE.md.example",
+      "language": "example",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "starters/post-merge-cleanup/.claude/agents/loop-verifier.md",
+      "language": "markdown",
+      "sizeLines": 34,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/post-merge-cleanup/.claude/skills/post-merge-scan/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 33,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/post-merge-cleanup/.codex/agents/verifier.toml",
+      "language": "toml",
+      "sizeLines": 14,
+      "fileCategory": "config"
+    },
+    {
+      "path": "starters/post-merge-cleanup/.codex/skills/post-merge-scan/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 33,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/post-merge-cleanup/.grok/skills/post-merge-scan/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 33,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/post-merge-cleanup/LOOP.md",
+      "language": "markdown",
+      "sizeLines": 21,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/post-merge-cleanup/post-merge-state.md.example",
+      "language": "example",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "starters/post-merge-cleanup/README.md",
+      "language": "markdown",
+      "sizeLines": 33,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/pr-babysitter/.claude/agents/loop-verifier.md",
+      "language": "markdown",
+      "sizeLines": 34,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/pr-babysitter/.claude/skills/pr-review-triage/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 28,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/pr-babysitter/.codex/agents/verifier.toml",
+      "language": "toml",
+      "sizeLines": 14,
+      "fileCategory": "config"
+    },
+    {
+      "path": "starters/pr-babysitter/.codex/skills/pr-review-triage/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 28,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/pr-babysitter/.grok/skills/pr-review-triage/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 28,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/pr-babysitter/LOOP.md",
+      "language": "markdown",
+      "sizeLines": 19,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/pr-babysitter/pr-babysitter-state.md.example",
+      "language": "example",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "starters/pr-babysitter/README.md",
+      "language": "markdown",
+      "sizeLines": 35,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "starters/README.md",
+      "language": "markdown",
+      "sizeLines": 33,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "STATE.md",
+      "language": "markdown",
+      "sizeLines": 22,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "stories/changelog-drafter-week-one.md",
+      "language": "markdown",
+      "sizeLines": 28,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "stories/daily-triage-report-only.md",
+      "language": "markdown",
+      "sizeLines": 28,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "stories/dependency-sweeper-week-one.md",
+      "language": "markdown",
+      "sizeLines": 32,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "stories/l1-to-l2-graduation.md",
+      "language": "markdown",
+      "sizeLines": 36,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "stories/loop-budget-example.md",
+      "language": "markdown",
+      "sizeLines": 24,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "stories/loop-run-log-example.md",
+      "language": "markdown",
+      "sizeLines": 56,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "stories/multi-loop-collision.md",
+      "language": "markdown",
+      "sizeLines": 30,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "stories/post-merge-cleanup-honest-win.md",
+      "language": "markdown",
+      "sizeLines": 45,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "stories/pr-babysitter-week-one.md",
+      "language": "markdown",
+      "sizeLines": 38,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "stories/README.md",
+      "language": "markdown",
+      "sizeLines": 24,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "stories/why-we-killed-ci-sweeper.md",
+      "language": "markdown",
+      "sizeLines": 29,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "templates/loop-budget.md.template",
+      "language": "template",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "templates/loop-run-log.md.template",
+      "language": "template",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "templates/pattern-template.md",
+      "language": "markdown",
+      "sizeLines": 57,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "templates/SKILL.md.issue-triage",
+      "language": "issue-triage",
+      "sizeLines": 65,
+      "fileCategory": "code"
+    },
+    {
+      "path": "templates/SKILL.md.loop-budget",
+      "language": "loop-budget",
+      "sizeLines": 39,
+      "fileCategory": "code"
+    },
+    {
+      "path": "templates/SKILL.md.loop-triage",
+      "language": "loop-triage",
+      "sizeLines": 54,
+      "fileCategory": "code"
+    },
+    {
+      "path": "templates/SKILL.md.minimal-fix",
+      "language": "minimal-fix",
+      "sizeLines": 44,
+      "fileCategory": "code"
+    },
+    {
+      "path": "templates/SKILL.md.verifier",
+      "language": "verifier",
+      "sizeLines": 47,
+      "fileCategory": "code"
+    },
+    {
+      "path": "templates/STATE.md.template",
+      "language": "template",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tools/loop-audit/CHANGELOG.md",
+      "language": "markdown",
+      "sizeLines": 36,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "tools/loop-audit/package.json",
+      "language": "json",
+      "sizeLines": 52,
+      "fileCategory": "config"
+    },
+    {
+      "path": "tools/loop-audit/README.md",
+      "language": "markdown",
+      "sizeLines": 84,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "tools/loop-audit/src/auditor.ts",
+      "language": "typescript",
+      "sizeLines": 477,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tools/loop-audit/src/cli.ts",
+      "language": "typescript",
+      "sizeLines": 93,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tools/loop-audit/src/reporter.ts",
+      "language": "typescript",
+      "sizeLines": 58,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tools/loop-audit/test/auditor.test.mjs",
+      "language": "javascript",
+      "sizeLines": 154,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tools/loop-audit/tsconfig.json",
+      "language": "json",
+      "sizeLines": 12,
+      "fileCategory": "config"
+    },
+    {
+      "path": "tools/loop-cost/package.json",
+      "language": "json",
+      "sizeLines": 55,
+      "fileCategory": "config"
+    },
+    {
+      "path": "tools/loop-cost/README.md",
+      "language": "markdown",
+      "sizeLines": 43,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "tools/loop-cost/registry.json",
+      "language": "json",
+      "sizeLines": 293,
+      "fileCategory": "config"
+    },
+    {
+      "path": "tools/loop-cost/scripts/bundle-registry.mjs",
+      "language": "javascript",
+      "sizeLines": 19,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tools/loop-cost/src/cli.ts",
+      "language": "typescript",
+      "sizeLines": 117,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tools/loop-cost/src/estimator.ts",
+      "language": "typescript",
+      "sizeLines": 196,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tools/loop-cost/test/estimator.test.mjs",
+      "language": "javascript",
+      "sizeLines": 69,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tools/loop-cost/tsconfig.json",
+      "language": "json",
+      "sizeLines": 12,
+      "fileCategory": "config"
+    },
+    {
+      "path": "tools/loop-init/package.json",
+      "language": "json",
+      "sizeLines": 54,
+      "fileCategory": "config"
+    },
+    {
+      "path": "tools/loop-init/README.md",
+      "language": "markdown",
+      "sizeLines": 58,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "tools/loop-init/registry.yaml",
+      "language": "yaml",
+      "sizeLines": 150,
+      "fileCategory": "config"
+    },
+    {
+      "path": "tools/loop-init/scripts/bundle-assets.mjs",
+      "language": "javascript",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tools/loop-init/src/cli.ts",
+      "language": "typescript",
+      "sizeLines": 440,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tools/loop-init/test/cli.test.mjs",
+      "language": "javascript",
+      "sizeLines": 63,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tools/loop-init/tsconfig.json",
+      "language": "json",
+      "sizeLines": 12,
+      "fileCategory": "config"
+    }
+  ],
+  "totalFiles": 213,
+  "filteredByIgnore": 0,
+  "estimatedComplexity": "large",
+  "importMap": {
+    "_config.yml": [],
+    ".github/dependabot.yml": [],
+    ".github/FUNDING.yml": [],
+    ".github/ISSUE_TEMPLATE/bug-report.md": [],
+    ".github/ISSUE_TEMPLATE/config.yml": [],
+    ".github/ISSUE_TEMPLATE/pattern-request.md": [],
+    ".github/ISSUE_TEMPLATE/share-story.md": [],
+    ".github/PULL_REQUEST_TEMPLATE.md": [],
+    ".github/ruleset-main-protection.json": [],
+    ".github/workflows/audit.yml": [],
+    ".github/workflows/changelog-drafter.yml": [],
+    ".github/workflows/daily-triage.yml": [],
+    ".github/workflows/release-loop-audit.yml": [],
+    ".github/workflows/release-loop-cost.yml": [],
+    ".github/workflows/release-loop-init.yml": [],
+    ".github/workflows/validate-patterns.yml": [],
+    ".understand-anything/.understandignore": [],
+    ".understand-anything/config.json": [],
+    "AGENTS.md": [],
+    "CODEOWNERS": [],
+    "CONTRIBUTING.md": [],
+    "docs/_config.yml": [],
+    "docs/adopters.md": [],
+    "docs/anti-patterns.md": [],
+    "docs/assets/css/showcase.css": [],
+    "docs/concepts.md": [],
+    "docs/failure-modes.md": [],
+    "docs/GITHUB_PAGES.md": [],
+    "docs/index.html": [],
+    "docs/loop-design-checklist.md": [],
+    "docs/multi-loop.md": [],
+    "docs/operating-loops.md": [],
+    "docs/pattern-picker.md": [],
+    "docs/primitives-matrix.md": [],
+    "docs/primitives.md": [],
+    "docs/RELEASE.md": [],
+    "docs/safety.md": [],
+    "examples/claude-code/changelog-drafter.md": [],
+    "examples/claude-code/ci-sweeper.md": [],
+    "examples/claude-code/daily-triage.md": [],
+    "examples/claude-code/dependency-sweeper.md": [],
+    "examples/claude-code/issue-triage.md": [],
+    "examples/claude-code/post-merge-cleanup.md": [],
+    "examples/claude-code/pr-babysitter.md": [],
+    "examples/codex/changelog-drafter.md": [],
+    "examples/codex/ci-sweeper.md": [],
+    "examples/codex/daily-triage.md": [],
+    "examples/codex/dependency-sweeper.md": [],
+    "examples/codex/issue-triage.md": [],
+    "examples/codex/post-merge-cleanup.md": [],
+    "examples/codex/pr-babysitter.md": [],
+    "examples/github-actions/changelog-drafter.yml": [],
+    "examples/github-actions/ci-sweeper.yml": [],
+    "examples/github-actions/daily-triage.yml": [],
+    "examples/github-actions/dependency-sweeper.yml": [],
+    "examples/github-actions/issue-triage.yml": [],
+    "examples/github-actions/post-merge-cleanup.yml": [],
+    "examples/github-actions/pr-babysitter.yml": [],
+    "examples/github-actions/README.md": [],
+    "examples/grok/changelog-drafter.md": [],
+    "examples/grok/ci-sweeper.md": [],
+    "examples/grok/daily-triage.md": [],
+    "examples/grok/dependency-sweeper.md": [],
+    "examples/grok/issue-triage.md": [],
+    "examples/grok/post-merge-cleanup.md": [],
+    "examples/grok/pr-babysitter.md": [],
+    "examples/grok/README.md": [],
+    "examples/mcp/github-propose.json": [],
+    "examples/mcp/github-readonly.mcp.json": [],
+    "examples/mcp/linear.json": [],
+    "examples/mcp/README.md": [],
+    "examples/mcp/safe-write-pattern.md": [],
+    "examples/mcp/slack-read.json": [],
+    "examples/README.md": [],
+    "loop-budget.md": [],
+    "loop-run-log.md": [],
+    "LOOP.md": [],
+    "package.json": [],
+    "patterns/changelog-drafter.md": [],
+    "patterns/ci-sweeper.md": [],
+    "patterns/daily-triage.md": [],
+    "patterns/dependency-sweeper.md": [],
+    "patterns/issue-triage.md": [],
+    "patterns/post-merge-cleanup.md": [],
+    "patterns/pr-babysitter.md": [],
+    "patterns/README.md": [],
+    "patterns/registry.schema.json": [],
+    "patterns/registry.yaml": [],
+    "README.md": [],
+    "resources/sources.md": [],
+    "scripts/append-run-log.mjs": [],
+    "scripts/before-after-demo.sh": [],
+    "scripts/check-loop-init-sync.mjs": [],
+    "scripts/ci-audit-gates.sh": [],
+    "scripts/ci-validate-gates.sh": [],
+    "scripts/upload-social-preview.sh": [],
+    "scripts/validate-registry.mjs": [],
+    "SECURITY.md": [],
+    "skills/loop-budget/SKILL.md": [],
+    "skills/loop-triage/SKILL.md": [],
+    "skills/loop-verifier/SKILL.md": [],
+    "skills/minimal-fix/SKILL.md": [],
+    "starters/changelog-drafter/.claude/agents/verifier.md": [],
+    "starters/changelog-drafter/.claude/skills/changelog-scan/SKILL.md": [],
+    "starters/changelog-drafter/.claude/skills/draft-release-notes/SKILL.md": [],
+    "starters/changelog-drafter/.codex/agents/verifier.toml": [],
+    "starters/changelog-drafter/.codex/skills/changelog-scan/SKILL.md": [],
+    "starters/changelog-drafter/.codex/skills/draft-release-notes/SKILL.md": [],
+    "starters/changelog-drafter/.grok/skills/changelog-scan/SKILL.md": [],
+    "starters/changelog-drafter/.grok/skills/draft-release-notes/SKILL.md": [],
+    "starters/changelog-drafter/.grok/skills/loop-verifier/SKILL.md": [],
+    "starters/changelog-drafter/changelog-drafter-state.md.example": [],
+    "starters/changelog-drafter/LOOP.md": [],
+    "starters/changelog-drafter/README.md": [],
+    "starters/ci-sweeper/.claude/agents/loop-verifier.md": [],
+    "starters/ci-sweeper/.claude/skills/ci-triage/SKILL.md": [],
+    "starters/ci-sweeper/.codex/agents/verifier.toml": [],
+    "starters/ci-sweeper/.codex/skills/ci-triage/SKILL.md": [],
+    "starters/ci-sweeper/.grok/skills/ci-triage/SKILL.md": [],
+    "starters/ci-sweeper/ci-sweeper-state.md.example": [],
+    "starters/ci-sweeper/README.md": [],
+    "starters/dependency-sweeper/.claude/agents/loop-verifier.md": [],
+    "starters/dependency-sweeper/.claude/skills/dependency-triage/SKILL.md": [],
+    "starters/dependency-sweeper/.codex/agents/verifier.toml": [],
+    "starters/dependency-sweeper/.codex/skills/dependency-triage/SKILL.md": [],
+    "starters/dependency-sweeper/.grok/skills/dependency-triage/SKILL.md": [],
+    "starters/dependency-sweeper/dependency-sweeper-state.md.example": [],
+    "starters/dependency-sweeper/LOOP.md": [],
+    "starters/dependency-sweeper/README.md": [],
+    "starters/issue-triage/.claude/agents/loop-verifier.md": [],
+    "starters/issue-triage/.claude/skills/issue-triage/SKILL.md": [],
+    "starters/issue-triage/.codex/agents/verifier.toml": [],
+    "starters/issue-triage/.codex/skills/issue-triage/SKILL.md": [],
+    "starters/issue-triage/.grok/skills/issue-triage/SKILL.md": [],
+    "starters/issue-triage/.grok/skills/loop-verifier/SKILL.md": [],
+    "starters/issue-triage/issue-triage-state.md.example": [],
+    "starters/issue-triage/LOOP.md": [],
+    "starters/issue-triage/README.md": [],
+    "starters/minimal-loop-claude/.claude/agents/loop-verifier.md": [],
+    "starters/minimal-loop-claude/.claude/skills/loop-triage/SKILL.md": [],
+    "starters/minimal-loop-claude/LOOP.md": [],
+    "starters/minimal-loop-claude/README.md": [],
+    "starters/minimal-loop-claude/STATE.md.example": [],
+    "starters/minimal-loop-codex/.codex/agents/verifier.toml": [],
+    "starters/minimal-loop-codex/.codex/skills/loop-triage/SKILL.md": [],
+    "starters/minimal-loop-codex/LOOP.md": [],
+    "starters/minimal-loop-codex/README.md": [],
+    "starters/minimal-loop-codex/STATE.md.example": [],
+    "starters/minimal-loop/.grok/skills/loop-triage/SKILL.md": [],
+    "starters/minimal-loop/LOOP.md": [],
+    "starters/minimal-loop/README.md": [],
+    "starters/minimal-loop/STATE.md.example": [],
+    "starters/post-merge-cleanup/.claude/agents/loop-verifier.md": [],
+    "starters/post-merge-cleanup/.claude/skills/post-merge-scan/SKILL.md": [],
+    "starters/post-merge-cleanup/.codex/agents/verifier.toml": [],
+    "starters/post-merge-cleanup/.codex/skills/post-merge-scan/SKILL.md": [],
+    "starters/post-merge-cleanup/.grok/skills/post-merge-scan/SKILL.md": [],
+    "starters/post-merge-cleanup/LOOP.md": [],
+    "starters/post-merge-cleanup/post-merge-state.md.example": [],
+    "starters/post-merge-cleanup/README.md": [],
+    "starters/pr-babysitter/.claude/agents/loop-verifier.md": [],
+    "starters/pr-babysitter/.claude/skills/pr-review-triage/SKILL.md": [],
+    "starters/pr-babysitter/.codex/agents/verifier.toml": [],
+    "starters/pr-babysitter/.codex/skills/pr-review-triage/SKILL.md": [],
+    "starters/pr-babysitter/.grok/skills/pr-review-triage/SKILL.md": [],
+    "starters/pr-babysitter/LOOP.md": [],
+    "starters/pr-babysitter/pr-babysitter-state.md.example": [],
+    "starters/pr-babysitter/README.md": [],
+    "starters/README.md": [],
+    "STATE.md": [],
+    "stories/changelog-drafter-week-one.md": [],
+    "stories/daily-triage-report-only.md": [],
+    "stories/dependency-sweeper-week-one.md": [],
+    "stories/l1-to-l2-graduation.md": [],
+    "stories/loop-budget-example.md": [],
+    "stories/loop-run-log-example.md": [],
+    "stories/multi-loop-collision.md": [],
+    "stories/post-merge-cleanup-honest-win.md": [],
+    "stories/pr-babysitter-week-one.md": [],
+    "stories/README.md": [],
+    "stories/why-we-killed-ci-sweeper.md": [],
+    "templates/loop-budget.md.template": [],
+    "templates/loop-run-log.md.template": [],
+    "templates/pattern-template.md": [],
+    "templates/SKILL.md.issue-triage": [],
+    "templates/SKILL.md.loop-budget": [],
+    "templates/SKILL.md.loop-triage": [],
+    "templates/SKILL.md.minimal-fix": [],
+    "templates/SKILL.md.verifier": [],
+    "templates/STATE.md.template": [],
+    "tools/loop-audit/CHANGELOG.md": [],
+    "tools/loop-audit/package.json": [],
+    "tools/loop-audit/README.md": [],
+    "tools/loop-audit/src/auditor.ts": [],
+    "tools/loop-audit/src/cli.ts": [
+      "tools/loop-audit/src/auditor.ts",
+      "tools/loop-audit/src/reporter.ts"
+    ],
+    "tools/loop-audit/src/reporter.ts": [
+      "tools/loop-audit/src/auditor.ts"
+    ],
+    "tools/loop-audit/test/auditor.test.mjs": [],
+    "tools/loop-audit/tsconfig.json": [],
+    "tools/loop-cost/package.json": [],
+    "tools/loop-cost/README.md": [],
+    "tools/loop-cost/registry.json": [],
+    "tools/loop-cost/scripts/bundle-registry.mjs": [],
+    "tools/loop-cost/src/cli.ts": [
+      "tools/loop-cost/src/estimator.ts"
+    ],
+    "tools/loop-cost/src/estimator.ts": [],
+    "tools/loop-cost/test/estimator.test.mjs": [],
+    "tools/loop-cost/tsconfig.json": [],
+    "tools/loop-init/package.json": [],
+    "tools/loop-init/README.md": [],
+    "tools/loop-init/registry.yaml": [],
+    "tools/loop-init/scripts/bundle-assets.mjs": [],
+    "tools/loop-init/src/cli.ts": [],
+    "tools/loop-init/test/cli.test.mjs": [],
+    "tools/loop-init/tsconfig.json": []
+  }
+}

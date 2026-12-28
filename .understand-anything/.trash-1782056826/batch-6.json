@@ -1,0 +1,805 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/GITHUB_PAGES.md",
+      "type": "document",
+      "name": "GITHUB_PAGES.md",
+      "filePath": "docs/GITHUB_PAGES.md",
+      "summary": "说明如何在 GitHub Pages 上启用 /docs 目录部署，并将 docs/index.html 作为交互式展示站点首页。",
+      "tags": [
+        "documentation",
+        "deployment",
+        "github-pages",
+        "showcase"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/RELEASE.md",
+      "type": "document",
+      "name": "RELEASE.md",
+      "filePath": "docs/RELEASE.md",
+      "summary": "npm 包（loop-audit、loop-init、loop-cost）的发布手册，涵盖可信发布配置、版本 bump、打 tag 触发 CI 工作流及发布后验证步骤。",
+      "tags": [
+        "documentation",
+        "release",
+        "npm",
+        "ci-cd"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:docs/_config.yml",
+      "type": "config",
+      "name": "_config.yml",
+      "filePath": "docs/_config.yml",
+      "summary": "docs 目录的 Jekyll 站点配置，定义 GitHub Pages 主题、baseurl、Markdown 渲染器及排除路径。",
+      "tags": [
+        "configuration",
+        "jekyll",
+        "github-pages",
+        "documentation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/adopters.md",
+      "type": "document",
+      "name": "adopters.md",
+      "filePath": "docs/adopters.md",
+      "summary": "社区采用者清单与贡献指南，邀请用户通过 PR 登记其 loop 模式、工具栈与成熟度等级。",
+      "tags": [
+        "documentation",
+        "community",
+        "adopters",
+        "patterns"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/anti-patterns.md",
+      "type": "document",
+      "name": "anti-patterns.md",
+      "filePath": "docs/anti-patterns.md",
+      "summary": "列举启用无人值守 loop 前应避免的 10 种设计反模式，如实现与验证同一 agent、无尝试上限、L3 过早启用等。",
+      "tags": [
+        "documentation",
+        "anti-patterns",
+        "safety",
+        "best-practices"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/concepts.md",
+      "type": "document",
+      "name": "concepts.md",
+      "filePath": "docs/concepts.md",
+      "summary": "loop 工程核心概念与词汇表，涵盖 Agent Harness、工厂模型、意图债/理解债及六大原语的概念地图与导航链接。",
+      "tags": [
+        "documentation",
+        "concepts",
+        "glossary",
+        "entry-point"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/failure-modes.md",
+      "type": "document",
+      "name": "failure-modes.md",
+      "filePath": "docs/failure-modes.md",
+      "summary": "运行时故障模式目录，分类描述无限修复循环、状态腐化、验证流于形式、Token 燃烧、并行碰撞等 11 种失败场景及缓解措施。",
+      "tags": [
+        "documentation",
+        "failure-modes",
+        "troubleshooting",
+        "operations"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:docs/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "docs/index.html",
+      "summary": "GitHub Pages 交互式展示首页，嵌入模式卡片、原语说明、模式选择器、就绪度检查清单及内联 JavaScript 交互逻辑。",
+      "tags": [
+        "markup",
+        "showcase",
+        "entry-point",
+        "github-pages"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Jekyll 模板页，引用 showcase.css 并内嵌模式选择与 loop-audit 就绪度检查交互脚本。"
+    },
+    {
+      "id": "document:docs/loop-design-checklist.md",
+      "type": "document",
+      "name": "loop-design-checklist.md",
+      "filePath": "docs/loop-design-checklist.md",
+      "summary": "上线前 loop 设计检查清单，覆盖目的范围、调度、技能、Maker/Checker 分离、状态、MCP、成本限制、可观测性与安全等 10 个维度。",
+      "tags": [
+        "documentation",
+        "checklist",
+        "design",
+        "readiness"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/multi-loop.md",
+      "type": "document",
+      "name": "multi-loop.md",
+      "filePath": "docs/multi-loop.md",
+      "summary": "多 loop 并行协调指南，规定独立状态文件、共享 denylist、优先级规则、碰撞检测与人工收件箱布局。",
+      "tags": [
+        "documentation",
+        "multi-loop",
+        "coordination",
+        "state-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/operating-loops.md",
+      "type": "document",
+      "name": "operating-loops.md",
+      "filePath": "docs/operating-loops.md",
+      "summary": "生产环境 loop 运维手册，涵盖 Token 预算、运行日志、指标模板、减速/暂停/终止决策及 L1→L3 升级路径。",
+      "tags": [
+        "documentation",
+        "operations",
+        "cost-tracking",
+        "observability"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/pattern-picker.md",
+      "type": "document",
+      "name": "pattern-picker.md",
+      "filePath": "docs/pattern-picker.md",
+      "summary": "按场景选择 loop 模式的决策指南，提供成本感知推荐、快速对照表、重叠规则及首个 loop 建议。",
+      "tags": [
+        "documentation",
+        "patterns",
+        "decision-guide",
+        "entry-point"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/primitives-matrix.md",
+      "type": "document",
+      "name": "primitives-matrix.md",
+      "filePath": "docs/primitives-matrix.md",
+      "summary": "跨工具（Grok、Claude Code、Codex、Cursor、Windsurf）原语对照矩阵，含调度、技能打包、子 agent 模式与迁移配方。",
+      "tags": [
+        "documentation",
+        "primitives",
+        "cross-tool",
+        "reference"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/primitives.md",
+      "type": "document",
+      "name": "primitives.md",
+      "filePath": "docs/primitives.md",
+      "summary": "定义 loop 工程的五大原语（调度、Worktree、技能、MCP 连接器、子 agent）及 Memory/State 如何协同工作。",
+      "tags": [
+        "documentation",
+        "primitives",
+        "architecture",
+        "foundation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/safety.md",
+      "type": "document",
+      "name": "safety.md",
+      "filePath": "docs/safety.md",
+      "summary": "生产 loop 安全护栏文档，规定路径 denylist、自动合并策略、MCP 最小权限、人工门禁、密钥处理与事件响应流程。",
+      "tags": [
+        "documentation",
+        "safety",
+        "guardrails",
+        "security"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:docs/_config.yml",
+      "target": "file:docs/index.html",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:docs/GITHUB_PAGES.md",
+      "target": "file:docs/index.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/GITHUB_PAGES.md",
+      "target": "document:README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/GITHUB_PAGES.md",
+      "target": "document:LOOP.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/GITHUB_PAGES.md",
+      "target": "pipeline:.github/workflows/audit.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/GITHUB_PAGES.md",
+      "target": "pipeline:.github/workflows/validate-patterns.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/GITHUB_PAGES.md",
+      "target": "file:tools/loop-audit/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/RELEASE.md",
+      "target": "file:tools/loop-audit/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/RELEASE.md",
+      "target": "file:tools/loop-init/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/RELEASE.md",
+      "target": "file:tools/loop-cost/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/RELEASE.md",
+      "target": "pipeline:.github/workflows/release-loop-audit.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/RELEASE.md",
+      "target": "pipeline:.github/workflows/release-loop-init.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/RELEASE.md",
+      "target": "pipeline:.github/workflows/release-loop-cost.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/anti-patterns.md",
+      "target": "document:docs/failure-modes.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/anti-patterns.md",
+      "target": "document:docs/safety.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/anti-patterns.md",
+      "target": "document:docs/operating-loops.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/anti-patterns.md",
+      "target": "document:loop-run-log.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/concepts.md",
+      "target": "document:docs/primitives.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/concepts.md",
+      "target": "document:docs/primitives-matrix.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/concepts.md",
+      "target": "document:docs/loop-design-checklist.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/concepts.md",
+      "target": "document:docs/failure-modes.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/concepts.md",
+      "target": "document:docs/operating-loops.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/concepts.md",
+      "target": "document:docs/safety.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/failure-modes.md",
+      "target": "document:docs/operating-loops.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/failure-modes.md",
+      "target": "document:docs/safety.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/failure-modes.md",
+      "target": "document:docs/anti-patterns.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "file:docs/assets/css/showcase.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "document:docs/primitives-matrix.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "document:docs/primitives.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "document:docs/loop-design-checklist.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "document:docs/failure-modes.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "document:docs/safety.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "document:docs/pattern-picker.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "document:docs/GITHUB_PAGES.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "document:STATE.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "document:loop-budget.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "document:loop-run-log.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "config:patterns/registry.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "file:tools/loop-audit/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/loop-design-checklist.md",
+      "target": "document:docs/safety.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/loop-design-checklist.md",
+      "target": "document:docs/operating-loops.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/loop-design-checklist.md",
+      "target": "document:AGENTS.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/loop-design-checklist.md",
+      "target": "document:loop-budget.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/loop-design-checklist.md",
+      "target": "document:loop-run-log.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/loop-design-checklist.md",
+      "target": "file:tools/loop-cost/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/multi-loop.md",
+      "target": "document:docs/pattern-picker.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/multi-loop.md",
+      "target": "document:LOOP.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/multi-loop.md",
+      "target": "document:STATE.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/multi-loop.md",
+      "target": "document:loop-run-log.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/multi-loop.md",
+      "target": "file:templates/loop-budget.md.template",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/multi-loop.md",
+      "target": "document:stories/multi-loop-collision.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/operating-loops.md",
+      "target": "document:docs/failure-modes.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/operating-loops.md",
+      "target": "document:docs/safety.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/operating-loops.md",
+      "target": "document:patterns/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/operating-loops.md",
+      "target": "document:loop-run-log.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/operating-loops.md",
+      "target": "document:loop-budget.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/operating-loops.md",
+      "target": "file:tools/loop-init/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/operating-loops.md",
+      "target": "file:tools/loop-audit/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/pattern-picker.md",
+      "target": "document:docs/multi-loop.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/pattern-picker.md",
+      "target": "document:patterns/ci-sweeper.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/pattern-picker.md",
+      "target": "document:patterns/pr-babysitter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/pattern-picker.md",
+      "target": "document:patterns/daily-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/pattern-picker.md",
+      "target": "document:patterns/issue-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/pattern-picker.md",
+      "target": "document:patterns/dependency-sweeper.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/pattern-picker.md",
+      "target": "document:patterns/post-merge-cleanup.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/pattern-picker.md",
+      "target": "document:patterns/changelog-drafter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/pattern-picker.md",
+      "target": "file:tools/loop-init/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/pattern-picker.md",
+      "target": "file:tools/loop-audit/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/pattern-picker.md",
+      "target": "document:loop-budget.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/pattern-picker.md",
+      "target": "document:loop-run-log.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/primitives-matrix.md",
+      "target": "document:docs/primitives.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/primitives-matrix.md",
+      "target": "document:docs/concepts.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/primitives-matrix.md",
+      "target": "document:AGENTS.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/primitives-matrix.md",
+      "target": "file:templates/SKILL.md.loop-triage",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/primitives-matrix.md",
+      "target": "file:templates/SKILL.md.verifier",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/primitives-matrix.md",
+      "target": "file:starters/minimal-loop/STATE.md.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/primitives.md",
+      "target": "document:docs/primitives-matrix.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/primitives.md",
+      "target": "document:docs/concepts.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/primitives.md",
+      "target": "document:docs/loop-design-checklist.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/safety.md",
+      "target": "document:docs/operating-loops.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/safety.md",
+      "target": "document:docs/loop-design-checklist.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/safety.md",
+      "target": "document:docs/anti-patterns.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/safety.md",
+      "target": "document:AGENTS.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/adopters.md",
+      "target": "document:docs/pattern-picker.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

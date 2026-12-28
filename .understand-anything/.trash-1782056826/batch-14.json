@@ -1,0 +1,525 @@
+{
+  "nodes": [
+    {
+      "id": "document:stories/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "stories/README.md",
+      "summary": "生产故事目录索引，汇总各 Loop 模式的真实成败案例，提供新故事贡献模板，并链接至 CONTRIBUTING 与各模式故事文件。",
+      "tags": ["documentation", "entry-point", "failure-stories", "patterns", "community"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:stories/changelog-drafter-week-one.md",
+      "type": "document",
+      "name": "changelog-drafter-week-one.md",
+      "filePath": "stories/changelog-drafter-week-one.md",
+      "summary": "Changelog Drafter 首周 L1 草稿模式生产故事，记录 changelog-scan 与 draft-release-notes 技能成效、Dependabot 噪声调优及 verifier 捕获 breaking change 的经验。",
+      "tags": ["documentation", "failure-stories", "changelog-drafter", "l1-report-only", "verifier"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:stories/daily-triage-report-only.md",
+      "type": "document",
+      "name": "daily-triage-report-only.md",
+      "filePath": "stories/daily-triage-report-only.md",
+      "summary": "Daily Triage 仅报告模式 onboarding 故事，描述 minimal-loop starter 下 L1 分诊校准过程及后续启用 minimal-fix 与 loop-verifier 升级 L2 的路径。",
+      "tags": ["documentation", "failure-stories", "daily-triage", "l1-report-only", "graduation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:stories/dependency-sweeper-week-one.md",
+      "type": "document",
+      "name": "dependency-sweeper-week-one.md",
+      "filePath": "stories/dependency-sweeper-week-one.md",
+      "summary": "Dependency Sweeper 首周 L2 补丁模式故事，记录 CVE 补丁自动化成效，以及 verifier 未执行 npm ci 导致误批准与单日 PR 过多的失败教训。",
+      "tags": ["documentation", "failure-stories", "dependency-sweeper", "verifier", "cost-control"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:stories/l1-to-l2-graduation.md",
+      "type": "document",
+      "name": "l1-to-l2-graduation.md",
+      "filePath": "stories/l1-to-l2-graduation.md",
+      "summary": "Daily Triage 从 L1 升级到 L2 的毕业标准案例，量化分诊准确率提升，并总结启用自动修复前需满足的两周校准、verifier 验证与 loop-audit 分数门槛。",
+      "tags": ["documentation", "failure-stories", "daily-triage", "graduation", "l2-assisted"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:stories/loop-budget-example.md",
+      "type": "document",
+      "name": "loop-budget-example.md",
+      "filePath": "stories/loop-budget-example.md",
+      "summary": "Loop 令牌预算跟踪示例文档，展示多循环日运行量、令牌消耗占比、超预算告警与 kill switch 使用情况，供团队复制到项目根目录。",
+      "tags": ["documentation", "observability", "cost-control", "budget", "example"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:stories/loop-run-log-example.md",
+      "type": "document",
+      "name": "loop-run-log-example.md",
+      "filePath": "stories/loop-run-log-example.md",
+      "summary": "已填充的 Loop 运行日志示例，含 daily-triage、changelog-drafter、post-merge-cleanup 三条 JSON 运行记录，说明如何追加、检索及与预算文件联动。",
+      "tags": ["documentation", "observability", "run-log", "example", "json"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:stories/multi-loop-collision.md",
+      "type": "document",
+      "name": "multi-loop-collision.md",
+      "filePath": "stories/multi-loop-collision.md",
+      "summary": "多 Loop 冲突失败故事，记录 CI Sweeper 与 PR Babysitter 在同一 PR 分支上重复修复导致 token 浪费，推动分支锁与 acting_on 碰撞检测机制。",
+      "tags": ["documentation", "failure-stories", "multi-loop", "ci-sweeper", "pr-babysitter"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:stories/post-merge-cleanup-honest-win.md",
+      "type": "document",
+      "name": "post-merge-cleanup-honest-win.md",
+      "filePath": "stories/post-merge-cleanup-honest-win.md",
+      "summary": "Post-Merge Cleanup 四周试点诚实复盘，涵盖非高峰调度、verifier 拦截 API 文档漂移、Dependabot 噪声过滤及 L1 报告校准后再启用 L2 的成功路径。",
+      "tags": ["documentation", "failure-stories", "post-merge-cleanup", "verifier", "l1-report-only"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:stories/pr-babysitter-week-one.md",
+      "type": "document",
+      "name": "pr-babysitter-week-one.md",
+      "filePath": "stories/pr-babysitter-week-one.md",
+      "summary": "PR Babysitter 首周示例故事，展示状态文件与尝试次数限制如何减少 Slack 打扰，以及 flaky e2e 无限修复循环与通知疲劳的 remediations。",
+      "tags": ["documentation", "failure-stories", "pr-babysitter", "state-file", "verifier"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:stories/why-we-killed-ci-sweeper.md",
+      "type": "document",
+      "name": "why-we-killed-ci-sweeper.md",
+      "filePath": "stories/why-we-killed-ci-sweeper.md",
+      "summary": "CI Sweeper 第四天关停的诚实失败故事，归因于跳过 L1、verifier 同会话、无分支白名单与日预算，并记录事件驱动重建与安全门禁。",
+      "tags": ["documentation", "failure-stories", "ci-sweeper", "cost-control", "kill-switch"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:stories/README.md",
+      "target": "document:CONTRIBUTING.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/README.md",
+      "target": "document:stories/pr-babysitter-week-one.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/README.md",
+      "target": "document:stories/daily-triage-report-only.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/README.md",
+      "target": "document:stories/why-we-killed-ci-sweeper.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/README.md",
+      "target": "document:stories/dependency-sweeper-week-one.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/README.md",
+      "target": "document:stories/multi-loop-collision.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/README.md",
+      "target": "document:stories/l1-to-l2-graduation.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/README.md",
+      "target": "document:stories/changelog-drafter-week-one.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/README.md",
+      "target": "document:stories/post-merge-cleanup-honest-win.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/changelog-drafter-week-one.md",
+      "target": "document:patterns/changelog-drafter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/changelog-drafter-week-one.md",
+      "target": "document:starters/changelog-drafter/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/changelog-drafter-week-one.md",
+      "target": "document:AGENTS.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/changelog-drafter-week-one.md",
+      "target": "document:starters/changelog-drafter/.claude/skills/changelog-scan/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/changelog-drafter-week-one.md",
+      "target": "document:starters/changelog-drafter/.claude/skills/draft-release-notes/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/changelog-drafter-week-one.md",
+      "target": "document:skills/loop-verifier/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/daily-triage-report-only.md",
+      "target": "document:starters/minimal-loop/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/daily-triage-report-only.md",
+      "target": "document:patterns/daily-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/daily-triage-report-only.md",
+      "target": "document:skills/minimal-fix/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/daily-triage-report-only.md",
+      "target": "document:skills/loop-verifier/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/daily-triage-report-only.md",
+      "target": "document:STATE.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/daily-triage-report-only.md",
+      "target": "document:stories/l1-to-l2-graduation.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/dependency-sweeper-week-one.md",
+      "target": "document:patterns/dependency-sweeper.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/dependency-sweeper-week-one.md",
+      "target": "document:skills/loop-verifier/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/dependency-sweeper-week-one.md",
+      "target": "document:LOOP.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/l1-to-l2-graduation.md",
+      "target": "document:patterns/daily-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/l1-to-l2-graduation.md",
+      "target": "document:AGENTS.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/l1-to-l2-graduation.md",
+      "target": "document:tools/loop-audit/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/l1-to-l2-graduation.md",
+      "target": "document:stories/daily-triage-report-only.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/loop-budget-example.md",
+      "target": "file:templates/loop-budget.md.template",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/loop-budget-example.md",
+      "target": "document:loop-budget.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/loop-budget-example.md",
+      "target": "document:LOOP.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/loop-budget-example.md",
+      "target": "document:patterns/daily-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/loop-budget-example.md",
+      "target": "document:patterns/changelog-drafter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/loop-budget-example.md",
+      "target": "document:patterns/post-merge-cleanup.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/loop-run-log-example.md",
+      "target": "file:templates/loop-run-log.md.template",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/loop-run-log-example.md",
+      "target": "file:templates/loop-budget.md.template",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/loop-run-log-example.md",
+      "target": "document:STATE.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/loop-run-log-example.md",
+      "target": "document:patterns/daily-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/loop-run-log-example.md",
+      "target": "document:patterns/changelog-drafter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/loop-run-log-example.md",
+      "target": "document:patterns/post-merge-cleanup.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/loop-run-log-example.md",
+      "target": "document:stories/loop-budget-example.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/multi-loop-collision.md",
+      "target": "document:docs/multi-loop.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/multi-loop-collision.md",
+      "target": "document:patterns/ci-sweeper.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/multi-loop-collision.md",
+      "target": "document:patterns/pr-babysitter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/multi-loop-collision.md",
+      "target": "document:stories/pr-babysitter-week-one.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/multi-loop-collision.md",
+      "target": "document:stories/why-we-killed-ci-sweeper.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/post-merge-cleanup-honest-win.md",
+      "target": "document:patterns/post-merge-cleanup.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/post-merge-cleanup-honest-win.md",
+      "target": "document:LOOP.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/post-merge-cleanup-honest-win.md",
+      "target": "document:starters/post-merge-cleanup/.claude/skills/post-merge-scan/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/post-merge-cleanup-honest-win.md",
+      "target": "document:skills/minimal-fix/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/post-merge-cleanup-honest-win.md",
+      "target": "document:skills/loop-verifier/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/post-merge-cleanup-honest-win.md",
+      "target": "document:patterns/pr-babysitter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/post-merge-cleanup-honest-win.md",
+      "target": "document:stories/l1-to-l2-graduation.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/pr-babysitter-week-one.md",
+      "target": "document:patterns/pr-babysitter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/pr-babysitter-week-one.md",
+      "target": "document:skills/minimal-fix/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/pr-babysitter-week-one.md",
+      "target": "document:skills/loop-verifier/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/why-we-killed-ci-sweeper.md",
+      "target": "document:patterns/ci-sweeper.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/why-we-killed-ci-sweeper.md",
+      "target": "document:LOOP.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/why-we-killed-ci-sweeper.md",
+      "target": "document:loop-budget.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:stories/why-we-killed-ci-sweeper.md",
+      "target": "document:examples/github-actions/ci-sweeper.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

@@ -1,0 +1,2828 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "cb4f4eaad033666b543058d2d7b44d2d99d9386e",
+  "generatedAt": "2026-06-21T15:47:02.664Z",
+  "files": {
+    "_config.yml": {
+      "filePath": "_config.yml",
+      "contentHash": "80a4163889a6780a171d85d0a633786309cfbe6a12754b700d9ef899ce4bd6d6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": true
+    },
+    ".github/dependabot.yml": {
+      "filePath": ".github/dependabot.yml",
+      "contentHash": "010c724ab99f2520431653c5cb0bd13b664fa6193bfd433a34d3bdaf83a21f94",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": true
+    },
+    ".github/FUNDING.yml": {
+      "filePath": ".github/FUNDING.yml",
+      "contentHash": "cdd8e68b325b82d8f9b7881c9e67f0f913d9e7eecd6b13086dedc79ad44191c5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    ".github/ISSUE_TEMPLATE/bug-report.md": {
+      "filePath": ".github/ISSUE_TEMPLATE/bug-report.md",
+      "contentHash": "7f0998d73863fc10a4f62c2f08b4879638a12a3e44c3c110886f42ccbd394386",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    ".github/ISSUE_TEMPLATE/config.yml": {
+      "filePath": ".github/ISSUE_TEMPLATE/config.yml",
+      "contentHash": "2e23b3159bb15a183236105005ead9af52375154d621af10430ae86cf66574be",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    ".github/ISSUE_TEMPLATE/pattern-request.md": {
+      "filePath": ".github/ISSUE_TEMPLATE/pattern-request.md",
+      "contentHash": "f44b34f6745f7d5e8b01d361b9e94350f77ab9588f95fe04d01f995664424581",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    ".github/ISSUE_TEMPLATE/share-story.md": {
+      "filePath": ".github/ISSUE_TEMPLATE/share-story.md",
+      "contentHash": "81b0389865d89f615fac055742779b5d6a0e53f6cabb7b57d52d1acdbae956c9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    ".github/PULL_REQUEST_TEMPLATE.md": {
+      "filePath": ".github/PULL_REQUEST_TEMPLATE.md",
+      "contentHash": "0aca2b12a13407555fa7fa9beb8201454b0146f12cd3b49d3381e050c1559f8c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    ".github/ruleset-main-protection.json": {
+      "filePath": ".github/ruleset-main-protection.json",
+      "contentHash": "189430b0652bfef90e616003f57d12eefcbd9fc09a915a0757c507da9d8e0105",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 37,
+      "hasStructuralAnalysis": true
+    },
+    ".github/workflows/audit.yml": {
+      "filePath": ".github/workflows/audit.yml",
+      "contentHash": "78aa5dc8d22152aa409eaff36c7731957aaa188c1c01991e71e3751c0c0f75fa",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 60,
+      "hasStructuralAnalysis": true
+    },
+    ".github/workflows/changelog-drafter.yml": {
+      "filePath": ".github/workflows/changelog-drafter.yml",
+      "contentHash": "ad1ec346d12bc1ab5122d93e5546268e51f6def49dda4fb136c02aadbcfc02c1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 86,
+      "hasStructuralAnalysis": true
+    },
+    ".github/workflows/daily-triage.yml": {
+      "filePath": ".github/workflows/daily-triage.yml",
+      "contentHash": "a868356c9739eb659caa13a4c4a806351477e823361bda472bf899eb704755cf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 228,
+      "hasStructuralAnalysis": true
+    },
+    ".github/workflows/release-loop-audit.yml": {
+      "filePath": ".github/workflows/release-loop-audit.yml",
+      "contentHash": "d08854e7fe1774aed992883b1629d1637ab4b1472ed26b04fa4c81ee54f051b8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    ".github/workflows/release-loop-cost.yml": {
+      "filePath": ".github/workflows/release-loop-cost.yml",
+      "contentHash": "93f1606845c43709a36907ea473c472f2b973eb31bf486dd965c4b33bf3c1651",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    ".github/workflows/release-loop-init.yml": {
+      "filePath": ".github/workflows/release-loop-init.yml",
+      "contentHash": "4ec9c162766f9b806e975771f78dfef1231a88357851ecde1ab09c7d73c5e827",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 33,
+      "hasStructuralAnalysis": true
+    },
+    ".github/workflows/validate-patterns.yml": {
+      "filePath": ".github/workflows/validate-patterns.yml",
+      "contentHash": "60c55feffaab24c26e52c7a39b0996b6390b4509f4e6d617d83ec5d57272dddf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": true
+    },
+    ".understand-anything/.understandignore": {
+      "filePath": ".understand-anything/.understandignore",
+      "contentHash": "4ce59aa1577f1b2f8f184879737cf932584a06525f4b714efbc5a4fcb9a4724a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 65,
+      "hasStructuralAnalysis": false
+    },
+    ".understand-anything/config.json": {
+      "filePath": ".understand-anything/config.json",
+      "contentHash": "a7264bbf475919dc802fa4e8cd6191848a2e9a231e57b1950aa5dd3dc2af72a5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "AGENTS.md": {
+      "filePath": "AGENTS.md",
+      "contentHash": "448097b72d7e5f9ddc0520d49668a9e7914870c6716f7c865c096a7814deb18e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "CODEOWNERS": {
+      "filePath": "CODEOWNERS",
+      "contentHash": "414859ee3c36e8a3350158c368e3803bdf5d27c8d800bba3a63ffd16732fc1c8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": false
+    },
+    "CONTRIBUTING.md": {
+      "filePath": "CONTRIBUTING.md",
+      "contentHash": "c15bb6d6658f3d8c6f0f4ae52b4200ce4f2f523f9aa8c2d91a3d0095d99aec81",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 60,
+      "hasStructuralAnalysis": true
+    },
+    "docs/_config.yml": {
+      "filePath": "docs/_config.yml",
+      "contentHash": "90d1c2d8394e4a5174f18ff23ccbbde9b59b4be622340efa16260bb79b6b1f8a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "docs/adopters.md": {
+      "filePath": "docs/adopters.md",
+      "contentHash": "191ceb905d0858bca7bbd7da8bf1efe7441ad44153ee7f041cd53018b0e20298",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": true
+    },
+    "docs/anti-patterns.md": {
+      "filePath": "docs/anti-patterns.md",
+      "contentHash": "b592393cd9c444221699a403d71746ec59a5bdf6d3363249afc0ba980cda5c3b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 83,
+      "hasStructuralAnalysis": true
+    },
+    "docs/assets/css/showcase.css": {
+      "filePath": "docs/assets/css/showcase.css",
+      "contentHash": "5e3a147d1c99b2291aae84cebbe459164fb1da61a8fd3ee28a8e3ae7f99b9d04",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 715,
+      "hasStructuralAnalysis": false
+    },
+    "docs/concepts.md": {
+      "filePath": "docs/concepts.md",
+      "contentHash": "5a563cfbde09a1f4e696bf5e44a9a235d2373ab27632931ee4f96fdf09fd1813",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 93,
+      "hasStructuralAnalysis": true
+    },
+    "docs/failure-modes.md": {
+      "filePath": "docs/failure-modes.md",
+      "contentHash": "43accfa806c9a49ef257c6c6218443c138caee0d1afe1a5c2f9c33b23e38cace",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 197,
+      "hasStructuralAnalysis": true
+    },
+    "docs/GITHUB_PAGES.md": {
+      "filePath": "docs/GITHUB_PAGES.md",
+      "contentHash": "5e12256320379df62bffb6f28c8a7678ab0c9bd24f2c69620ac96e6e2abfd550",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": true
+    },
+    "docs/index.html": {
+      "filePath": "docs/index.html",
+      "contentHash": "9a3903e00351d386394ebc50f36f7d534e9cfd536ae358f0efa6e37b2d714b10",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 688,
+      "hasStructuralAnalysis": false
+    },
+    "docs/loop-design-checklist.md": {
+      "filePath": "docs/loop-design-checklist.md",
+      "contentHash": "6866b353891e96d169ab45c4c6f6583db9dce6bba9821ed775f0b4990bd2422a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 98,
+      "hasStructuralAnalysis": true
+    },
+    "docs/multi-loop.md": {
+      "filePath": "docs/multi-loop.md",
+      "contentHash": "5ea77d92bcc2fb3d745164fba66f0130af045a88564836811ee0d540f7709036",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 73,
+      "hasStructuralAnalysis": true
+    },
+    "docs/operating-loops.md": {
+      "filePath": "docs/operating-loops.md",
+      "contentHash": "fdf1e98d60cae143f12ae8349323a87d661f8815f03b416307f9eb508c273e46",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 125,
+      "hasStructuralAnalysis": true
+    },
+    "docs/pattern-picker.md": {
+      "filePath": "docs/pattern-picker.md",
+      "contentHash": "ef8e3548bcebba3f3c0b486f169a8ba6adbb8bd57654361ec04089c669317ec3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 70,
+      "hasStructuralAnalysis": true
+    },
+    "docs/primitives-matrix.md": {
+      "filePath": "docs/primitives-matrix.md",
+      "contentHash": "1d89aa13795edafc968b1ca05b468968f0ee01aa205566b843098c9a9586323b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 93,
+      "hasStructuralAnalysis": true
+    },
+    "docs/primitives.md": {
+      "filePath": "docs/primitives.md",
+      "contentHash": "8bfcfde7c0574f5cc7701c20efbf6f6a3734f8629a1b17800ceafcff13149f2b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 98,
+      "hasStructuralAnalysis": true
+    },
+    "docs/RELEASE.md": {
+      "filePath": "docs/RELEASE.md",
+      "contentHash": "47e35c5e3a0b57db1155ebe9831ed8b1d03d7316702f01eda3428fbb814f836a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 65,
+      "hasStructuralAnalysis": true
+    },
+    "docs/safety.md": {
+      "filePath": "docs/safety.md",
+      "contentHash": "28005e7110a1d64e83492660dcfc9c6f99c502255b7c28131eb95888ab274c86",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 96,
+      "hasStructuralAnalysis": true
+    },
+    "examples/claude-code/changelog-drafter.md": {
+      "filePath": "examples/claude-code/changelog-drafter.md",
+      "contentHash": "8ac7f7d1dd0b80560b14080e25b3e82f795e74b3080beec52266c4c61aa9aace",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "examples/claude-code/ci-sweeper.md": {
+      "filePath": "examples/claude-code/ci-sweeper.md",
+      "contentHash": "8342026bfc12177b8b15e4869c99e3b2a15a256c607a9be66491735a3d299614",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "examples/claude-code/daily-triage.md": {
+      "filePath": "examples/claude-code/daily-triage.md",
+      "contentHash": "f1fc4e54cf267b6ed4ec5b9b704f857ccde41bdf1a8fe4b4cf917b351bc91fa8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": true
+    },
+    "examples/claude-code/dependency-sweeper.md": {
+      "filePath": "examples/claude-code/dependency-sweeper.md",
+      "contentHash": "5513fc7ad75fcf04b0670aee228c0205972986719985a8e64db1f0926036e771",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "examples/claude-code/issue-triage.md": {
+      "filePath": "examples/claude-code/issue-triage.md",
+      "contentHash": "f6bb1cf1bc971d7e123cb95e5a62776c537caf7a4339d0578888c1adcba51277",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 61,
+      "hasStructuralAnalysis": true
+    },
+    "examples/claude-code/post-merge-cleanup.md": {
+      "filePath": "examples/claude-code/post-merge-cleanup.md",
+      "contentHash": "ab586998c03a5bec1a366d177c6de2e0bd05623832c090a9d07285ba2758f2c0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "examples/claude-code/pr-babysitter.md": {
+      "filePath": "examples/claude-code/pr-babysitter.md",
+      "contentHash": "9a8f34b7908953655c74c176ca4dc315c17942486d61e8f65599c72095666ecd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "examples/codex/changelog-drafter.md": {
+      "filePath": "examples/codex/changelog-drafter.md",
+      "contentHash": "3238c690c9d04e20680416d4ea9d368b5a1a2b27b830290e18f769c02b9d1b98",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": true
+    },
+    "examples/codex/ci-sweeper.md": {
+      "filePath": "examples/codex/ci-sweeper.md",
+      "contentHash": "06df7ed0823692f6d26e4baf56411e8b110ba24443f85ba77fe2a6d127957ccd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": true
+    },
+    "examples/codex/daily-triage.md": {
+      "filePath": "examples/codex/daily-triage.md",
+      "contentHash": "3eefaaf71b9d3d1325a2c7d15871615152696e010d4111e62af23e25884c445d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 48,
+      "hasStructuralAnalysis": true
+    },
+    "examples/codex/dependency-sweeper.md": {
+      "filePath": "examples/codex/dependency-sweeper.md",
+      "contentHash": "c3aa02e6f2495ed3be78aca43e11643550256acfb8c6a5ce12388a6f2f54b935",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": true
+    },
+    "examples/codex/issue-triage.md": {
+      "filePath": "examples/codex/issue-triage.md",
+      "contentHash": "d8c9b296e1bca94985a809930d65015370013f15b61b20c1f7f7d19afd09d2c4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 74,
+      "hasStructuralAnalysis": true
+    },
+    "examples/codex/post-merge-cleanup.md": {
+      "filePath": "examples/codex/post-merge-cleanup.md",
+      "contentHash": "bf272d05a1ad5ac52e6c13e9bf3c24a365aecc80e5c9653b6eee2e05d72deaa1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": true
+    },
+    "examples/codex/pr-babysitter.md": {
+      "filePath": "examples/codex/pr-babysitter.md",
+      "contentHash": "4c97b954cbca3b1d13a859a62cfbab8902c2e9d82321f014ad2fc75eb8649ab1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 38,
+      "hasStructuralAnalysis": true
+    },
+    "examples/github-actions/changelog-drafter.yml": {
+      "filePath": "examples/github-actions/changelog-drafter.yml",
+      "contentHash": "421627a8421c14e0e337552d8a49209577691c082b6de59af296296ac8d6b8e6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 44,
+      "hasStructuralAnalysis": true
+    },
+    "examples/github-actions/ci-sweeper.yml": {
+      "filePath": "examples/github-actions/ci-sweeper.yml",
+      "contentHash": "73937d781e0a63a9067ca9a20b242f5e3e5025a20a8b0ce63ef8b95b1391f023",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 43,
+      "hasStructuralAnalysis": true
+    },
+    "examples/github-actions/daily-triage.yml": {
+      "filePath": "examples/github-actions/daily-triage.yml",
+      "contentHash": "40ee5fb8b81994098d86ddd86933503bcc87c259e6d96b3c4ddfc3d179be5b94",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 54,
+      "hasStructuralAnalysis": true
+    },
+    "examples/github-actions/dependency-sweeper.yml": {
+      "filePath": "examples/github-actions/dependency-sweeper.yml",
+      "contentHash": "7ec2e70108d9bbc71c692ac5c55df7dbb555f43a9bc22d851c5c9cf3067f4d63",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "examples/github-actions/issue-triage.yml": {
+      "filePath": "examples/github-actions/issue-triage.yml",
+      "contentHash": "31c34feaa24a76ee1d6a614d9ddd83c7e6ae12e1a1331f69d3709fe62b1b78bb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 53,
+      "hasStructuralAnalysis": true
+    },
+    "examples/github-actions/post-merge-cleanup.yml": {
+      "filePath": "examples/github-actions/post-merge-cleanup.yml",
+      "contentHash": "925b26f501290a1d86a289ae25baa71c64552997f0f628237dae7f5c41caa324",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "examples/github-actions/pr-babysitter.yml": {
+      "filePath": "examples/github-actions/pr-babysitter.yml",
+      "contentHash": "ce45b85a282055f214a65e46895093b0e422d6cebef7c54a00133396d36101e6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "examples/github-actions/README.md": {
+      "filePath": "examples/github-actions/README.md",
+      "contentHash": "ba46606e8d789d7e258061b5145ce2ef8ffa69336f6515e719a3071b948cd245",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": true
+    },
+    "examples/grok/changelog-drafter.md": {
+      "filePath": "examples/grok/changelog-drafter.md",
+      "contentHash": "41596d4a190a2c20b4085104b7f2ce06f236f4f9087093b1325ec321c43f62c1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": true
+    },
+    "examples/grok/ci-sweeper.md": {
+      "filePath": "examples/grok/ci-sweeper.md",
+      "contentHash": "404f297fa475a17c382142fed7fd6b5ab41b2e2d166ddbe626ea7646b0a5b37b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "examples/grok/daily-triage.md": {
+      "filePath": "examples/grok/daily-triage.md",
+      "contentHash": "193f73d2730e587313186e4a31362b2f781c2fb988a1709d29e7fa0fe04724fb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 60,
+      "hasStructuralAnalysis": true
+    },
+    "examples/grok/dependency-sweeper.md": {
+      "filePath": "examples/grok/dependency-sweeper.md",
+      "contentHash": "84e32cc1eb01451192684caa779825af10885d231bcce900ffe1532d47517fea",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "examples/grok/issue-triage.md": {
+      "filePath": "examples/grok/issue-triage.md",
+      "contentHash": "647fecdd912ea6e5e134ba7d738cfd4d2e93aebcd079dec10cb7cec8654d0c97",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 73,
+      "hasStructuralAnalysis": true
+    },
+    "examples/grok/post-merge-cleanup.md": {
+      "filePath": "examples/grok/post-merge-cleanup.md",
+      "contentHash": "06c78e6985a37cdd7214a612326724ce1256c77a9d34b040137755dfb1bd23d2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "examples/grok/pr-babysitter.md": {
+      "filePath": "examples/grok/pr-babysitter.md",
+      "contentHash": "737f8499913e4eac05639276d0e023f1651f71200941a82a3b4a554520a8e084",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "examples/grok/README.md": {
+      "filePath": "examples/grok/README.md",
+      "contentHash": "052978f7662bad0e0fef9cface567495b2b4244f76a04511664cca51dd66d6d9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": true
+    },
+    "examples/mcp/github-propose.json": {
+      "filePath": "examples/mcp/github-propose.json",
+      "contentHash": "fbcaf3c4ba952c62dae384d3a6f17c9d7625067a63f01a157cc70562ef9fe2df",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "examples/mcp/github-readonly.mcp.json": {
+      "filePath": "examples/mcp/github-readonly.mcp.json",
+      "contentHash": "20d6d0454d6c9a2775dbe410e52a04a2beb0026c130e7a67684592bbb48e233e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "examples/mcp/linear.json": {
+      "filePath": "examples/mcp/linear.json",
+      "contentHash": "47ac3712207a7e4f36288c80b13a7d4bc0bb3ecf04cfe66354e94fc7baced311",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "examples/mcp/README.md": {
+      "filePath": "examples/mcp/README.md",
+      "contentHash": "0979d93f438bae4ee107f912c29d6f03320462cbc1ff6a0df6dd080795afab9c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 44,
+      "hasStructuralAnalysis": true
+    },
+    "examples/mcp/safe-write-pattern.md": {
+      "filePath": "examples/mcp/safe-write-pattern.md",
+      "contentHash": "028fabee465d61c4cacebcd1dbea06921ee4bf1648fb6ea2975df3d16c88c4ac",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "examples/mcp/slack-read.json": {
+      "filePath": "examples/mcp/slack-read.json",
+      "contentHash": "cea551eafa4d334bba0c613ff587e47b414dfb8064715ced4069ff0fd4b4f566",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": true
+    },
+    "examples/README.md": {
+      "filePath": "examples/README.md",
+      "contentHash": "ca1722deb402b20f67748c66604398b634abda7e0a823e3de444d4a15f160815",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "loop-budget.md": {
+      "filePath": "loop-budget.md",
+      "contentHash": "e2588511ff4f15019e2446b9007b70cbde021fdc71793dc2d90c7b9527310659",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "loop-run-log.md": {
+      "filePath": "loop-run-log.md",
+      "contentHash": "a3b3be516c4f03e241952576573304707df3765bb12ce7a6026f13f69f5d1cd5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
+    "LOOP.md": {
+      "filePath": "LOOP.md",
+      "contentHash": "00ccf4069d87a295e7406e84561281052d8422ae7dc05cc454666ba0f85db799",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 81,
+      "hasStructuralAnalysis": true
+    },
+    "package.json": {
+      "filePath": "package.json",
+      "contentHash": "6c91d7d41e99a6af53695f86b25659d31330c7806664a9dcde5dd0969d5b1e10",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": true
+    },
+    "patterns/changelog-drafter.md": {
+      "filePath": "patterns/changelog-drafter.md",
+      "contentHash": "80109c1262f0abdc54841c71b74b54d3121d206687596b8326fa76f8edffc69a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 125,
+      "hasStructuralAnalysis": true
+    },
+    "patterns/ci-sweeper.md": {
+      "filePath": "patterns/ci-sweeper.md",
+      "contentHash": "ead9b172f4a234c5c67a22d9eca9a2e9a362f0e5f3e7462cc2e6b4f83c4c03dd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 118,
+      "hasStructuralAnalysis": true
+    },
+    "patterns/daily-triage.md": {
+      "filePath": "patterns/daily-triage.md",
+      "contentHash": "adca1a2db418ad07eb5e48ed53f53160ec4858b7656ac39d785f7a75137afa06",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 116,
+      "hasStructuralAnalysis": true
+    },
+    "patterns/dependency-sweeper.md": {
+      "filePath": "patterns/dependency-sweeper.md",
+      "contentHash": "eacb5fab7a5b0a80e0d4fa8f5c931d63a5c4e0d0710403b3bf31badbb1803270",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 112,
+      "hasStructuralAnalysis": true
+    },
+    "patterns/issue-triage.md": {
+      "filePath": "patterns/issue-triage.md",
+      "contentHash": "d7de7346c5a7c3353d1f2ba8b867985f86b970f94238ebac29f2f5d1ce40f179",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 95,
+      "hasStructuralAnalysis": true
+    },
+    "patterns/post-merge-cleanup.md": {
+      "filePath": "patterns/post-merge-cleanup.md",
+      "contentHash": "98c2fefb10085ff054806f2c7a5ee5f1cd745fbbbec2d3cf3da736c078e42c5a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 116,
+      "hasStructuralAnalysis": true
+    },
+    "patterns/pr-babysitter.md": {
+      "filePath": "patterns/pr-babysitter.md",
+      "contentHash": "39d2353040aceba60d32e1b99baddf5e32bcd44f8b68cd01d630f72ee48ec71d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 109,
+      "hasStructuralAnalysis": true
+    },
+    "patterns/README.md": {
+      "filePath": "patterns/README.md",
+      "contentHash": "90bbf8641d0f4d708a14d244f2370fecc35099f01a803a1709e4f25e231f7582",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 38,
+      "hasStructuralAnalysis": true
+    },
+    "patterns/registry.schema.json": {
+      "filePath": "patterns/registry.schema.json",
+      "contentHash": "29f67e1289ab34eeb3f1dbee73a65d49bd134a894c3caacd9bd9e0bcab375a3d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 105,
+      "hasStructuralAnalysis": true
+    },
+    "patterns/registry.yaml": {
+      "filePath": "patterns/registry.yaml",
+      "contentHash": "fdb557c6f14e899b27c36c2cc74b961c0ffd9931fc1a186d77ded331767c05b4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 151,
+      "hasStructuralAnalysis": true
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "9e75f40ec19e303b02680c85d3d54a213b47bf1dfd87bc2cdfb03288f61b600f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 224,
+      "hasStructuralAnalysis": true
+    },
+    "resources/sources.md": {
+      "filePath": "resources/sources.md",
+      "contentHash": "d3a077c21de2a2c2b48942f4957c2ecdb7aa72aed9d73722c06958a854f06762",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 47,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/append-run-log.mjs": {
+      "filePath": "scripts/append-run-log.mjs",
+      "contentHash": "526beac825bcbeb6f39a07f711fe1fbea07ceb85a817a5d45c21063a480beca0",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "readFile",
+            "writeFile"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 48,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/before-after-demo.sh": {
+      "filePath": "scripts/before-after-demo.sh",
+      "contentHash": "bae4cfeca4f52f63e02894f5c5e74dceeb56afde1f7c2f1ecbb7ab3e961598ff",
+      "functions": [
+        {
+          "name": "run_audit",
+          "params": [],
+          "exported": false,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 56,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/check-loop-init-sync.mjs": {
+      "filePath": "scripts/check-loop-init-sync.mjs",
+      "contentHash": "2aa934b3945c1d375f1133222c5a7aaf22af5a2dbf3e90988f5d6964e3eff0a3",
+      "functions": [
+        {
+          "name": "fail",
+          "params": [
+            "msg"
+          ],
+          "exported": false,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "readFile"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "path"
+          ]
+        },
+        {
+          "source": "node:url",
+          "specifiers": [
+            "fileURLToPath"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "yaml"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/ci-audit-gates.sh": {
+      "filePath": "scripts/ci-audit-gates.sh",
+      "contentHash": "5af9372acf01b06d999fe7a3c02aea25f284d0bb2b04fa798893970cf6044462",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 41,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/ci-validate-gates.sh": {
+      "filePath": "scripts/ci-validate-gates.sh",
+      "contentHash": "8b20c9889653cea49bd1853e8605acc617f29c2a8fbee78e430126950087348c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/upload-social-preview.sh": {
+      "filePath": "scripts/upload-social-preview.sh",
+      "contentHash": "1d7b36905a86b7804c46e9e94066572e564a31d60a66804db97f44dc0ed93b4b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/validate-registry.mjs": {
+      "filePath": "scripts/validate-registry.mjs",
+      "contentHash": "315331eac999bdcb889f7f37a14685cd4aa08adf111a6c99448cd14c209a92c9",
+      "functions": [
+        {
+          "name": "fail",
+          "params": [
+            "msg"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "validatePattern",
+          "params": [
+            "p",
+            "index"
+          ],
+          "exported": false,
+          "lineCount": 34
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": false,
+          "lineCount": 51
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "readFile",
+            "readdir",
+            "stat"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "path"
+          ]
+        },
+        {
+          "source": "node:url",
+          "specifiers": [
+            "fileURLToPath"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "yaml"
+          ]
+        },
+        {
+          "source": "ajv",
+          "specifiers": [
+            "Ajv"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 117,
+      "hasStructuralAnalysis": true
+    },
+    "SECURITY.md": {
+      "filePath": "SECURITY.md",
+      "contentHash": "7fa5efecbdc560cb58bae4822698e1d72c754731fc9488c2e64dd019143612ed",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 38,
+      "hasStructuralAnalysis": true
+    },
+    "skills/loop-budget/SKILL.md": {
+      "filePath": "skills/loop-budget/SKILL.md",
+      "contentHash": "1e39b940cadc76bfee7cc2b2fd3f7f32e81a975398fc43672fb3df70a1188aca",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": true
+    },
+    "skills/loop-triage/SKILL.md": {
+      "filePath": "skills/loop-triage/SKILL.md",
+      "contentHash": "d4c54d2aa2bbf4be74ac560230edc6ed4d4de33fee8c360e29bb389ce25d4b3a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 46,
+      "hasStructuralAnalysis": true
+    },
+    "skills/loop-verifier/SKILL.md": {
+      "filePath": "skills/loop-verifier/SKILL.md",
+      "contentHash": "d8a06f7cb07d68d214e5d832ea946b385e656c28e29cee67cf5894e5063ee4db",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 48,
+      "hasStructuralAnalysis": true
+    },
+    "skills/minimal-fix/SKILL.md": {
+      "filePath": "skills/minimal-fix/SKILL.md",
+      "contentHash": "85e2ac0502e63e4202724d79c944e44533552328630c8ea5ce13855f4c83a832",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 52,
+      "hasStructuralAnalysis": true
+    },
+    "starters/changelog-drafter/.claude/agents/verifier.md": {
+      "filePath": "starters/changelog-drafter/.claude/agents/verifier.md",
+      "contentHash": "171a046d069643f838c9d286d0631b6e0e4e3e0b4b4c7adf360190af36e833ef",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": true
+    },
+    "starters/changelog-drafter/.claude/skills/changelog-scan/SKILL.md": {
+      "filePath": "starters/changelog-drafter/.claude/skills/changelog-scan/SKILL.md",
+      "contentHash": "2faae366f0a658fc65c6a85668ebbe2d85f2c40b9f186384c241c1cb71b124e2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "starters/changelog-drafter/.claude/skills/draft-release-notes/SKILL.md": {
+      "filePath": "starters/changelog-drafter/.claude/skills/draft-release-notes/SKILL.md",
+      "contentHash": "12c8907d193e69816f0c98a05ab42e57cff40a7effe1e946ec976025cb4651d3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "starters/changelog-drafter/.codex/agents/verifier.toml": {
+      "filePath": "starters/changelog-drafter/.codex/agents/verifier.toml",
+      "contentHash": "6bc21265d62a3ee3c8e7f00832fca9572a412c3dca4c549cbd40c47430aff08f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": true
+    },
+    "starters/changelog-drafter/.codex/skills/changelog-scan/SKILL.md": {
+      "filePath": "starters/changelog-drafter/.codex/skills/changelog-scan/SKILL.md",
+      "contentHash": "2a3748fb140b396c81fd6185bdcd40b1470f035db984070f0ca535151f0f24b0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": true
+    },
+    "starters/changelog-drafter/.codex/skills/draft-release-notes/SKILL.md": {
+      "filePath": "starters/changelog-drafter/.codex/skills/draft-release-notes/SKILL.md",
+      "contentHash": "c09078774a9e62437b1eebfc9cee09eda6e0b86d861a985becdb81f721885f5c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": true
+    },
+    "starters/changelog-drafter/.grok/skills/changelog-scan/SKILL.md": {
+      "filePath": "starters/changelog-drafter/.grok/skills/changelog-scan/SKILL.md",
+      "contentHash": "760fb72903521105ea9bc2676fce5d3bdd93a7fa884b0963861b29a4323d4e0d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 53,
+      "hasStructuralAnalysis": true
+    },
+    "starters/changelog-drafter/.grok/skills/draft-release-notes/SKILL.md": {
+      "filePath": "starters/changelog-drafter/.grok/skills/draft-release-notes/SKILL.md",
+      "contentHash": "ea028e3a8ee29ec93a4c3d75cdddd018f015fa2cedcbc6b13dfa0c3c95ae69d7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 65,
+      "hasStructuralAnalysis": true
+    },
+    "starters/changelog-drafter/.grok/skills/loop-verifier/SKILL.md": {
+      "filePath": "starters/changelog-drafter/.grok/skills/loop-verifier/SKILL.md",
+      "contentHash": "d8e7bacf4e373f45415a969ed4e41b95cd6b6a495964bb532dfcadd29ebdb860",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": true
+    },
+    "starters/changelog-drafter/changelog-drafter-state.md.example": {
+      "filePath": "starters/changelog-drafter/changelog-drafter-state.md.example",
+      "contentHash": "8eb956add458563118fab998763ea0a41174ac411f0579efbd01f99f66a28d2a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": false
+    },
+    "starters/changelog-drafter/LOOP.md": {
+      "filePath": "starters/changelog-drafter/LOOP.md",
+      "contentHash": "db3b5474a33504309b4b2ba4b591f8b10d6ffb1737961f621e3da2296eeee53d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 32,
+      "hasStructuralAnalysis": true
+    },
+    "starters/changelog-drafter/README.md": {
+      "filePath": "starters/changelog-drafter/README.md",
+      "contentHash": "9f3e4d99c144d43dc121b56737e88ec9fef255b3416197e98c2d47a65f2e6f75",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 48,
+      "hasStructuralAnalysis": true
+    },
+    "starters/ci-sweeper/.claude/agents/loop-verifier.md": {
+      "filePath": "starters/ci-sweeper/.claude/agents/loop-verifier.md",
+      "contentHash": "0107bdff4c8cfd2a1a92d05a38ea8f69cbc8baed5fdf9a1f39739d8c8370a841",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "starters/ci-sweeper/.claude/skills/ci-triage/SKILL.md": {
+      "filePath": "starters/ci-sweeper/.claude/skills/ci-triage/SKILL.md",
+      "contentHash": "97f236c41f2f2e7a13dd2e63c80dc11e52c1f8421a7633989fae87b4f1b228fb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "starters/ci-sweeper/.codex/agents/verifier.toml": {
+      "filePath": "starters/ci-sweeper/.codex/agents/verifier.toml",
+      "contentHash": "a689ee3be32e54285dda4a4990de8ef7161b0a17e18725d7941484e103a6e2d0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "starters/ci-sweeper/.codex/skills/ci-triage/SKILL.md": {
+      "filePath": "starters/ci-sweeper/.codex/skills/ci-triage/SKILL.md",
+      "contentHash": "97f236c41f2f2e7a13dd2e63c80dc11e52c1f8421a7633989fae87b4f1b228fb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "starters/ci-sweeper/.grok/skills/ci-triage/SKILL.md": {
+      "filePath": "starters/ci-sweeper/.grok/skills/ci-triage/SKILL.md",
+      "contentHash": "97f236c41f2f2e7a13dd2e63c80dc11e52c1f8421a7633989fae87b4f1b228fb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "starters/ci-sweeper/ci-sweeper-state.md.example": {
+      "filePath": "starters/ci-sweeper/ci-sweeper-state.md.example",
+      "contentHash": "5705bf144132342352e8074636bd2008ac1aee3059d13b3c7b59a432a56905cc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "starters/ci-sweeper/README.md": {
+      "filePath": "starters/ci-sweeper/README.md",
+      "contentHash": "bb86224a599baa36b385327fd06b84dc513f25518adf0517f3d324caa9feb41c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 27,
+      "hasStructuralAnalysis": true
+    },
+    "starters/dependency-sweeper/.claude/agents/loop-verifier.md": {
+      "filePath": "starters/dependency-sweeper/.claude/agents/loop-verifier.md",
+      "contentHash": "0107bdff4c8cfd2a1a92d05a38ea8f69cbc8baed5fdf9a1f39739d8c8370a841",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "starters/dependency-sweeper/.claude/skills/dependency-triage/SKILL.md": {
+      "filePath": "starters/dependency-sweeper/.claude/skills/dependency-triage/SKILL.md",
+      "contentHash": "05423a880a201cf86debf8fd65597a9d475f4395de46a7b878e7ebac50c80d42",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": true
+    },
+    "starters/dependency-sweeper/.codex/agents/verifier.toml": {
+      "filePath": "starters/dependency-sweeper/.codex/agents/verifier.toml",
+      "contentHash": "a689ee3be32e54285dda4a4990de8ef7161b0a17e18725d7941484e103a6e2d0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "starters/dependency-sweeper/.codex/skills/dependency-triage/SKILL.md": {
+      "filePath": "starters/dependency-sweeper/.codex/skills/dependency-triage/SKILL.md",
+      "contentHash": "05423a880a201cf86debf8fd65597a9d475f4395de46a7b878e7ebac50c80d42",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": true
+    },
+    "starters/dependency-sweeper/.grok/skills/dependency-triage/SKILL.md": {
+      "filePath": "starters/dependency-sweeper/.grok/skills/dependency-triage/SKILL.md",
+      "contentHash": "05423a880a201cf86debf8fd65597a9d475f4395de46a7b878e7ebac50c80d42",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": true
+    },
+    "starters/dependency-sweeper/dependency-sweeper-state.md.example": {
+      "filePath": "starters/dependency-sweeper/dependency-sweeper-state.md.example",
+      "contentHash": "9ce94875540d2e58ea7b2f5cce3a96ab3fa006d2e2e82a67fb39ee6800d991a1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": false
+    },
+    "starters/dependency-sweeper/LOOP.md": {
+      "filePath": "starters/dependency-sweeper/LOOP.md",
+      "contentHash": "7fc6255a92c3b8593ff91e206844f650b92328b04d7c89e65b4271a6866a6433",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": true
+    },
+    "starters/dependency-sweeper/README.md": {
+      "filePath": "starters/dependency-sweeper/README.md",
+      "contentHash": "06f4359f923500bf113edc33ed939b599f958a05feba92a3b3edb7a728ccebfd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 46,
+      "hasStructuralAnalysis": true
+    },
+    "starters/issue-triage/.claude/agents/loop-verifier.md": {
+      "filePath": "starters/issue-triage/.claude/agents/loop-verifier.md",
+      "contentHash": "0107bdff4c8cfd2a1a92d05a38ea8f69cbc8baed5fdf9a1f39739d8c8370a841",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "starters/issue-triage/.claude/skills/issue-triage/SKILL.md": {
+      "filePath": "starters/issue-triage/.claude/skills/issue-triage/SKILL.md",
+      "contentHash": "e58d65e9a3079f6337d283a86204118f0e4998b7c4950339ecfc06e308e75758",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 66,
+      "hasStructuralAnalysis": true
+    },
+    "starters/issue-triage/.codex/agents/verifier.toml": {
+      "filePath": "starters/issue-triage/.codex/agents/verifier.toml",
+      "contentHash": "a689ee3be32e54285dda4a4990de8ef7161b0a17e18725d7941484e103a6e2d0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "starters/issue-triage/.codex/skills/issue-triage/SKILL.md": {
+      "filePath": "starters/issue-triage/.codex/skills/issue-triage/SKILL.md",
+      "contentHash": "e58d65e9a3079f6337d283a86204118f0e4998b7c4950339ecfc06e308e75758",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 66,
+      "hasStructuralAnalysis": true
+    },
+    "starters/issue-triage/.grok/skills/issue-triage/SKILL.md": {
+      "filePath": "starters/issue-triage/.grok/skills/issue-triage/SKILL.md",
+      "contentHash": "e58d65e9a3079f6337d283a86204118f0e4998b7c4950339ecfc06e308e75758",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 66,
+      "hasStructuralAnalysis": true
+    },
+    "starters/issue-triage/.grok/skills/loop-verifier/SKILL.md": {
+      "filePath": "starters/issue-triage/.grok/skills/loop-verifier/SKILL.md",
+      "contentHash": "d8a06f7cb07d68d214e5d832ea946b385e656c28e29cee67cf5894e5063ee4db",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 48,
+      "hasStructuralAnalysis": true
+    },
+    "starters/issue-triage/issue-triage-state.md.example": {
+      "filePath": "starters/issue-triage/issue-triage-state.md.example",
+      "contentHash": "1e540373a8fb44ccbcb39d025751d61cb531be2489cb7a23a83260c24958598b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": false
+    },
+    "starters/issue-triage/LOOP.md": {
+      "filePath": "starters/issue-triage/LOOP.md",
+      "contentHash": "6b0f6fc3721e85e794f3cb96fa783aec51c1686d35879990044d8ffef9612bcf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "starters/issue-triage/README.md": {
+      "filePath": "starters/issue-triage/README.md",
+      "contentHash": "a3844358b9791ce35426ba485dc467cc7971b29e3155c7e677697d005e6b4405",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": true
+    },
+    "starters/minimal-loop-claude/.claude/agents/loop-verifier.md": {
+      "filePath": "starters/minimal-loop-claude/.claude/agents/loop-verifier.md",
+      "contentHash": "0107bdff4c8cfd2a1a92d05a38ea8f69cbc8baed5fdf9a1f39739d8c8370a841",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "starters/minimal-loop-claude/.claude/skills/loop-triage/SKILL.md": {
+      "filePath": "starters/minimal-loop-claude/.claude/skills/loop-triage/SKILL.md",
+      "contentHash": "d4c54d2aa2bbf4be74ac560230edc6ed4d4de33fee8c360e29bb389ce25d4b3a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 46,
+      "hasStructuralAnalysis": true
+    },
+    "starters/minimal-loop-claude/LOOP.md": {
+      "filePath": "starters/minimal-loop-claude/LOOP.md",
+      "contentHash": "f0b8c8fa3992c640b4f07f85ef720e48bc1306d24edfda176b665e4ea2b2a102",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 32,
+      "hasStructuralAnalysis": true
+    },
+    "starters/minimal-loop-claude/README.md": {
+      "filePath": "starters/minimal-loop-claude/README.md",
+      "contentHash": "d92a2ba8081fe241207999f4c94be70c330cb64789a109531e212ad9e9d60f1f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 42,
+      "hasStructuralAnalysis": true
+    },
+    "starters/minimal-loop-claude/STATE.md.example": {
+      "filePath": "starters/minimal-loop-claude/STATE.md.example",
+      "contentHash": "5b9de126f8e13c67c89e10c8970cf1f5022ebeb67462594a1312859bba0652ef",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "starters/minimal-loop-codex/.codex/agents/verifier.toml": {
+      "filePath": "starters/minimal-loop-codex/.codex/agents/verifier.toml",
+      "contentHash": "a689ee3be32e54285dda4a4990de8ef7161b0a17e18725d7941484e103a6e2d0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "starters/minimal-loop-codex/.codex/skills/loop-triage/SKILL.md": {
+      "filePath": "starters/minimal-loop-codex/.codex/skills/loop-triage/SKILL.md",
+      "contentHash": "d4c54d2aa2bbf4be74ac560230edc6ed4d4de33fee8c360e29bb389ce25d4b3a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 46,
+      "hasStructuralAnalysis": true
+    },
+    "starters/minimal-loop-codex/LOOP.md": {
+      "filePath": "starters/minimal-loop-codex/LOOP.md",
+      "contentHash": "f2f8f54b5c3780f073dd4e4c1d3317234feab2d0bdb5ab6ce2b244ae498f11f3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 32,
+      "hasStructuralAnalysis": true
+    },
+    "starters/minimal-loop-codex/README.md": {
+      "filePath": "starters/minimal-loop-codex/README.md",
+      "contentHash": "77084abf94798f1a6dce8bbd8fddf80a9085782f423b7e679c993cf981533c13",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 49,
+      "hasStructuralAnalysis": true
+    },
+    "starters/minimal-loop-codex/STATE.md.example": {
+      "filePath": "starters/minimal-loop-codex/STATE.md.example",
+      "contentHash": "5b9de126f8e13c67c89e10c8970cf1f5022ebeb67462594a1312859bba0652ef",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "starters/minimal-loop/.grok/skills/loop-triage/SKILL.md": {
+      "filePath": "starters/minimal-loop/.grok/skills/loop-triage/SKILL.md",
+      "contentHash": "d4c54d2aa2bbf4be74ac560230edc6ed4d4de33fee8c360e29bb389ce25d4b3a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 46,
+      "hasStructuralAnalysis": true
+    },
+    "starters/minimal-loop/LOOP.md": {
+      "filePath": "starters/minimal-loop/LOOP.md",
+      "contentHash": "d5a52e3424304d1cfd426f6f41d91cfcb510a785614f8d9bd5d71575c62beccb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "starters/minimal-loop/README.md": {
+      "filePath": "starters/minimal-loop/README.md",
+      "contentHash": "c6093a844756dbb2a16e4a98820187e5c36e0d16e50be820ea35389f0b34910c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 41,
+      "hasStructuralAnalysis": true
+    },
+    "starters/minimal-loop/STATE.md.example": {
+      "filePath": "starters/minimal-loop/STATE.md.example",
+      "contentHash": "5b9de126f8e13c67c89e10c8970cf1f5022ebeb67462594a1312859bba0652ef",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "starters/post-merge-cleanup/.claude/agents/loop-verifier.md": {
+      "filePath": "starters/post-merge-cleanup/.claude/agents/loop-verifier.md",
+      "contentHash": "0107bdff4c8cfd2a1a92d05a38ea8f69cbc8baed5fdf9a1f39739d8c8370a841",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "starters/post-merge-cleanup/.claude/skills/post-merge-scan/SKILL.md": {
+      "filePath": "starters/post-merge-cleanup/.claude/skills/post-merge-scan/SKILL.md",
+      "contentHash": "14483db03f6916a37cbd583e8dd09ea4af0a643ef83ab2b9dd0be3ba1d38da17",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "starters/post-merge-cleanup/.codex/agents/verifier.toml": {
+      "filePath": "starters/post-merge-cleanup/.codex/agents/verifier.toml",
+      "contentHash": "a689ee3be32e54285dda4a4990de8ef7161b0a17e18725d7941484e103a6e2d0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "starters/post-merge-cleanup/.codex/skills/post-merge-scan/SKILL.md": {
+      "filePath": "starters/post-merge-cleanup/.codex/skills/post-merge-scan/SKILL.md",
+      "contentHash": "14483db03f6916a37cbd583e8dd09ea4af0a643ef83ab2b9dd0be3ba1d38da17",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "starters/post-merge-cleanup/.grok/skills/post-merge-scan/SKILL.md": {
+      "filePath": "starters/post-merge-cleanup/.grok/skills/post-merge-scan/SKILL.md",
+      "contentHash": "14483db03f6916a37cbd583e8dd09ea4af0a643ef83ab2b9dd0be3ba1d38da17",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "starters/post-merge-cleanup/LOOP.md": {
+      "filePath": "starters/post-merge-cleanup/LOOP.md",
+      "contentHash": "42746ed43cfcd7f3a57cd6d7ba92124b930f0930b0e0008f7e413b97d946daad",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": true
+    },
+    "starters/post-merge-cleanup/post-merge-state.md.example": {
+      "filePath": "starters/post-merge-cleanup/post-merge-state.md.example",
+      "contentHash": "8632267deb2531ba947bbd43230e834d071238a7d2e3226f6a24110d5e30bb01",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": false
+    },
+    "starters/post-merge-cleanup/README.md": {
+      "filePath": "starters/post-merge-cleanup/README.md",
+      "contentHash": "9aa4de680937b043968ae1dac06c7bb528eddc8339440a97b0319ffbb801bb7a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "starters/pr-babysitter/.claude/agents/loop-verifier.md": {
+      "filePath": "starters/pr-babysitter/.claude/agents/loop-verifier.md",
+      "contentHash": "0107bdff4c8cfd2a1a92d05a38ea8f69cbc8baed5fdf9a1f39739d8c8370a841",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "starters/pr-babysitter/.claude/skills/pr-review-triage/SKILL.md": {
+      "filePath": "starters/pr-babysitter/.claude/skills/pr-review-triage/SKILL.md",
+      "contentHash": "aa9221008de6fe600ec7686cebe1bd31a96170e1b835e8e21e05819d0585cb46",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "starters/pr-babysitter/.codex/agents/verifier.toml": {
+      "filePath": "starters/pr-babysitter/.codex/agents/verifier.toml",
+      "contentHash": "a689ee3be32e54285dda4a4990de8ef7161b0a17e18725d7941484e103a6e2d0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "starters/pr-babysitter/.codex/skills/pr-review-triage/SKILL.md": {
+      "filePath": "starters/pr-babysitter/.codex/skills/pr-review-triage/SKILL.md",
+      "contentHash": "aa9221008de6fe600ec7686cebe1bd31a96170e1b835e8e21e05819d0585cb46",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "starters/pr-babysitter/.grok/skills/pr-review-triage/SKILL.md": {
+      "filePath": "starters/pr-babysitter/.grok/skills/pr-review-triage/SKILL.md",
+      "contentHash": "aa9221008de6fe600ec7686cebe1bd31a96170e1b835e8e21e05819d0585cb46",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "starters/pr-babysitter/LOOP.md": {
+      "filePath": "starters/pr-babysitter/LOOP.md",
+      "contentHash": "1c4be690ac3af62b8d4cd250b5c3a46a53b1f7355ea5b68d6d890f214c8f6839",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": true
+    },
+    "starters/pr-babysitter/pr-babysitter-state.md.example": {
+      "filePath": "starters/pr-babysitter/pr-babysitter-state.md.example",
+      "contentHash": "68514e44ba1a638e0678a89ec1d85140cd7749469bda01c6012958cc3781341c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": false
+    },
+    "starters/pr-babysitter/README.md": {
+      "filePath": "starters/pr-babysitter/README.md",
+      "contentHash": "05e5ea407f4c3c983ccd62f03de755ae997b87958c958717e0b762b09f561c27",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": true
+    },
+    "starters/README.md": {
+      "filePath": "starters/README.md",
+      "contentHash": "2d063b6174a1214f263b2a55c532c8981049a4f83a1eb787b7162cdd209a992d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "STATE.md": {
+      "filePath": "STATE.md",
+      "contentHash": "3a356b70f2f387e38690dc5c88c0f378a091fefe7fa48a8cc227dcfbb139b39a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "stories/changelog-drafter-week-one.md": {
+      "filePath": "stories/changelog-drafter-week-one.md",
+      "contentHash": "d379198f3ebfa7150d9385584be720ea60302aa6d3259f509b76dfbec7509812",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "stories/daily-triage-report-only.md": {
+      "filePath": "stories/daily-triage-report-only.md",
+      "contentHash": "47f1958ac8b164b0efa00707bc3505cb733c8ae925bca00953b804d0e1e2abdf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "stories/dependency-sweeper-week-one.md": {
+      "filePath": "stories/dependency-sweeper-week-one.md",
+      "contentHash": "53eba4e9518f50a4f243aca168518752050b2eb6e3c023d5babd01d418871c59",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 33,
+      "hasStructuralAnalysis": true
+    },
+    "stories/l1-to-l2-graduation.md": {
+      "filePath": "stories/l1-to-l2-graduation.md",
+      "contentHash": "880e4888476bb1d42d534dd3851e8b822a54e2cd002b58868153bfb8b8a535aa",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 37,
+      "hasStructuralAnalysis": true
+    },
+    "stories/loop-budget-example.md": {
+      "filePath": "stories/loop-budget-example.md",
+      "contentHash": "73637834a7b8711680ca0c126fc657ceb3c3177914d499591654a69019cfb890",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "stories/loop-run-log-example.md": {
+      "filePath": "stories/loop-run-log-example.md",
+      "contentHash": "7df8be05635f0309ad6f8e49f78c5c03e7ddd67c34c0df26a9cab58002e99283",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 57,
+      "hasStructuralAnalysis": true
+    },
+    "stories/multi-loop-collision.md": {
+      "filePath": "stories/multi-loop-collision.md",
+      "contentHash": "f8a5f540b0be8fca613da47c65044a46ccce079d13fb9c0c1b736e9a94e5eca9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
+    "stories/post-merge-cleanup-honest-win.md": {
+      "filePath": "stories/post-merge-cleanup-honest-win.md",
+      "contentHash": "d58f4c0294f33fa73400c6b0e3d9769943688ee0c7746a6833765fa387e9a47c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 46,
+      "hasStructuralAnalysis": true
+    },
+    "stories/pr-babysitter-week-one.md": {
+      "filePath": "stories/pr-babysitter-week-one.md",
+      "contentHash": "04f240c3ebfb38fe29d4b10d4199a63af2259ad68a6463f83c777616f74fcc5b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "stories/README.md": {
+      "filePath": "stories/README.md",
+      "contentHash": "cf5b28e446663e5aa647b2f3ccbdaaaefa9acadc56195d65232b8270a56cc7ca",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "stories/why-we-killed-ci-sweeper.md": {
+      "filePath": "stories/why-we-killed-ci-sweeper.md",
+      "contentHash": "fddd7b275be61dfffee53521cb05042236aaf6aede70781a987f4886c5693779",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": true
+    },
+    "templates/loop-budget.md.template": {
+      "filePath": "templates/loop-budget.md.template",
+      "contentHash": "ab150e9a46a23583e6bb640b0da96e242fe03daaae683148c31dee23f560f5af",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": false
+    },
+    "templates/loop-run-log.md.template": {
+      "filePath": "templates/loop-run-log.md.template",
+      "contentHash": "fb969c05526b3ff0ad931520b6febd319ceb7d0fdf16ef694ade1aa7b9297124",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": false
+    },
+    "templates/pattern-template.md": {
+      "filePath": "templates/pattern-template.md",
+      "contentHash": "3b59e2af24b2316d6348f71857d4b02db9ed57aca4e823444fd4dbdfb6f02462",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 58,
+      "hasStructuralAnalysis": true
+    },
+    "templates/SKILL.md.issue-triage": {
+      "filePath": "templates/SKILL.md.issue-triage",
+      "contentHash": "e58d65e9a3079f6337d283a86204118f0e4998b7c4950339ecfc06e308e75758",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 66,
+      "hasStructuralAnalysis": false
+    },
+    "templates/SKILL.md.loop-budget": {
+      "filePath": "templates/SKILL.md.loop-budget",
+      "contentHash": "1e39b940cadc76bfee7cc2b2fd3f7f32e81a975398fc43672fb3df70a1188aca",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": false
+    },
+    "templates/SKILL.md.loop-triage": {
+      "filePath": "templates/SKILL.md.loop-triage",
+      "contentHash": "94299c227fda1b2bc99bef0affcb39f11dcc8c97b27b15db8d65905e3b06779c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 55,
+      "hasStructuralAnalysis": false
+    },
+    "templates/SKILL.md.minimal-fix": {
+      "filePath": "templates/SKILL.md.minimal-fix",
+      "contentHash": "aa419f038e56dcfe78ba70f341bc7a3d236dbe3af7e67219e2d0073e70b75392",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 45,
+      "hasStructuralAnalysis": false
+    },
+    "templates/SKILL.md.verifier": {
+      "filePath": "templates/SKILL.md.verifier",
+      "contentHash": "d8a06f7cb07d68d214e5d832ea946b385e656c28e29cee67cf5894e5063ee4db",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 48,
+      "hasStructuralAnalysis": false
+    },
+    "templates/STATE.md.template": {
+      "filePath": "templates/STATE.md.template",
+      "contentHash": "13a700568d3e2ea6520c3caf23ba92c30dd3d7b774998c2dd3b74244f7fc1436",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": false
+    },
+    "tools/loop-audit/CHANGELOG.md": {
+      "filePath": "tools/loop-audit/CHANGELOG.md",
+      "contentHash": "675c7fe163aa877db2867143f4e53555109f4f0269312d263c13b6fb885ace33",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 37,
+      "hasStructuralAnalysis": true
+    },
+    "tools/loop-audit/package.json": {
+      "filePath": "tools/loop-audit/package.json",
+      "contentHash": "90d572a0113f8942936f9140f2941f8d355c5a941572d6f3b12bf88f74df14bc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 53,
+      "hasStructuralAnalysis": true
+    },
+    "tools/loop-audit/README.md": {
+      "filePath": "tools/loop-audit/README.md",
+      "contentHash": "e11fb33d00b99059d2a19db61447d8b328bd7b6ea892a7c50990cfec0e67b692",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 85,
+      "hasStructuralAnalysis": true
+    },
+    "tools/loop-audit/src/auditor.ts": {
+      "filePath": "tools/loop-audit/src/auditor.ts",
+      "contentHash": "714024c2a23d94604eee7703c89340fb0cb6a3333bdf3a106a157d87a3467c90",
+      "functions": [
+        {
+          "name": "fileExists",
+          "params": [
+            "p"
+          ],
+          "returnType": "Promise<boolean>",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "findSkills",
+          "params": [
+            "root"
+          ],
+          "returnType": "Promise<string[]>",
+          "exported": false,
+          "lineCount": 36
+        },
+        {
+          "name": "detectLoopActivity",
+          "params": [
+            "root"
+          ],
+          "returnType": "Promise<{ present: boolean; evidence: string[] }>",
+          "exported": false,
+          "lineCount": 67
+        },
+        {
+          "name": "computeScore",
+          "params": [
+            "signals"
+          ],
+          "returnType": "{ score: number; level: 'L0' | 'L1' | 'L2' | 'L3'; assessment: string }",
+          "exported": true,
+          "lineCount": 53
+        },
+        {
+          "name": "auditProject",
+          "params": [
+            "target"
+          ],
+          "returnType": "Promise<AuditResult>",
+          "exported": true,
+          "lineCount": 239
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "readdir",
+            "readFile",
+            "stat"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "path"
+          ]
+        },
+        {
+          "source": "node:child_process",
+          "specifiers": [
+            "execSync"
+          ]
+        }
+      ],
+      "exports": [
+        "computeScore",
+        "auditProject"
+      ],
+      "totalLines": 478,
+      "hasStructuralAnalysis": true
+    },
+    "tools/loop-audit/src/cli.ts": {
+      "filePath": "tools/loop-audit/src/cli.ts",
+      "contentHash": "3adb7ca7f7ad67228e33b42ab7b933863542663869957714711e372d477cdb97",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./auditor.js",
+          "specifiers": [
+            "auditProject"
+          ]
+        },
+        {
+          "source": "./reporter.js",
+          "specifiers": [
+            "formatHuman",
+            "formatJson",
+            "formatMarkdown"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 94,
+      "hasStructuralAnalysis": true
+    },
+    "tools/loop-audit/src/reporter.ts": {
+      "filePath": "tools/loop-audit/src/reporter.ts",
+      "contentHash": "2f52cfd7405f45ac21610d7840773622f8ff2de0672f2bb6756db6da7a5bdf1c",
+      "functions": [
+        {
+          "name": "formatHuman",
+          "params": [
+            "r"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "formatJson",
+          "params": [
+            "r"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "formatMarkdown",
+          "params": [
+            "r"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 26
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./auditor.js",
+          "specifiers": [
+            "AuditResult"
+          ]
+        }
+      ],
+      "exports": [
+        "formatHuman",
+        "formatJson",
+        "formatMarkdown"
+      ],
+      "totalLines": 59,
+      "hasStructuralAnalysis": true
+    },
+    "tools/loop-audit/test/auditor.test.mjs": {
+      "filePath": "tools/loop-audit/test/auditor.test.mjs",
+      "contentHash": "8f7e9cd19c9eb8125f88d04134e97edef6469f9fdbf9d00b3a1145e6f3fb3de2",
+      "functions": [
+        {
+          "name": "emptySignals",
+          "params": [],
+          "exported": false,
+          "lineCount": 19
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "mkdtemp",
+            "mkdir",
+            "writeFile",
+            "rm"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "tmpdir"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "path"
+          ]
+        },
+        {
+          "source": "../dist/auditor.js",
+          "specifiers": [
+            "auditProject",
+            "computeScore"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 155,
+      "hasStructuralAnalysis": true
+    },
+    "tools/loop-audit/tsconfig.json": {
+      "filePath": "tools/loop-audit/tsconfig.json",
+      "contentHash": "2acf0cb9eb318b3f3d01635d37df1cff71e8641108de0fe8017a1ec75effe286",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": true
+    },
+    "tools/loop-cost/package.json": {
+      "filePath": "tools/loop-cost/package.json",
+      "contentHash": "ce9dedfc5ccfb8af178f664a0a00ba498754362593c339c2fbad73e4c2870688",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 56,
+      "hasStructuralAnalysis": true
+    },
+    "tools/loop-cost/README.md": {
+      "filePath": "tools/loop-cost/README.md",
+      "contentHash": "0b40cc54098e5cfcac8bfd86788c931cc65e720b37e5052cf76f8530d72eb876",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 44,
+      "hasStructuralAnalysis": true
+    },
+    "tools/loop-cost/registry.json": {
+      "filePath": "tools/loop-cost/registry.json",
+      "contentHash": "f0b94f8402b8123e2b01cddaf1e1259b0fe1376011e3acfd4575bfd1b19c5f30",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 294,
+      "hasStructuralAnalysis": true
+    },
+    "tools/loop-cost/scripts/bundle-registry.mjs": {
+      "filePath": "tools/loop-cost/scripts/bundle-registry.mjs",
+      "contentHash": "c8205cf20dc2b13374942f5fd2205c09a79bb658d0b96cab0edbd461252d314c",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "readFile",
+            "writeFile",
+            "access"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "path"
+          ]
+        },
+        {
+          "source": "node:url",
+          "specifiers": [
+            "fileURLToPath"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "yaml"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": true
+    },
+    "tools/loop-cost/src/cli.ts": {
+      "filePath": "tools/loop-cost/src/cli.ts",
+      "contentHash": "ed64ec7590088c63188a7675866d313f55c73e01f96f4d8c9b18624aab86bcb2",
+      "functions": [
+        {
+          "name": "parseArgs",
+          "params": [
+            "argv"
+          ],
+          "exported": false,
+          "lineCount": 21
+        },
+        {
+          "name": "loadRegistry",
+          "params": [],
+          "returnType": "Promise<RegistryDoc>",
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": false,
+          "lineCount": 56
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "readFile",
+            "access"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "path"
+          ]
+        },
+        {
+          "source": "node:url",
+          "specifiers": [
+            "fileURLToPath"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "yaml"
+          ]
+        },
+        {
+          "source": "./estimator.js",
+          "specifiers": [
+            "estimateCost",
+            "formatEstimateHuman",
+            "ReadinessLevel",
+            "RegistryDoc"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 118,
+      "hasStructuralAnalysis": true
+    },
+    "tools/loop-cost/src/estimator.ts": {
+      "filePath": "tools/loop-cost/src/estimator.ts",
+      "contentHash": "1af84af28f44a9d9cbfe93a0a73c34f7e7063d9efc96ae1f6b6cc34b31e75a2d",
+      "functions": [
+        {
+          "name": "parseInterval",
+          "params": [
+            "token"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "runsPerDayForInterval",
+          "params": [
+            "interval"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "cadenceToRunsPerDay",
+          "params": [
+            "cadence",
+            "conservative"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "realisticMix",
+          "params": [
+            "level",
+            "earlyExitRequired"
+          ],
+          "returnType": "{\n  noop: number;\n  report: number;\n  action: number;\n  assumptions: string;\n}",
+          "exported": false,
+          "lineCount": 33
+        },
+        {
+          "name": "formatTokens",
+          "params": [
+            "n"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "estimateCost",
+          "params": [
+            "input"
+          ],
+          "returnType": "EstimateResult",
+          "exported": true,
+          "lineCount": 54
+        },
+        {
+          "name": "formatEstimateHuman",
+          "params": [
+            "r"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "parseInterval",
+        "runsPerDayForInterval",
+        "cadenceToRunsPerDay",
+        "estimateCost",
+        "formatEstimateHuman"
+      ],
+      "totalLines": 197,
+      "hasStructuralAnalysis": true
+    },
+    "tools/loop-cost/test/estimator.test.mjs": {
+      "filePath": "tools/loop-cost/test/estimator.test.mjs",
+      "contentHash": "952bcdbf416ed4d4f543401b939c64e4d192aeb59be34a1771b6a72acd3fd7de",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "../dist/estimator.js",
+          "specifiers": [
+            "cadenceToRunsPerDay",
+            "runsPerDayForInterval",
+            "estimateCost"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 70,
+      "hasStructuralAnalysis": true
+    },
+    "tools/loop-cost/tsconfig.json": {
+      "filePath": "tools/loop-cost/tsconfig.json",
+      "contentHash": "2acf0cb9eb318b3f3d01635d37df1cff71e8641108de0fe8017a1ec75effe286",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": true
+    },
+    "tools/loop-init/package.json": {
+      "filePath": "tools/loop-init/package.json",
+      "contentHash": "e764449d8f0d36c94c9e9b9e1a834fe36f915190909fe414eba0a31e22e522fb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 55,
+      "hasStructuralAnalysis": true
+    },
+    "tools/loop-init/README.md": {
+      "filePath": "tools/loop-init/README.md",
+      "contentHash": "39696082f04479eb474d54b39fba1c6d77178b487d4cd59747ebe33197fdea47",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 59,
+      "hasStructuralAnalysis": true
+    },
+    "tools/loop-init/registry.yaml": {
+      "filePath": "tools/loop-init/registry.yaml",
+      "contentHash": "fdb557c6f14e899b27c36c2cc74b961c0ffd9931fc1a186d77ded331767c05b4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 151,
+      "hasStructuralAnalysis": true
+    },
+    "tools/loop-init/scripts/bundle-assets.mjs": {
+      "filePath": "tools/loop-init/scripts/bundle-assets.mjs",
+      "contentHash": "874d68e83febf048fa8c0e58a9da9803bfd26480ee8a00f99483f33c6026593d",
+      "functions": [
+        {
+          "name": "exists",
+          "params": [
+            "p"
+          ],
+          "exported": false,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "cp",
+            "rm",
+            "access"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "path"
+          ]
+        },
+        {
+          "source": "node:url",
+          "specifiers": [
+            "fileURLToPath"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "tools/loop-init/src/cli.ts": {
+      "filePath": "tools/loop-init/src/cli.ts",
+      "contentHash": "15c3b19e684e1b414b41acdf4ca00a766323f25f033217ed1844526bebf60950",
+      "functions": [
+        {
+          "name": "parseArgs",
+          "params": [
+            "argv"
+          ],
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "exists",
+          "params": [
+            "p"
+          ],
+          "returnType": "Promise<boolean>",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "copyDir",
+          "params": [
+            "src",
+            "dest",
+            "dryRun"
+          ],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "resolveBundledOrMonorepo",
+          "params": [
+            "name"
+          ],
+          "returnType": "Promise<string>",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "copyTemplateSkill",
+          "params": [
+            "templatesRoot",
+            "templateFile",
+            "targetDir",
+            "tool",
+            "skillName",
+            "dryRun"
+          ],
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "copyTemplateVerifier",
+          "params": [
+            "templatesRoot",
+            "targetDir",
+            "tool",
+            "dryRun"
+          ],
+          "exported": false,
+          "lineCount": 31
+        },
+        {
+          "name": "copyL2Templates",
+          "params": [
+            "pattern",
+            "tool",
+            "targetDir",
+            "templatesRoot",
+            "dryRun"
+          ],
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "formatTokenCap",
+          "params": [
+            "n"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "buildLoopBudgetMd",
+          "params": [
+            "pattern"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 30
+        },
+        {
+          "name": "scaffoldObservability",
+          "params": [
+            "pattern",
+            "tool",
+            "targetDir",
+            "templatesRoot",
+            "dryRun"
+          ],
+          "exported": false,
+          "lineCount": 27
+        },
+        {
+          "name": "copyFile",
+          "params": [
+            "src",
+            "dest",
+            "dryRun"
+          ],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "firstLoopCommand",
+          "params": [
+            "pattern",
+            "tool"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 40
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": false,
+          "lineCount": 130
+        },
+        {
+          "name": "readDirNames",
+          "params": [
+            "dir"
+          ],
+          "returnType": "Promise<string[]>",
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "cp",
+            "mkdir",
+            "readFile",
+            "writeFile",
+            "access"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "path"
+          ]
+        },
+        {
+          "source": "node:url",
+          "specifiers": [
+            "fileURLToPath"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 441,
+      "hasStructuralAnalysis": true
+    },
+    "tools/loop-init/test/cli.test.mjs": {
+      "filePath": "tools/loop-init/test/cli.test.mjs",
+      "contentHash": "4d8b39773bc628279b312887852a6088f35fedb18ebab8fccbb8808e3ea094ce",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:fs/promises",
+          "specifiers": [
+            "mkdtemp",
+            "rm",
+            "access"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "tmpdir"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "path"
+          ]
+        },
+        {
+          "source": "node:child_process",
+          "specifiers": [
+            "execFile"
+          ]
+        },
+        {
+          "source": "node:util",
+          "specifiers": [
+            "promisify"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 64,
+      "hasStructuralAnalysis": true
+    },
+    "tools/loop-init/tsconfig.json": {
+      "filePath": "tools/loop-init/tsconfig.json",
+      "contentHash": "8dda9b14af4cb9f86dd5f067dfa960571f40803befc43b3d68e3fba1a04c34cb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

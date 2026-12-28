@@ -1,0 +1,325 @@
+{
+  "nodes": [
+    {
+      "id": "file:tools/loop-audit/src/auditor.ts",
+      "type": "file",
+      "name": "auditor.ts",
+      "filePath": "tools/loop-audit/src/auditor.ts",
+      "summary": "Loop 就绪度审计核心引擎，扫描目标仓库中的 STATE 文件、技能、安全文档、MCP 配置与循环活动证据，并计算 L0–L3 评分。",
+      "tags": [
+        "service",
+        "audit",
+        "loop-readiness",
+        "scoring",
+        "entry-point"
+      ],
+      "complexity": "complex",
+      "languageNotes": "导出 LoopSignals、Finding、AuditResult 等 TypeScript 接口，供 CLI 与 reporter 共享类型。"
+    },
+    {
+      "id": "file:tools/loop-audit/src/cli.ts",
+      "type": "file",
+      "name": "cli.ts",
+      "filePath": "tools/loop-audit/src/cli.ts",
+      "summary": "loop-audit 命令行入口，解析 --json、--md、--suggest 等参数，调用审计引擎并输出人类可读、JSON 或 Markdown 报告。",
+      "tags": [
+        "entry-point",
+        "cli",
+        "api-handler",
+        "loop-audit"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tools/loop-audit/src/reporter.ts",
+      "type": "file",
+      "name": "reporter.ts",
+      "filePath": "tools/loop-audit/src/reporter.ts",
+      "summary": "将 AuditResult 格式化为终端友好文本、JSON 或 Markdown 报告，供 CLI 与 CI 脚本消费。",
+      "tags": [
+        "serialization",
+        "reporting",
+        "utility",
+        "loop-audit"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tools/loop-audit/src/auditor.ts:findSkills",
+      "type": "function",
+      "name": "findSkills",
+      "filePath": "tools/loop-audit/src/auditor.ts",
+      "lineRange": [
+        81,
+        116
+      ],
+      "summary": "在 .grok、.claude、.codex 及通用 skills 目录中扫描已安装的 agent 技能，并检测 loop-verifier 代理配置。",
+      "tags": [
+        "skill-discovery",
+        "filesystem",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tools/loop-audit/src/auditor.ts:detectLoopActivity",
+      "type": "function",
+      "name": "detectLoopActivity",
+      "filePath": "tools/loop-audit/src/auditor.ts",
+      "lineRange": [
+        118,
+        184
+      ],
+      "summary": "通过 STATE 时间戳、运行日志、GitHub 工作流、git 历史与 LOOP.md 内容，收集项目曾实际运行 Loop 的证据。",
+      "tags": [
+        "activity-detection",
+        "git",
+        "evidence",
+        "loop-activity"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tools/loop-audit/src/auditor.ts:computeScore",
+      "type": "function",
+      "name": "computeScore",
+      "filePath": "tools/loop-audit/src/auditor.ts",
+      "lineRange": [
+        186,
+        238
+      ],
+      "summary": "根据 LoopSignals 加权计算 0–100 就绪度分数，并映射到 L0–L3 成熟度等级与文字评估。",
+      "tags": [
+        "scoring",
+        "maturity-level",
+        "exported"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tools/loop-audit/src/auditor.ts:auditProject",
+      "type": "function",
+      "name": "auditProject",
+      "filePath": "tools/loop-audit/src/auditor.ts",
+      "lineRange": [
+        240,
+        478
+      ],
+      "summary": "对目标路径执行完整 Loop 就绪度审计，汇总信号、发现项与改进建议，返回 AuditResult 结构。",
+      "tags": [
+        "audit",
+        "orchestration",
+        "exported",
+        "entry-point"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tools/loop-audit/src/reporter.ts:formatHuman",
+      "type": "function",
+      "name": "formatHuman",
+      "filePath": "tools/loop-audit/src/reporter.ts",
+      "lineRange": [
+        3,
+        28
+      ],
+      "summary": "将审计结果渲染为带图标与分隔线的终端友好文本报告。",
+      "tags": [
+        "formatting",
+        "human-readable",
+        "exported"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tools/loop-audit/src/reporter.ts:formatJson",
+      "type": "function",
+      "name": "formatJson",
+      "filePath": "tools/loop-audit/src/reporter.ts",
+      "lineRange": [
+        30,
+        32
+      ],
+      "summary": "将 AuditResult 序列化为缩进 JSON 字符串，供 CI 与脚本解析。",
+      "tags": [
+        "serialization",
+        "json",
+        "exported"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tools/loop-audit/src/reporter.ts:formatMarkdown",
+      "type": "function",
+      "name": "formatMarkdown",
+      "filePath": "tools/loop-audit/src/reporter.ts",
+      "lineRange": [
+        34,
+        59
+      ],
+      "summary": "将审计结果格式化为含表格与列表的 Markdown 报告，便于文档或 PR 附件使用。",
+      "tags": [
+        "formatting",
+        "markdown",
+        "exported"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:tools/loop-audit/src/auditor.ts",
+      "target": "function:tools/loop-audit/src/auditor.ts:findSkills",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-audit/src/auditor.ts",
+      "target": "function:tools/loop-audit/src/auditor.ts:detectLoopActivity",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-audit/src/auditor.ts",
+      "target": "function:tools/loop-audit/src/auditor.ts:computeScore",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-audit/src/auditor.ts",
+      "target": "function:tools/loop-audit/src/auditor.ts:auditProject",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-audit/src/reporter.ts",
+      "target": "function:tools/loop-audit/src/reporter.ts:formatHuman",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-audit/src/reporter.ts",
+      "target": "function:tools/loop-audit/src/reporter.ts:formatJson",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-audit/src/reporter.ts",
+      "target": "function:tools/loop-audit/src/reporter.ts:formatMarkdown",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-audit/src/auditor.ts",
+      "target": "function:tools/loop-audit/src/auditor.ts:computeScore",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tools/loop-audit/src/auditor.ts",
+      "target": "function:tools/loop-audit/src/auditor.ts:auditProject",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tools/loop-audit/src/reporter.ts",
+      "target": "function:tools/loop-audit/src/reporter.ts:formatHuman",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tools/loop-audit/src/reporter.ts",
+      "target": "function:tools/loop-audit/src/reporter.ts:formatJson",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tools/loop-audit/src/reporter.ts",
+      "target": "function:tools/loop-audit/src/reporter.ts:formatMarkdown",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tools/loop-audit/src/cli.ts",
+      "target": "file:tools/loop-audit/src/auditor.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tools/loop-audit/src/cli.ts",
+      "target": "file:tools/loop-audit/src/reporter.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tools/loop-audit/src/reporter.ts",
+      "target": "file:tools/loop-audit/src/auditor.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tools/loop-audit/src/cli.ts",
+      "target": "function:tools/loop-audit/src/auditor.ts:auditProject",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tools/loop-audit/src/cli.ts",
+      "target": "function:tools/loop-audit/src/reporter.ts:formatHuman",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tools/loop-audit/src/cli.ts",
+      "target": "function:tools/loop-audit/src/reporter.ts:formatJson",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tools/loop-audit/src/cli.ts",
+      "target": "function:tools/loop-audit/src/reporter.ts:formatMarkdown",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tools/loop-audit/src/auditor.ts:auditProject",
+      "target": "function:tools/loop-audit/src/auditor.ts:findSkills",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tools/loop-audit/src/auditor.ts:auditProject",
+      "target": "function:tools/loop-audit/src/auditor.ts:detectLoopActivity",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tools/loop-audit/src/auditor.ts:auditProject",
+      "target": "function:tools/loop-audit/src/auditor.ts:computeScore",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

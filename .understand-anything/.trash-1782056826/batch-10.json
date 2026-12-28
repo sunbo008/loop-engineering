@@ -1,0 +1,239 @@
+{
+  "nodes": [
+    {
+      "id": "document:examples/grok/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "examples/grok/README.md",
+      "summary": "Grok Build TUI 示例目录索引，介绍 `/loop` 调度原语、常用命令及指向各 loop 模式示例文档的链接。",
+      "tags": ["documentation", "grok-example", "入口点", "loop-pattern", "scheduler"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:examples/grok/changelog-drafter.md",
+      "type": "document",
+      "name": "changelog-drafter.md",
+      "filePath": "examples/grok/changelog-drafter.md",
+      "summary": "Grok 环境下 changelog-drafter 模式的 L1 调用示例，含每日 `/loop` 命令、状态文件维护要求及首周演进目标。",
+      "tags": ["documentation", "grok-example", "changelog-drafter", "L1", "release-notes"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:examples/grok/ci-sweeper.md",
+      "type": "document",
+      "name": "ci-sweeper.md",
+      "filePath": "examples/grok/ci-sweeper.md",
+      "summary": "Grok CI Sweeper 模式的简短 `/loop` 调用示例，首周仅做失败分类，待 triage 可信后再启用 worktree 修复。",
+      "tags": ["documentation", "grok-example", "ci-sweeper", "CI", "L1"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:examples/grok/daily-triage.md",
+      "type": "document",
+      "name": "daily-triage.md",
+      "filePath": "examples/grok/daily-triage.md",
+      "summary": "Grok 每日分流循环的完整可复制示例，涵盖 `/loop` 命令、所需 skill 与 STATE.md 模板，以及从纯报告到自动修复的演进路径。",
+      "tags": ["documentation", "grok-example", "daily-triage", "STATE", "worktree"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:examples/grok/dependency-sweeper.md",
+      "type": "document",
+      "name": "dependency-sweeper.md",
+      "filePath": "examples/grok/dependency-sweeper.md",
+      "summary": "Grok 依赖扫描模式的 `/loop` 调用示例，在 worktree 中自动处理补丁级更新，主版本升级与 denylist 包需人工升级。",
+      "tags": ["documentation", "grok-example", "dependency-sweeper", "security", "L2"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:examples/grok/issue-triage.md",
+      "type": "document",
+      "name": "issue-triage.md",
+      "filePath": "examples/grok/issue-triage.md",
+      "summary": "Grok Issue Triage L1 提议模式示例，定义 issue 队列扫描命令、状态文件格式、与 Daily Triage 的配对关系及 L1→L2 演进路径。",
+      "tags": ["documentation", "grok-example", "issue-triage", "L1", "backlog"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:examples/grok/post-merge-cleanup.md",
+      "type": "document",
+      "name": "post-merge-cleanup.md",
+      "filePath": "examples/grok/post-merge-cleanup.md",
+      "summary": "Grok 合并后清理模式的 `/loop` 调用示例，扫描 48 小时内合并到 main 的变更并仅提议小型 doc/lint 修复。",
+      "tags": ["documentation", "grok-example", "post-merge-cleanup", "L1", "worktree"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:examples/grok/pr-babysitter.md",
+      "type": "document",
+      "name": "pr-babysitter.md",
+      "filePath": "examples/grok/pr-babysitter.md",
+      "summary": "Grok PR 监护模式的 `/loop` 调用示例，定期审查开放 PR 并对 allowlist 内低风险 PR 启用 worktree 修复流程。",
+      "tags": ["documentation", "grok-example", "pr-babysitter", "PR-review", "L1"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:examples/grok/README.md",
+      "target": "document:examples/grok/changelog-drafter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/grok/README.md",
+      "target": "document:examples/grok/daily-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/grok/README.md",
+      "target": "document:examples/grok/issue-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/grok/README.md",
+      "target": "document:patterns/ci-sweeper.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/grok/README.md",
+      "target": "document:docs/primitives-matrix.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/grok/changelog-drafter.md",
+      "target": "document:patterns/changelog-drafter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/grok/changelog-drafter.md",
+      "target": "document:starters/changelog-drafter/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/grok/ci-sweeper.md",
+      "target": "document:patterns/ci-sweeper.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/grok/daily-triage.md",
+      "target": "file:templates/SKILL.md.loop-triage",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/grok/daily-triage.md",
+      "target": "file:templates/SKILL.md.minimal-fix",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/grok/daily-triage.md",
+      "target": "document:STATE.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/grok/dependency-sweeper.md",
+      "target": "document:patterns/dependency-sweeper.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/grok/issue-triage.md",
+      "target": "document:examples/grok/daily-triage.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/grok/issue-triage.md",
+      "target": "document:patterns/issue-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/grok/issue-triage.md",
+      "target": "document:starters/issue-triage/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/grok/issue-triage.md",
+      "target": "file:templates/SKILL.md.issue-triage",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/grok/issue-triage.md",
+      "target": "document:docs/primitives-matrix.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/grok/issue-triage.md",
+      "target": "document:stories/daily-triage-report-only.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/grok/issue-triage.md",
+      "target": "document:STATE.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/grok/post-merge-cleanup.md",
+      "target": "document:patterns/post-merge-cleanup.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/grok/post-merge-cleanup.md",
+      "target": "document:stories/post-merge-cleanup-honest-win.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/grok/pr-babysitter.md",
+      "target": "document:patterns/pr-babysitter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/grok/pr-babysitter.md",
+      "target": "document:starters/pr-babysitter/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

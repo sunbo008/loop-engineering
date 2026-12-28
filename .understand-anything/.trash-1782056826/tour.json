@@ -1,0 +1,119 @@
+[
+  {
+    "order": 1,
+    "title": "项目概览",
+    "description": "从 README.md 开始了解 Loop Engineering 的核心理念：用设计好的循环（loop）替代反复手工 prompt。文档介绍了七大生产模式、三套 CLI 工具、快速上手路径，以及安全与贡献相关索引，为后续导览提供全局地图。",
+    "nodeIds": [
+      "document:README.md"
+    ]
+  },
+  {
+    "order": 2,
+    "title": "核心概念与词汇",
+    "description": "docs/concepts.md 建立 loop 工程的共同语言，涵盖 Agent Harness、工厂模型、意图债/理解债等关键术语。理解这些概念后，再阅读模式与 starter 文档时，能准确把握「L1 仅报告」「maker/checker 分离」等设计意图背后的动机。",
+    "nodeIds": [
+      "document:docs/concepts.md",
+      "document:docs/anti-patterns.md"
+    ]
+  },
+  {
+    "order": 3,
+    "title": "Loop 五大原语",
+    "description": "docs/primitives.md 定义调度、Worktree、技能、MCP 连接器与子 agent 五大原语，并说明 Memory/State 如何跨运行持久化。primitives-matrix.md 则给出 Grok、Claude Code、Codex 等工具间的原语对照与迁移配方，帮助你在不同 agent 栈之间落地同一套 loop 设计。",
+    "nodeIds": [
+      "document:docs/primitives.md",
+      "document:docs/primitives-matrix.md"
+    ],
+    "languageLesson": "Loop 原语是工具无关的抽象层：同一模式可在 Grok 用 /loop 调度，在 Claude Code 用 skill + agent，在 Codex 用 Automation + TOML verifier——registry.yaml 中的 tools 字段记录各模式支持的目标栈。"
+  },
+  {
+    "order": 4,
+    "title": "七大生产模式",
+    "description": "patterns/ 目录存放可复用的 loop 模式规范。README 汇总七种模式的调度频率与风险等级；daily-triage.md 是 fan-in 最高的模式文档，推荐作为首个 loop 的 L1 仅报告入口。阅读模式文档可了解 cadence、技能依赖、人工门禁与 L1→L2 演进路径。",
+    "nodeIds": [
+      "document:patterns/README.md",
+      "document:patterns/daily-triage.md",
+      "document:docs/pattern-picker.md"
+    ]
+  },
+  {
+    "order": 5,
+    "title": "模式注册表",
+    "description": "patterns/registry.yaml 是七种模式的机器可读索引，为 loop-audit、loop-cost、loop-init 与文档站点提供统一元数据（调度、风险、技能、Token 成本估算、starter 路径）。registry.schema.json 约束字段格式；validate-registry.mjs 在 CI 中校验 registry 与 patterns 目录的双向一致性，防止文档与工具脱节。",
+    "nodeIds": [
+      "config:patterns/registry.yaml",
+      "config:patterns/registry.schema.json",
+      "file:scripts/validate-registry.mjs"
+    ],
+    "languageLesson": "registry.yaml 是 monorepo 的单一事实来源：loop-cost 构建时将其打包为 registry.json，loop-init 同步复制到 npm 包内，确保离线 CLI 与在线文档引用同一套模式元数据。"
+  },
+  {
+    "order": 6,
+    "title": "Starter 脚手架",
+    "description": "starters/ 将模式规范落地为可按工具（Grok/Claude/Codex）复制的技能、状态文件与 LOOP.md 配置。minimal-loop 是最小 Daily Triage starter，含 loop-triage 技能与 STATE.md 模板，适合首周 L1 校准。starters/README 按 L1/L2 分类索引全部 starter，并说明通过 loop-init 一键脚手架的安装方式。",
+    "nodeIds": [
+      "document:starters/README.md",
+      "document:starters/minimal-loop/README.md",
+      "file:starters/minimal-loop/STATE.md.example",
+      "document:skills/loop-triage/SKILL.md"
+    ]
+  },
+  {
+    "order": 7,
+    "title": "loop-audit 就绪度审计",
+    "description": "loop-audit 是本仓库的核心 CLI：cli.ts 解析命令行参数，auditor.ts 扫描 STATE、技能、安全文档与循环活动证据并计算 L0–L3 评分，reporter.ts 格式化为终端/JSON/Markdown 报告。before-after-demo.sh 演示从空目录到 L1/L2 的评分变化，是理解审计信号含义的最快路径。",
+    "nodeIds": [
+      "file:tools/loop-audit/src/cli.ts",
+      "file:tools/loop-audit/src/auditor.ts",
+      "document:tools/loop-audit/README.md",
+      "file:scripts/before-after-demo.sh"
+    ]
+  },
+  {
+    "order": 8,
+    "title": "loop-init 与 loop-cost",
+    "description": "loop-init 按 pattern + tool 将 starter 脚手架复制到目标项目；loop-cost 读取 registry 中的 cost 字段，按 cadence 与 L1–L3 级别估算日 Token 开销。三者共用 registry.yaml，形成「选型 → 脚手架 → 成本估算 → 就绪度审计」的完整工作流。",
+    "nodeIds": [
+      "file:tools/loop-init/src/cli.ts",
+      "document:tools/loop-init/README.md",
+      "file:tools/loop-cost/src/cli.ts",
+      "file:tools/loop-cost/src/estimator.ts",
+      "document:tools/loop-cost/README.md"
+    ]
+  },
+  {
+    "order": 9,
+    "title": "CI 工作流与质量门禁",
+    "description": "本仓库通过 GitHub Actions 强制执行模式与就绪度标准：validate-patterns.yml 运行 registry 校验与 loop-init 同步检查；audit.yml 构建 loop-audit 并在 PR 上评论评分。ci-validate-gates.sh 与 ci-audit-gates.sh 是两条门禁的共享脚本，ruleset-main-protection.json 要求 merge 前必须通过这两项检查。",
+    "nodeIds": [
+      "pipeline:.github/workflows/validate-patterns.yml",
+      "pipeline:.github/workflows/audit.yml",
+      "file:scripts/ci-validate-gates.sh",
+      "file:scripts/ci-audit-gates.sh",
+      "config:.github/ruleset-main-protection.json"
+    ],
+    "languageLesson": "GitHub Actions 工作流用 on 触发器（push/PR/schedule）定义何时运行；jobs 内 steps 顺序执行。本仓库将 validate 与 audit 设为 branch protection 必需状态检查，确保模式注册表与 loop 就绪度不会被静默退化。"
+  },
+  {
+    "order": 10,
+    "title": "本仓库 Loop 运营",
+    "description": "LOOP.md 记录本参考仓库自身运行的 daily-triage、PR 看护等循环配置；STATE.md 由 daily-triage 工作流自动更新，是高优先级待办的持久化 spine。daily-triage.yml 工作流在 weekday 定时审计就绪度、更新 STATE 与 loop-run-log，并自动开 PR 合并状态变更——本仓库对 loop 工程原则的实践示范。",
+    "nodeIds": [
+      "document:LOOP.md",
+      "document:STATE.md",
+      "pipeline:.github/workflows/daily-triage.yml",
+      "document:loop-budget.md"
+    ]
+  },
+  {
+    "order": 11,
+    "title": "生产故事与经验教训",
+    "description": "stories/ 收录真实 loop 部署的成败案例，是模式文档之外的「战场报告」。daily-triage-report-only 描述 L1 校准与 L2 毕业路径；why-we-killed-ci-sweeper 诚实复盘第四天关停 CI Sweeper 的根因（跳过 L1、verifier 同会话、无日预算）。阅读故事可理解 Token 成本、失败模式与 remediations 的实际含义。",
+    "nodeIds": [
+      "document:stories/README.md",
+      "document:stories/daily-triage-report-only.md",
+      "document:stories/why-we-killed-ci-sweeper.md",
+      "document:stories/l1-to-l2-graduation.md"
+    ]
+  }
+]

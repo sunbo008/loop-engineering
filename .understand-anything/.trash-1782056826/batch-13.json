@@ -1,0 +1,210 @@
+{
+  "nodes": [
+    {
+      "id": "file:scripts/before-after-demo.sh",
+      "type": "file",
+      "name": "before-after-demo.sh",
+      "filePath": "scripts/before-after-demo.sh",
+      "summary": "在临时目录中分三阶段演示 loop-audit 就绪度评分：空项目基线 → 复制 minimal-loop starter（L1）→ 添加 verifier 与 AGENTS.md（L2）。",
+      "tags": [
+        "demo",
+        "loop-audit",
+        "automation",
+        "starter",
+        "scoring"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "使用 mktemp 临时目录与 trap 清理；按需构建 loop-audit 后调用 dist/cli.js。"
+    },
+    {
+      "id": "file:scripts/ci-audit-gates.sh",
+      "type": "file",
+      "name": "ci-audit-gates.sh",
+      "filePath": "scripts/ci-audit-gates.sh",
+      "summary": "CI 共享审计门禁：构建并测试 loop-audit，校验各 starter 达到 L1 阈值（≥38），并确保仓库根目录参考分达到 L2（≥58）。",
+      "tags": [
+        "ci-cd",
+        "validation",
+        "loop-audit",
+        "quality-gate",
+        "starters"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "被 audit.yml 与 daily-triage.yml 调用；用内联 node -e 解析 JSON 输出并 enforce 分数阈值。"
+    },
+    {
+      "id": "file:scripts/ci-validate-gates.sh",
+      "type": "file",
+      "name": "ci-validate-gates.sh",
+      "filePath": "scripts/ci-validate-gates.sh",
+      "summary": "CI 共享模式校验门禁：核对 patterns 目录与 registry.yaml 一致性、检查模式文档必备章节、验证模板存在，并运行 registry 与 loop-init 同步脚本。",
+      "tags": [
+        "ci-cd",
+        "validation",
+        "patterns",
+        "registry",
+        "quality-gate"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "被 validate-patterns.yml 与 daily-triage.yml 调用；临时安装 yaml 与 ajv 以运行 validate-registry.mjs。"
+    },
+    {
+      "id": "file:scripts/upload-social-preview.sh",
+      "type": "file",
+      "name": "upload-social-preview.sh",
+      "filePath": "scripts/upload-social-preview.sh",
+      "summary": "检查 GitHub 社交预览图是否存在且尺寸合规，输出手动上传步骤并在 macOS 上自动打开仓库 Settings 页面。",
+      "tags": [
+        "utility",
+        "github",
+        "assets",
+        "manual-workflow",
+        "release"
+      ],
+      "complexity": "simple",
+      "languageNotes": "GitHub 无公开 API 上传社交预览，脚本仅做本地校验与引导。"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:scripts/before-after-demo.sh",
+      "target": "file:tools/loop-audit/src/cli.ts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/before-after-demo.sh",
+      "target": "file:tools/loop-audit/package.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/before-after-demo.sh",
+      "target": "file:starters/minimal-loop/.grok/skills/loop-triage/SKILL.md",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/before-after-demo.sh",
+      "target": "file:starters/minimal-loop/STATE.md.example",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/before-after-demo.sh",
+      "target": "file:starters/minimal-loop/LOOP.md",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/before-after-demo.sh",
+      "target": "file:templates/SKILL.md.verifier",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/ci-audit-gates.sh",
+      "target": "file:tools/loop-audit/src/cli.ts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/ci-audit-gates.sh",
+      "target": "file:tools/loop-audit/package.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/ci-audit-gates.sh",
+      "target": "file:tools/loop-audit/test/auditor.test.mjs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/ci-audit-gates.sh",
+      "target": "file:starters/README.md",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/ci-validate-gates.sh",
+      "target": "file:patterns/registry.yaml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/ci-validate-gates.sh",
+      "target": "file:patterns/README.md",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/ci-validate-gates.sh",
+      "target": "file:templates/pattern-template.md",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/ci-validate-gates.sh",
+      "target": "file:templates/STATE.md.template",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/ci-validate-gates.sh",
+      "target": "file:templates/loop-run-log.md.template",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/ci-validate-gates.sh",
+      "target": "file:templates/loop-budget.md.template",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/ci-validate-gates.sh",
+      "target": "file:scripts/validate-registry.mjs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/ci-validate-gates.sh",
+      "target": "file:scripts/check-loop-init-sync.mjs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/ci-validate-gates.sh",
+      "target": "file:tools/loop-init/package.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/ci-validate-gates.sh",
+      "target": "file:tools/loop-init/test/cli.test.mjs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

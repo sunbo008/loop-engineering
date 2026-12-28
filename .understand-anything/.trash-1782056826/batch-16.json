@@ -1,0 +1,193 @@
+{
+  "nodes": [
+    {
+      "id": "document:tools/loop-cost/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "tools/loop-cost/README.md",
+      "summary": "loop-cost CLI 使用文档，说明如何通过 npx 按模式、调度频率与 L1–L3 就绪级别估算 loop 模式的日 Token 开销，涵盖安装命令、CLI 选项及早期退出、全量 triage、每次行动等估算场景。",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "cli",
+        "token-budget",
+        "getting-started"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:tools/loop-cost/package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "tools/loop-cost/package.json",
+      "summary": "loop-cost npm 包清单，定义 bin 入口 loop-cost、bundle/build/test 脚本链、Node ≥18 引擎要求及 yaml 运行时依赖；发布产物包含 dist/、registry.json 与 README.md。",
+      "tags": [
+        "configuration",
+        "npm",
+        "build-system",
+        "loop-cost",
+        "cli"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "build 脚本先执行 bundle-registry 将 patterns/registry.yaml 打包，再 tsc 编译并 chmod +x dist/cli.js。"
+    },
+    {
+      "id": "config:tools/loop-cost/registry.json",
+      "type": "config",
+      "name": "registry.json",
+      "filePath": "tools/loop-cost/registry.json",
+      "summary": "由 patterns/registry.yaml 打包生成的模式注册表快照，包含 7 种 loop 模式的元数据与 cost 字段（tokens_noop、tokens_report、tokens_action、suggested_daily_cap），供 CLI 离线读取并估算日 Token 预算。",
+      "tags": [
+        "configuration",
+        "schema-definition",
+        "token-budget",
+        "patterns-registry",
+        "data-pipeline"
+      ],
+      "complexity": "complex",
+      "languageNotes": "构建时由 scripts/bundle-registry.mjs 从 monorepo 根目录的 registry.yaml 同步；独立 npm 安装场景下保留已有副本。"
+    },
+    {
+      "id": "config:tools/loop-cost/tsconfig.json",
+      "type": "config",
+      "name": "tsconfig.json",
+      "filePath": "tools/loop-cost/tsconfig.json",
+      "summary": "loop-cost TypeScript 编译配置，启用 strict 模式与 NodeNext 模块解析，将 src/ 编译输出至 dist/ 并生成 .d.ts 声明文件。",
+      "tags": [
+        "configuration",
+        "typescript",
+        "build-system",
+        "compiler-options"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:tools/loop-cost/README.md",
+      "target": "file:tools/loop-cost/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:tools/loop-cost/README.md",
+      "target": "file:tools/loop-cost/src/estimator.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:tools/loop-cost/README.md",
+      "target": "config:patterns/registry.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:tools/loop-cost/README.md",
+      "target": "document:docs/operating-loops.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:tools/loop-cost/README.md",
+      "target": "config:tools/loop-cost/package.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:tools/loop-cost/README.md",
+      "target": "file:tools/loop-audit/src/cli.ts",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:tools/loop-cost/package.json",
+      "target": "config:tools/loop-cost/tsconfig.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tools/loop-cost/package.json",
+      "target": "config:tools/loop-cost/registry.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tools/loop-cost/package.json",
+      "target": "file:tools/loop-cost/src/cli.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tools/loop-cost/package.json",
+      "target": "file:tools/loop-cost/scripts/bundle-registry.mjs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tools/loop-cost/package.json",
+      "target": "file:tools/loop-cost/test/estimator.test.mjs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tools/loop-cost/package.json",
+      "target": "document:tools/loop-cost/README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:tools/loop-cost/registry.json",
+      "target": "config:patterns/registry.yaml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tools/loop-cost/registry.json",
+      "target": "file:tools/loop-cost/src/cli.ts",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "config:tools/loop-cost/registry.json",
+      "target": "file:tools/loop-cost/src/estimator.ts",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "config:tools/loop-cost/registry.json",
+      "target": "file:tools/loop-cost/scripts/bundle-registry.mjs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tools/loop-cost/tsconfig.json",
+      "target": "file:tools/loop-cost/src/cli.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tools/loop-cost/tsconfig.json",
+      "target": "file:tools/loop-cost/src/estimator.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

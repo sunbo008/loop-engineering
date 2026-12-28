@@ -1,0 +1,867 @@
+{
+  "nodes": [
+    {
+      "id": "document:starters/pr-babysitter/.grok/skills/pr-review-triage/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/pr-babysitter/.grok/skills/pr-review-triage/SKILL.md",
+      "summary": "Grok 版 PR 审查分诊技能，定义每个 PR 的输出格式（CI、评审、阻塞评论、合并就绪度）及升级规则，供 PR Babysitter 循环调用。",
+      "tags": ["documentation", "skill-template", "pr-babysitter", "grok", "triage"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/pr-babysitter/LOOP.md",
+      "type": "document",
+      "name": "LOOP.md",
+      "filePath": "starters/pr-babysitter/LOOP.md",
+      "summary": "PR Babysitter 模式的团队循环配置，记录 5 分钟 cadence、L2 辅助级别、修复尝试上限、人工门禁及禁用自动合并等约束。",
+      "tags": ["documentation", "loop-config", "pr-babysitter", "safety"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:starters/pr-babysitter/pr-babysitter-state.md.example",
+      "type": "file",
+      "name": "pr-babysitter-state.md.example",
+      "filePath": "starters/pr-babysitter/pr-babysitter-state.md.example",
+      "summary": "PR Babysitter 状态文件示例模板，供 loop-init 复制为 pr-babysitter-state.md，用于跟踪被监视 PR 与循环动作。",
+      "tags": ["starter", "state-template", "pr-babysitter", "scaffold"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/pr-babysitter/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "starters/pr-babysitter/README.md",
+      "summary": "PR Babysitter starter 的快速入门指南，说明通过 loop-init 或手动复制部署技能、状态文件与 LOOP.md 的步骤及安全约束。",
+      "tags": ["documentation", "starter", "pr-babysitter", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "starters/README.md",
+      "summary": "所有 loop starter 的索引文档，按 L1 日常分诊与 L2 辅助模式分类列出各 starter 路径、工具目标及 loop-init 使用方式。",
+      "tags": ["documentation", "starters", "entry-point", "loop-init"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:templates/loop-budget.md.template",
+      "type": "file",
+      "name": "loop-budget.md.template",
+      "filePath": "templates/loop-budget.md.template",
+      "summary": "循环预算文档占位模板，定义每日运行次数、token 上限与子 agent 生成限制的表格结构，供 loop-init 或人工填写。",
+      "tags": ["template", "observability", "budget", "scaffold"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:templates/loop-run-log.md.template",
+      "type": "file",
+      "name": "loop-run-log.md.template",
+      "filePath": "templates/loop-run-log.md.template",
+      "summary": "循环运行日志模板，提供每次运行的 timestamp、发现、动作与升级记录格式，由 loop-init 复制为 loop-run-log.md。",
+      "tags": ["template", "observability", "run-log", "scaffold"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:templates/pattern-template.md",
+      "type": "document",
+      "name": "pattern-template.md",
+      "filePath": "templates/pattern-template.md",
+      "summary": "新 loop 模式文档的 Markdown 骨架，涵盖调度、cadence、所需技能、状态、验证策略、人工交接点、失败模式与成功指标等章节。",
+      "tags": ["documentation", "pattern", "template", "authoring"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:templates/SKILL.md.issue-triage",
+      "type": "file",
+      "name": "SKILL.md.issue-triage",
+      "filePath": "templates/SKILL.md.issue-triage",
+      "summary": "Issue 分诊技能模板，指导 agent 对 issue 队列进行优先级排序、标签建议与人工升级切片，供 issue-triage starter 部署。",
+      "tags": ["skill-template", "issue-triage", "triage", "scaffold"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:templates/SKILL.md.loop-budget",
+      "type": "file",
+      "name": "SKILL.md.loop-budget",
+      "filePath": "templates/SKILL.md.loop-budget",
+      "summary": "循环预算监控技能模板，教 agent 读取 loop-budget.md、检测超限并触发暂停或人工通知流程。",
+      "tags": ["skill-template", "budget", "observability", "scaffold"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:templates/SKILL.md.loop-triage",
+      "type": "file",
+      "name": "SKILL.md.loop-triage",
+      "filePath": "templates/SKILL.md.loop-triage",
+      "summary": "通用工程分诊技能模板，定义 CI 失败、issue、提交与状态文件的输入及 High-Priority / Watch List 结构化输出格式。",
+      "tags": ["skill-template", "loop-triage", "daily-triage", "scaffold"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:templates/SKILL.md.minimal-fix",
+      "type": "file",
+      "name": "SKILL.md.minimal-fix",
+      "filePath": "templates/SKILL.md.minimal-fix",
+      "summary": "最小修复技能模板，约束 L2 循环在隔离 worktree 中进行小范围代码变更，配合 verifier 使用。",
+      "tags": ["skill-template", "minimal-fix", "l2", "scaffold"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:templates/SKILL.md.verifier",
+      "type": "file",
+      "name": "SKILL.md.verifier",
+      "filePath": "templates/SKILL.md.verifier",
+      "summary": "独立验证 agent 技能模板，定义对 loop 产出变更的审查与验收标准，可部署为 Grok/Claude skill 或 Codex agent TOML。",
+      "tags": ["skill-template", "verifier", "l2", "quality-gate"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:templates/STATE.md.template",
+      "type": "file",
+      "name": "STATE.md.template",
+      "filePath": "templates/STATE.md.template",
+      "summary": "通用循环状态文件模板，含 High Priority、Watch List 与 Recent Noise 分区，供 daily-triage 等 L1 模式使用。",
+      "tags": ["template", "state", "daily-triage", "scaffold"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tools/loop-audit/test/auditor.test.mjs",
+      "type": "file",
+      "name": "auditor.test.mjs",
+      "filePath": "tools/loop-audit/test/auditor.test.mjs",
+      "summary": "loop-audit 审计器的 Node 原生测试套件，覆盖 computeScore 分级逻辑与 auditProject 对各类就绪信号的检测行为。",
+      "tags": ["test", "loop-audit", "readiness", "scoring"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tools/loop-audit/test/auditor.test.mjs:emptySignals",
+      "type": "function",
+      "name": "emptySignals",
+      "filePath": "tools/loop-audit/test/auditor.test.mjs",
+      "lineRange": [8, 26],
+      "summary": "构造全 false 的就绪信号对象，作为 L0 空项目评分测试的基线 fixture。",
+      "tags": ["test-helper", "fixture", "loop-audit"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tools/loop-cost/scripts/bundle-registry.mjs",
+      "type": "file",
+      "name": "bundle-registry.mjs",
+      "filePath": "tools/loop-cost/scripts/bundle-registry.mjs",
+      "summary": "构建脚本，将 monorepo 的 patterns/registry.yaml 解析并打包为 loop-cost 包内的 registry.json，供 npm 发布使用。",
+      "tags": ["build-script", "bundle", "registry", "loop-cost"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tools/loop-cost/src/cli.ts",
+      "type": "file",
+      "name": "cli.ts",
+      "filePath": "tools/loop-cost/src/cli.ts",
+      "summary": "loop-cost CLI 入口，解析命令行参数、加载模式注册表并调用 estimator 输出人类可读或 JSON 格式的 token 花费估算。",
+      "tags": ["entry-point", "cli", "loop-cost", "api-handler"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tools/loop-cost/src/cli.ts:parseArgs",
+      "type": "function",
+      "name": "parseArgs",
+      "filePath": "tools/loop-cost/src/cli.ts",
+      "lineRange": [16, 36],
+      "summary": "解析 loop-cost 命令行选项，包括 pattern、cadence、readiness level、conservative、json 与 list 模式。",
+      "tags": ["cli", "argument-parsing", "loop-cost"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tools/loop-cost/src/cli.ts:loadRegistry",
+      "type": "function",
+      "name": "loadRegistry",
+      "filePath": "tools/loop-cost/src/cli.ts",
+      "lineRange": [38, 55],
+      "summary": "按优先级尝试加载 bundled registry.json 或 monorepo 的 patterns/registry.yaml，解析为 RegistryDoc 结构。",
+      "tags": ["registry", "config-loading", "loop-cost"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tools/loop-cost/src/cli.ts:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "tools/loop-cost/src/cli.ts",
+      "lineRange": [57, 112],
+      "summary": "CLI 主流程：处理 help/list、查找 pattern、调用 estimateCost 并以 JSON 或人类可读格式输出估算结果。",
+      "tags": ["entry-point", "cli", "loop-cost"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tools/loop-cost/src/estimator.ts",
+      "type": "file",
+      "name": "estimator.ts",
+      "filePath": "tools/loop-cost/src/estimator.ts",
+      "summary": "loop 模式 token 成本估算核心模块，将 cadence 转为每日运行次数，按 L1/L2/L3 混合比例计算 no-op、报告、动作与 realistic 场景下的日 token 消耗。",
+      "tags": ["estimator", "token-cost", "loop-cost", "service"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:tools/loop-cost/src/estimator.ts:parseInterval",
+      "type": "function",
+      "name": "parseInterval",
+      "filePath": "tools/loop-cost/src/estimator.ts",
+      "lineRange": [54, 59],
+      "summary": "将 cadence 间隔字符串（如 15m、1d）解析为毫秒数，供 runsPerDay 计算使用。",
+      "tags": ["utility", "cadence", "parsing"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tools/loop-cost/src/estimator.ts:runsPerDayForInterval",
+      "type": "function",
+      "name": "runsPerDayForInterval",
+      "filePath": "tools/loop-cost/src/estimator.ts",
+      "lineRange": [62, 65],
+      "summary": "根据单个 cadence 间隔计算一天内的最大运行次数（向下取整）。",
+      "tags": ["utility", "cadence", "estimation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tools/loop-cost/src/estimator.ts:cadenceToRunsPerDay",
+      "type": "function",
+      "name": "cadenceToRunsPerDay",
+      "filePath": "tools/loop-cost/src/estimator.ts",
+      "lineRange": [71, 77],
+      "summary": "解析范围型 cadence（如 5m-15m），conservative 模式下取较慢端，否则取较快端的每日运行次数。",
+      "tags": ["utility", "cadence", "estimation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tools/loop-cost/src/estimator.ts:realisticMix",
+      "type": "function",
+      "name": "realisticMix",
+      "filePath": "tools/loop-cost/src/estimator.ts",
+      "lineRange": [79, 111],
+      "summary": "按 readiness level（L1/L2/L3）与 early_exit_required 标志返回 no-op、report、action 的加权混合比例及假设说明。",
+      "tags": ["estimation", "readiness-level", "scenario-mix"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tools/loop-cost/src/estimator.ts:estimateCost",
+      "type": "function",
+      "name": "estimateCost",
+      "filePath": "tools/loop-cost/src/estimator.ts",
+      "lineRange": [119, 172],
+      "summary": "核心估算函数：结合 pattern 成本块、cadence 与 level 混合比例，计算各场景日 token 并生成 cap 超限与高 cadence 警告。",
+      "tags": ["estimation", "core-logic", "exported"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tools/loop-cost/src/estimator.ts:formatEstimateHuman",
+      "type": "function",
+      "name": "formatEstimateHuman",
+      "filePath": "tools/loop-cost/src/estimator.ts",
+      "lineRange": [174, 197],
+      "summary": "将 EstimateResult 格式化为带分隔线与警告区块的人类可读终端输出。",
+      "tags": ["formatting", "cli-output", "exported"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tools/loop-cost/test/estimator.test.mjs",
+      "type": "file",
+      "name": "estimator.test.mjs",
+      "filePath": "tools/loop-cost/test/estimator.test.mjs",
+      "summary": "estimator 模块的单元测试，验证 cadence 解析、runsPerDay 计算及 ci-sweeper 等 pattern 的 estimateCost 输出与警告逻辑。",
+      "tags": ["test", "loop-cost", "estimator"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tools/loop-init/scripts/bundle-assets.mjs",
+      "type": "file",
+      "name": "bundle-assets.mjs",
+      "filePath": "tools/loop-init/scripts/bundle-assets.mjs",
+      "summary": "构建脚本，将 monorepo 的 starters/ 与 templates/ 目录及 patterns/registry.yaml 复制到 loop-init npm 包内以便独立发布。",
+      "tags": ["build-script", "bundle", "loop-init", "scaffold"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tools/loop-init/src/cli.ts",
+      "type": "file",
+      "name": "cli.ts",
+      "filePath": "tools/loop-init/src/cli.ts",
+      "summary": "loop-init CLI 主程序，根据 pattern 与 tool 将 starter 技能、状态文件、LOOP.md、L2 模板与可观测性文件脚手架复制到目标项目目录。",
+      "tags": ["entry-point", "cli", "loop-init", "scaffold"],
+      "complexity": "complex",
+      "languageNotes": "通过 PATTERN_STARTERS、L2_PATTERNS 等常量映射七种 loop 模式与 Grok/Claude/Codex 工具路径差异。"
+    },
+    {
+      "id": "function:tools/loop-init/src/cli.ts:parseArgs",
+      "type": "function",
+      "name": "parseArgs",
+      "filePath": "tools/loop-init/src/cli.ts",
+      "lineRange": [71, 87],
+      "summary": "解析 loop-init 的 pattern、tool、target 目录与 dry-run 选项。",
+      "tags": ["cli", "argument-parsing", "loop-init"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tools/loop-init/src/cli.ts:copyDir",
+      "type": "function",
+      "name": "copyDir",
+      "filePath": "tools/loop-init/src/cli.ts",
+      "lineRange": [98, 108],
+      "summary": "递归复制 starter 技能目录到目标项目，支持 dry-run 预览。",
+      "tags": ["filesystem", "scaffold", "loop-init"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tools/loop-init/src/cli.ts:copyTemplateSkill",
+      "type": "function",
+      "name": "copyTemplateSkill",
+      "filePath": "tools/loop-init/src/cli.ts",
+      "lineRange": [116, 133],
+      "summary": "将 templates/ 下的 SKILL 模板复制到目标工具对应的 .grok/.claude/.codex skills 路径，已存在则跳过。",
+      "tags": ["scaffold", "skill-deployment", "loop-init"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tools/loop-init/src/cli.ts:copyTemplateVerifier",
+      "type": "function",
+      "name": "copyTemplateVerifier",
+      "filePath": "tools/loop-init/src/cli.ts",
+      "lineRange": [135, 165],
+      "summary": "部署 loop-verifier 模板；Codex 工具将 SKILL 正文嵌入 verifier.toml 的 system_prompt，其他工具直接复制 SKILL.md。",
+      "tags": ["scaffold", "verifier", "multi-tool"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tools/loop-init/src/cli.ts:copyL2Templates",
+      "type": "function",
+      "name": "copyL2Templates",
+      "filePath": "tools/loop-init/src/cli.ts",
+      "lineRange": [167, 181],
+      "summary": "为需要 L2 辅助的 pattern 复制 minimal-fix 技能，并为 ci-sweeper 等模式额外部署 loop-verifier。",
+      "tags": ["scaffold", "l2", "loop-init"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tools/loop-init/src/cli.ts:buildLoopBudgetMd",
+      "type": "function",
+      "name": "buildLoopBudgetMd",
+      "filePath": "tools/loop-init/src/cli.ts",
+      "lineRange": [189, 218],
+      "summary": "根据 PATTERN_BUDGET 常量生成 loop-budget.md 内容，含每日运行上限、token cap、子 agent 限制及 loop-cost 估算命令。",
+      "tags": ["scaffold", "budget", "observability"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tools/loop-init/src/cli.ts:scaffoldObservability",
+      "type": "function",
+      "name": "scaffoldObservability",
+      "filePath": "tools/loop-init/src/cli.ts",
+      "lineRange": [220, 246],
+      "summary": "创建 loop-budget.md、复制 loop-run-log 模板并部署 loop-budget 技能，构成循环可观测性脚手架。",
+      "tags": ["scaffold", "observability", "loop-init"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tools/loop-init/src/cli.ts:copyFile",
+      "type": "function",
+      "name": "copyFile",
+      "filePath": "tools/loop-init/src/cli.ts",
+      "lineRange": [248, 258],
+      "summary": "单文件复制辅助函数，创建父目录并支持 dry-run 日志输出。",
+      "tags": ["filesystem", "utility", "loop-init"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:tools/loop-init/src/cli.ts:firstLoopCommand",
+      "type": "function",
+      "name": "firstLoopCommand",
+      "filePath": "tools/loop-init/src/cli.ts",
+      "lineRange": [260, 299],
+      "summary": "返回各 pattern 与 tool 组合的首条循环调度命令字符串，供脚手架完成后提示用户。",
+      "tags": ["cli-output", "onboarding", "multi-tool"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tools/loop-init/src/cli.ts:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "tools/loop-init/src/cli.ts",
+      "lineRange": [301, 430],
+      "summary": "loop-init 主流程：解析 starter 路径、复制技能与 agent 文件、部署状态与 LOOP.md、L2 模板、可观测性文件及 AGENTS.md 占位。",
+      "tags": ["entry-point", "scaffold", "loop-init"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tools/loop-init/test/cli.test.mjs",
+      "type": "file",
+      "name": "cli.test.mjs",
+      "filePath": "tools/loop-init/test/cli.test.mjs",
+      "summary": "loop-init CLI 集成测试，验证 --help 输出及 daily-triage、issue-triage、ci-sweeper 模式的 dry-run 与实际脚手架文件生成。",
+      "tags": ["test", "loop-init", "integration"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:starters/pr-babysitter/README.md",
+      "target": "document:starters/pr-babysitter/.grok/skills/pr-review-triage/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/pr-babysitter/README.md",
+      "target": "document:starters/pr-babysitter/LOOP.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/pr-babysitter/README.md",
+      "target": "file:starters/pr-babysitter/pr-babysitter-state.md.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/README.md",
+      "target": "document:starters/pr-babysitter/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/README.md",
+      "target": "file:tools/loop-init/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:templates/pattern-template.md",
+      "target": "file:templates/SKILL.md.loop-triage",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tools/loop-cost/scripts/bundle-registry.mjs",
+      "target": "file:tools/loop-cost/src/cli.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:tools/loop-init/scripts/bundle-assets.mjs",
+      "target": "document:starters/README.md",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:tools/loop-init/scripts/bundle-assets.mjs",
+      "target": "file:templates/STATE.md.template",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:tools/loop-init/scripts/bundle-assets.mjs",
+      "target": "file:tools/loop-init/src/cli.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:tools/loop-cost/src/cli.ts",
+      "target": "file:tools/loop-cost/src/estimator.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tools/loop-cost/src/cli.ts",
+      "target": "function:tools/loop-cost/src/cli.ts:parseArgs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-cost/src/cli.ts",
+      "target": "function:tools/loop-cost/src/cli.ts:loadRegistry",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-cost/src/cli.ts",
+      "target": "function:tools/loop-cost/src/cli.ts:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:tools/loop-cost/src/cli.ts:main",
+      "target": "function:tools/loop-cost/src/cli.ts:parseArgs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tools/loop-cost/src/cli.ts:main",
+      "target": "function:tools/loop-cost/src/cli.ts:loadRegistry",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tools/loop-cost/src/cli.ts:main",
+      "target": "function:tools/loop-cost/src/estimator.ts:estimateCost",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tools/loop-cost/src/cli.ts:main",
+      "target": "function:tools/loop-cost/src/estimator.ts:formatEstimateHuman",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tools/loop-cost/src/estimator.ts",
+      "target": "function:tools/loop-cost/src/estimator.ts:parseInterval",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-cost/src/estimator.ts",
+      "target": "function:tools/loop-cost/src/estimator.ts:runsPerDayForInterval",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-cost/src/estimator.ts",
+      "target": "function:tools/loop-cost/src/estimator.ts:cadenceToRunsPerDay",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-cost/src/estimator.ts",
+      "target": "function:tools/loop-cost/src/estimator.ts:realisticMix",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-cost/src/estimator.ts",
+      "target": "function:tools/loop-cost/src/estimator.ts:estimateCost",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-cost/src/estimator.ts",
+      "target": "function:tools/loop-cost/src/estimator.ts:formatEstimateHuman",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-cost/src/estimator.ts",
+      "target": "function:tools/loop-cost/src/estimator.ts:parseInterval",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tools/loop-cost/src/estimator.ts",
+      "target": "function:tools/loop-cost/src/estimator.ts:runsPerDayForInterval",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tools/loop-cost/src/estimator.ts",
+      "target": "function:tools/loop-cost/src/estimator.ts:cadenceToRunsPerDay",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tools/loop-cost/src/estimator.ts",
+      "target": "function:tools/loop-cost/src/estimator.ts:estimateCost",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tools/loop-cost/src/estimator.ts",
+      "target": "function:tools/loop-cost/src/estimator.ts:formatEstimateHuman",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tools/loop-cost/src/estimator.ts:runsPerDayForInterval",
+      "target": "function:tools/loop-cost/src/estimator.ts:parseInterval",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tools/loop-cost/src/estimator.ts:cadenceToRunsPerDay",
+      "target": "function:tools/loop-cost/src/estimator.ts:runsPerDayForInterval",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tools/loop-cost/src/estimator.ts:estimateCost",
+      "target": "function:tools/loop-cost/src/estimator.ts:cadenceToRunsPerDay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tools/loop-cost/src/estimator.ts:estimateCost",
+      "target": "function:tools/loop-cost/src/estimator.ts:realisticMix",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tools/loop-audit/test/auditor.test.mjs",
+      "target": "function:tools/loop-audit/test/auditor.test.mjs:emptySignals",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-cost/test/estimator.test.mjs",
+      "target": "file:tools/loop-cost/src/estimator.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tools/loop-init/test/cli.test.mjs",
+      "target": "file:tools/loop-init/src/cli.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tools/loop-init/src/cli.ts",
+      "target": "function:tools/loop-init/src/cli.ts:parseArgs",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-init/src/cli.ts",
+      "target": "function:tools/loop-init/src/cli.ts:copyDir",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-init/src/cli.ts",
+      "target": "function:tools/loop-init/src/cli.ts:copyTemplateSkill",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-init/src/cli.ts",
+      "target": "function:tools/loop-init/src/cli.ts:copyTemplateVerifier",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-init/src/cli.ts",
+      "target": "function:tools/loop-init/src/cli.ts:copyL2Templates",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-init/src/cli.ts",
+      "target": "function:tools/loop-init/src/cli.ts:buildLoopBudgetMd",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-init/src/cli.ts",
+      "target": "function:tools/loop-init/src/cli.ts:scaffoldObservability",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-init/src/cli.ts",
+      "target": "function:tools/loop-init/src/cli.ts:copyFile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-init/src/cli.ts",
+      "target": "function:tools/loop-init/src/cli.ts:firstLoopCommand",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:tools/loop-init/src/cli.ts",
+      "target": "function:tools/loop-init/src/cli.ts:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:tools/loop-init/src/cli.ts:main",
+      "target": "function:tools/loop-init/src/cli.ts:parseArgs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tools/loop-init/src/cli.ts:main",
+      "target": "function:tools/loop-init/src/cli.ts:copyDir",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tools/loop-init/src/cli.ts:main",
+      "target": "function:tools/loop-init/src/cli.ts:copyL2Templates",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tools/loop-init/src/cli.ts:main",
+      "target": "function:tools/loop-init/src/cli.ts:scaffoldObservability",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tools/loop-init/src/cli.ts:main",
+      "target": "function:tools/loop-init/src/cli.ts:firstLoopCommand",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tools/loop-init/src/cli.ts:copyL2Templates",
+      "target": "function:tools/loop-init/src/cli.ts:copyTemplateSkill",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tools/loop-init/src/cli.ts:copyL2Templates",
+      "target": "function:tools/loop-init/src/cli.ts:copyTemplateVerifier",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tools/loop-init/src/cli.ts:copyTemplateSkill",
+      "target": "function:tools/loop-init/src/cli.ts:copyFile",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tools/loop-init/src/cli.ts:copyTemplateVerifier",
+      "target": "function:tools/loop-init/src/cli.ts:copyFile",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tools/loop-init/src/cli.ts:scaffoldObservability",
+      "target": "function:tools/loop-init/src/cli.ts:buildLoopBudgetMd",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tools/loop-init/src/cli.ts:scaffoldObservability",
+      "target": "function:tools/loop-init/src/cli.ts:copyFile",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tools/loop-init/src/cli.ts:scaffoldObservability",
+      "target": "function:tools/loop-init/src/cli.ts:copyTemplateSkill",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:tools/loop-init/src/cli.ts:copyL2Templates",
+      "target": "file:templates/SKILL.md.minimal-fix",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:tools/loop-init/src/cli.ts:copyTemplateVerifier",
+      "target": "file:templates/SKILL.md.verifier",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:tools/loop-init/src/cli.ts:scaffoldObservability",
+      "target": "file:templates/loop-run-log.md.template",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:tools/loop-init/src/cli.ts:scaffoldObservability",
+      "target": "file:templates/SKILL.md.loop-budget",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:tools/loop-init/src/cli.ts:main",
+      "target": "document:starters/pr-babysitter/.grok/skills/pr-review-triage/SKILL.md",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:tools/loop-init/src/cli.ts:main",
+      "target": "file:starters/pr-babysitter/pr-babysitter-state.md.example",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:tools/loop-init/src/cli.ts:main",
+      "target": "document:starters/pr-babysitter/LOOP.md",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:tools/loop-init/src/cli.ts:buildLoopBudgetMd",
+      "target": "file:tools/loop-cost/src/cli.ts",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

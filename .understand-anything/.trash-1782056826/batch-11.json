@@ -1,0 +1,257 @@
+{
+  "nodes": [
+    {
+      "id": "document:examples/mcp/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "examples/mcp/README.md",
+      "summary": "MCP/连接器实战手册，阐述最小权限原则与「读+提议」安全模型，汇总 GitHub、Linear、Slack 等连接器的作用域建议、适用 loop 模式及 Grok 调用示例。",
+      "tags": ["documentation", "MCP", "connector", "入口点", "security"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:examples/mcp/github-propose.json",
+      "type": "config",
+      "name": "github-propose.json",
+      "filePath": "examples/mcp/github-propose.json",
+      "summary": "GitHub 提议型连接器权限描述符，限定 contents/issues 只读、pull_requests 可写，供 PR Babysitter、Daily Triage、Changelog Drafter 等模式发起评论与 draft PR。",
+      "tags": ["configuration", "MCP", "github", "least-privilege", "propose-only"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:examples/mcp/github-readonly.mcp.json",
+      "type": "config",
+      "name": "github-readonly.mcp.json",
+      "filePath": "examples/mcp/github-readonly.mcp.json",
+      "summary": "只读 GitHub MCP 服务器配置示例，通过 npx 启动 @modelcontextprotocol/server-github 并使用只读 PAT，作为 loop 接入外部系统的安全起点。",
+      "tags": ["configuration", "MCP", "github", "read-only", "server-config"],
+      "complexity": "simple",
+      "languageNotes": "标准 Cursor/Claude MCP 客户端 JSON 格式，含 mcpServers 命令与 env 占位符。"
+    },
+    {
+      "id": "config:examples/mcp/linear.json",
+      "type": "config",
+      "name": "linear.json",
+      "filePath": "examples/mcp/linear.json",
+      "summary": "Linear 工单连接器作用域示例，支持团队范围内 issue 读写与评论，供 Post-Merge、Dependency Sweeper、CI Sweeper 从 loop 状态创建或更新跟进工单。",
+      "tags": ["configuration", "MCP", "linear", "issue-tracking", "team-scoped"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:examples/mcp/safe-write-pattern.md",
+      "type": "document",
+      "name": "safe-write-pattern.md",
+      "filePath": "examples/mcp/safe-write-pattern.md",
+      "summary": "L2+ loop 变更外部状态的标准架构指南，定义发现→worktree→implementer→verifier→仅提议→记录状态→人工门禁的八步流程，并附 Grok 提示词片段。",
+      "tags": ["documentation", "safe-write", "human-gate", "worktree", "L2"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:examples/mcp/slack-read.json",
+      "type": "config",
+      "name": "slack-read.json",
+      "filePath": "examples/mcp/slack-read.json",
+      "summary": "Slack 只读连接器作用域示例，限定 channels/groups history 读取权限，供 Daily Triage 等模式摄取 allowlist 频道线程并汇总到 STATE。",
+      "tags": ["configuration", "MCP", "slack", "read-only", "daily-triage"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:examples/mcp/README.md",
+      "target": "config:examples/mcp/github-readonly.mcp.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/mcp/README.md",
+      "target": "config:examples/mcp/github-propose.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/mcp/README.md",
+      "target": "config:examples/mcp/linear.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/mcp/README.md",
+      "target": "config:examples/mcp/slack-read.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/mcp/README.md",
+      "target": "document:examples/mcp/safe-write-pattern.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/mcp/README.md",
+      "target": "document:docs/safety.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/mcp/README.md",
+      "target": "document:docs/operating-loops.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/mcp/README.md",
+      "target": "document:patterns/pr-babysitter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/mcp/README.md",
+      "target": "document:patterns/daily-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/mcp/README.md",
+      "target": "document:patterns/changelog-drafter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/mcp/README.md",
+      "target": "document:patterns/post-merge-cleanup.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/mcp/README.md",
+      "target": "document:patterns/dependency-sweeper.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/mcp/README.md",
+      "target": "document:patterns/ci-sweeper.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:examples/mcp/github-propose.json",
+      "target": "document:patterns/pr-babysitter.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:examples/mcp/github-propose.json",
+      "target": "document:patterns/daily-triage.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:examples/mcp/github-propose.json",
+      "target": "document:patterns/changelog-drafter.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:examples/mcp/github-readonly.mcp.json",
+      "target": "config:examples/mcp/github-propose.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:examples/mcp/linear.json",
+      "target": "document:patterns/post-merge-cleanup.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:examples/mcp/linear.json",
+      "target": "document:patterns/dependency-sweeper.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:examples/mcp/linear.json",
+      "target": "document:patterns/ci-sweeper.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:examples/mcp/slack-read.json",
+      "target": "document:patterns/daily-triage.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/mcp/safe-write-pattern.md",
+      "target": "config:examples/mcp/github-propose.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/mcp/safe-write-pattern.md",
+      "target": "document:patterns/pr-babysitter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/mcp/safe-write-pattern.md",
+      "target": "file:skills/minimal-fix/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/mcp/safe-write-pattern.md",
+      "target": "file:skills/loop-verifier/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/mcp/safe-write-pattern.md",
+      "target": "file:starters/pr-babysitter/pr-babysitter-state.md.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/mcp/safe-write-pattern.md",
+      "target": "document:LOOP.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:examples/mcp/github-readonly.mcp.json",
+      "target": "document:examples/mcp/README.md",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

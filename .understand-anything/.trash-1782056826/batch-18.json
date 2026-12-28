@@ -1,0 +1,540 @@
+{
+  "nodes": [
+    {
+      "id": "file:.understand-anything/.understandignore",
+      "type": "file",
+      "name": ".understandignore",
+      "filePath": ".understand-anything/.understandignore",
+      "summary": "Understand Anything 插件的排除规则文件，语法与 .gitignore 相同，用于在代码分析时跳过 node_modules、构建产物等目录。",
+      "tags": ["configuration", "analysis", "ignore-rules", "tooling"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:.understand-anything/config.json",
+      "type": "config",
+      "name": "config.json",
+      "filePath": ".understand-anything/config.json",
+      "summary": "Understand Anything 项目级配置，指定图谱输出语言为中文并关闭自动更新。",
+      "tags": ["configuration", "analysis", "i18n", "tooling"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:CODEOWNERS",
+      "type": "file",
+      "name": "CODEOWNERS",
+      "filePath": "CODEOWNERS",
+      "summary": "GitHub 代码审查路由配置，为 patterns、tools、.github、docs、starters 等关键路径指定默认维护者。",
+      "tags": ["configuration", "github", "code-review", "ownership"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:docs/assets/css/showcase.css",
+      "type": "file",
+      "name": "showcase.css",
+      "filePath": "docs/assets/css/showcase.css",
+      "summary": "GitHub Pages 展示站点的完整样式表，定义布局、主题色、模式卡片、导航与响应式排版，供 docs/index.html 引用。",
+      "tags": ["markup", "styling", "documentation", "github-pages", "showcase"],
+      "complexity": "complex",
+      "languageNotes": "大型单文件 CSS，含 CSS 变量、网格布局与暗色/亮色主题切换规则。"
+    },
+    {
+      "id": "document:examples/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "examples/README.md",
+      "summary": "examples 目录索引，说明各 AI 工具与 GitHub Actions 下的模式示例文件结构及与 patterns 的对应关系。",
+      "tags": ["documentation", "examples", "patterns", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:resources/sources.md",
+      "type": "document",
+      "name": "sources.md",
+      "filePath": "resources/sources.md",
+      "summary": "记录 loop-engineering 概念来源与引用文献，涵盖核心定义、Anthropic/Claude Code 视角及与本仓库的关系说明。",
+      "tags": ["documentation", "attribution", "references", "philosophy"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/append-run-log.mjs",
+      "type": "file",
+      "name": "append-run-log.mjs",
+      "filePath": "scripts/append-run-log.mjs",
+      "summary": "将单次 loop 运行的 JSON 记录追加到 loop-run-log.md 标记行以下，并自动 prune 超过 30 天的历史条目。",
+      "tags": ["utility", "logging", "automation", "loop-operations"],
+      "complexity": "moderate",
+      "languageNotes": "顶层 async 脚本，无命名函数；通过 MARKER 常量定位追加位置。"
+    },
+    {
+      "id": "file:scripts/check-loop-init-sync.mjs",
+      "type": "file",
+      "name": "check-loop-init-sync.mjs",
+      "filePath": "scripts/check-loop-init-sync.mjs",
+      "summary": "校验 patterns/registry.yaml 中每个模式 ID 是否已出现在 tools/loop-init/src/cli.ts 中，防止 init 工具与注册表脱节。",
+      "tags": ["validation", "sync-check", "loop-init", "registry"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/validate-registry.mjs",
+      "type": "file",
+      "name": "validate-registry.mjs",
+      "filePath": "scripts/validate-registry.mjs",
+      "summary": "对 patterns/registry.yaml 执行 JSON Schema 校验与业务规则检查，并验证模式文档、starter 路径及 registry 与 patterns 目录的双向一致性。",
+      "tags": ["validation", "registry", "quality-gate", "patterns", "ci-cd"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/validate-registry.mjs:validatePattern",
+      "type": "function",
+      "name": "validatePattern",
+      "filePath": "scripts/validate-registry.mjs",
+      "lineRange": [27, 60],
+      "summary": "对单个 registry 模式条目执行字段完整性、ID/文件名/cadence/risk/tools/skills/cost 等枚举与格式校验。",
+      "tags": ["validation", "registry", "schema-check"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/validate-registry.mjs:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/validate-registry.mjs",
+      "lineRange": [62, 112],
+      "summary": "加载 registry.yaml 与 schema，运行 Ajv 校验后逐条验证模式、检查文件存在性，并确保 patterns 目录无未注册 md 文件。",
+      "tags": ["validation", "entry-point", "registry", "orchestration"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:skills/loop-budget/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "skills/loop-budget/SKILL.md",
+      "summary": "Loop Budget Guard 技能：在运行开始/结束时检查 token 预算与 cadence 上限，防止 loop 超支。",
+      "tags": ["skill", "budget", "cost-control", "loop-operations"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:skills/loop-triage/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "skills/loop-triage/SKILL.md",
+      "summary": "Loop Triage 技能：对 CI 失败、issue、近期提交进行优先级分类，输出结构化 findings 供 loop 消费（L1 报告模式）。",
+      "tags": ["skill", "triage", "report-only", "loop-operations"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:skills/loop-verifier/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "skills/loop-verifier/SKILL.md",
+      "summary": "Loop Verifier 技能：独立审查 loop 产出是否满足安全、范围与测试要求，输出 APPROVE/REJECT 判定。",
+      "tags": ["skill", "verification", "quality-gate", "human-in-loop"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:skills/minimal-fix/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "skills/minimal-fix/SKILL.md",
+      "summary": "Minimal Fix 技能：在 L2 辅助模式下对 triage 发现的问题做最小范围修复并提交 PR，强调 diff 克制与验证。",
+      "tags": ["skill", "minimal-fix", "l2", "assisted-changes"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:starters/changelog-drafter/.claude/agents/verifier.md",
+      "type": "document",
+      "name": "verifier.md",
+      "filePath": "starters/changelog-drafter/.claude/agents/verifier.md",
+      "summary": "Claude Code 版 Changelog Drafter 独立 verifier 代理定义，审查草稿是否含幻觉、遗漏 breaking/security 项或语气问题。",
+      "tags": ["agent", "verification", "claude-code", "changelog-drafter"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/changelog-drafter/.claude/skills/changelog-scan/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/changelog-drafter/.claude/skills/changelog-scan/SKILL.md",
+      "summary": "Claude Code 版 changelog-scan 技能 stub，指向扫描自上次 release 以来的 merge 与 commit 信号。",
+      "tags": ["skill", "changelog-scan", "claude-code", "starter"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/changelog-drafter/.claude/skills/draft-release-notes/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/changelog-drafter/.claude/skills/draft-release-notes/SKILL.md",
+      "summary": "Claude Code 版 draft-release-notes 技能 stub，将扫描结果转为分类 release notes 草稿，需人工批准后才可发布。",
+      "tags": ["skill", "release-notes", "claude-code", "starter"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:starters/changelog-drafter/.codex/agents/verifier.toml",
+      "type": "config",
+      "name": "verifier.toml",
+      "filePath": "starters/changelog-drafter/.codex/agents/verifier.toml",
+      "summary": "Codex 版 Changelog Drafter verifier 代理 TOML 配置，含 system_prompt 定义审查职责与默认要求修改的立场。",
+      "tags": ["agent", "verification", "codex", "configuration"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/changelog-drafter/.codex/skills/changelog-scan/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/changelog-drafter/.codex/skills/changelog-scan/SKILL.md",
+      "summary": "Codex 版 changelog-scan 技能 stub，功能与 Claude/Grok 版一致：扫描近期 merge 以提取 changelog 素材。",
+      "tags": ["skill", "changelog-scan", "codex", "starter"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/changelog-drafter/.codex/skills/draft-release-notes/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/changelog-drafter/.codex/skills/draft-release-notes/SKILL.md",
+      "summary": "Codex 版 draft-release-notes 技能 stub，从扫描数据生成 categorized release notes 草稿。",
+      "tags": ["skill", "release-notes", "codex", "starter"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/changelog-drafter/.grok/skills/changelog-scan/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/changelog-drafter/.grok/skills/changelog-scan/SKILL.md",
+      "summary": "Grok 版完整 changelog-scan 技能，定义输入、逐条输出格式、附加信号与运行末尾 summary 章节。",
+      "tags": ["skill", "changelog-scan", "grok", "starter"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:starters/changelog-drafter/.grok/skills/draft-release-notes/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/changelog-drafter/.grok/skills/draft-release-notes/SKILL.md",
+      "summary": "Grok 版完整 draft-release-notes 技能，规定 release notes 结构、语气规则及需升级人工处理的场景。",
+      "tags": ["skill", "release-notes", "grok", "starter"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:starters/changelog-drafter/.grok/skills/loop-verifier/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/changelog-drafter/.grok/skills/loop-verifier/SKILL.md",
+      "summary": "Grok 版 Changelog Drafter 专用 loop-verifier 技能，针对 release notes 草稿的 checklist 与 APPROVE/REJECT 输出格式。",
+      "tags": ["skill", "verification", "grok", "changelog-drafter"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:starters/changelog-drafter/changelog-drafter-state.md.example",
+      "type": "file",
+      "name": "changelog-drafter-state.md.example",
+      "filePath": "starters/changelog-drafter/changelog-drafter-state.md.example",
+      "summary": "Changelog Drafter 状态文件示例，跟踪上次 release、扫描窗口、待审草稿与运行历史。",
+      "tags": ["state-file", "template", "changelog-drafter", "loop-state"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/changelog-drafter/LOOP.md",
+      "type": "document",
+      "name": "LOOP.md",
+      "filePath": "starters/changelog-drafter/LOOP.md",
+      "summary": "Changelog Drafter starter 的 loop 配置：cadence、人工门禁、预算、输出约定及指向 pattern 文档的链接。",
+      "tags": ["loop-config", "changelog-drafter", "human-gates", "documentation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/changelog-drafter/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "starters/changelog-drafter/README.md",
+      "summary": "Changelog Drafter starter 入口文档，含 loop-init 快速启动、手动复制步骤、文件说明与安全约束。",
+      "tags": ["documentation", "entry-point", "changelog-drafter", "starter"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:.understand-anything/config.json",
+      "target": "file:.understand-anything/.understandignore",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:CODEOWNERS",
+      "target": "file:starters/changelog-drafter/changelog-drafter-state.md.example",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:CODEOWNERS",
+      "target": "file:scripts/validate-registry.mjs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:docs/assets/css/showcase.css",
+      "target": "file:docs/index.html",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:examples/README.md",
+      "target": "file:patterns/changelog-drafter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:resources/sources.md",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/append-run-log.mjs",
+      "target": "file:loop-run-log.md",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/append-run-log.mjs",
+      "target": "file:templates/loop-run-log.md.template",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/check-loop-init-sync.mjs",
+      "target": "file:patterns/registry.yaml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/check-loop-init-sync.mjs",
+      "target": "file:tools/loop-init/src/cli.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/validate-registry.mjs",
+      "target": "function:scripts/validate-registry.mjs:validatePattern",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/validate-registry.mjs",
+      "target": "function:scripts/validate-registry.mjs:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:scripts/validate-registry.mjs:main",
+      "target": "function:scripts/validate-registry.mjs:validatePattern",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/validate-registry.mjs",
+      "target": "file:patterns/registry.yaml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/validate-registry.mjs",
+      "target": "file:patterns/registry.schema.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/validate-registry.mjs",
+      "target": "file:starters/changelog-drafter/changelog-drafter-state.md.example",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/ci-validate-gates.sh",
+      "target": "file:scripts/validate-registry.mjs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/ci-validate-gates.sh",
+      "target": "file:scripts/check-loop-init-sync.mjs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:skills/loop-budget/SKILL.md",
+      "target": "file:templates/SKILL.md.loop-budget",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:skills/loop-triage/SKILL.md",
+      "target": "file:templates/SKILL.md.loop-triage",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:skills/loop-verifier/SKILL.md",
+      "target": "file:templates/SKILL.md.verifier",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:skills/minimal-fix/SKILL.md",
+      "target": "file:templates/SKILL.md.minimal-fix",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/changelog-drafter/README.md",
+      "target": "document:starters/changelog-drafter/LOOP.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/changelog-drafter/README.md",
+      "target": "file:starters/changelog-drafter/changelog-drafter-state.md.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/changelog-drafter/README.md",
+      "target": "document:starters/changelog-drafter/.grok/skills/changelog-scan/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/changelog-drafter/README.md",
+      "target": "document:starters/changelog-drafter/.grok/skills/draft-release-notes/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/changelog-drafter/README.md",
+      "target": "file:patterns/changelog-drafter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/changelog-drafter/README.md",
+      "target": "file:docs/safety.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/changelog-drafter/LOOP.md",
+      "target": "file:patterns/changelog-drafter.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/changelog-drafter/LOOP.md",
+      "target": "document:starters/changelog-drafter/README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/changelog-drafter/.claude/skills/changelog-scan/SKILL.md",
+      "target": "document:starters/changelog-drafter/.grok/skills/changelog-scan/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/changelog-drafter/.codex/skills/changelog-scan/SKILL.md",
+      "target": "document:starters/changelog-drafter/.grok/skills/changelog-scan/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/changelog-drafter/.claude/skills/draft-release-notes/SKILL.md",
+      "target": "document:starters/changelog-drafter/.grok/skills/draft-release-notes/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/changelog-drafter/.codex/skills/draft-release-notes/SKILL.md",
+      "target": "document:starters/changelog-drafter/.grok/skills/draft-release-notes/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/changelog-drafter/.grok/skills/loop-verifier/SKILL.md",
+      "target": "document:skills/loop-verifier/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/changelog-drafter/.claude/agents/verifier.md",
+      "target": "document:skills/loop-verifier/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:starters/changelog-drafter/.codex/agents/verifier.toml",
+      "target": "document:skills/loop-verifier/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/changelog-drafter/.grok/skills/changelog-scan/SKILL.md",
+      "target": "document:starters/changelog-drafter/.grok/skills/draft-release-notes/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/changelog-drafter/.grok/skills/draft-release-notes/SKILL.md",
+      "target": "document:starters/changelog-drafter/.grok/skills/loop-verifier/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:starters/changelog-drafter/changelog-drafter-state.md.example",
+      "target": "file:templates/STATE.md.template",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:patterns/registry.yaml",
+      "target": "file:starters/changelog-drafter/changelog-drafter-state.md.example",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

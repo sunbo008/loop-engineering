@@ -1,0 +1,882 @@
+{
+  "nodes": [
+    {
+      "id": "pipeline:.github/workflows/audit.yml",
+      "type": "pipeline",
+      "name": "audit.yml",
+      "filePath": ".github/workflows/audit.yml",
+      "summary": "在 push/PR 到 main 及每日定时任务时运行 loop 就绪度审计，构建 loop-audit 并在 PR 上自动评论评分结果。",
+      "tags": [
+        "ci-cd",
+        "deployment",
+        "loop-audit",
+        "dogfood",
+        "quality-gate"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "GitHub Actions 工作流，通过 bash 脚本调用 loop-audit CLI 并将 JSON 结果写入 PR 评论。"
+    },
+    {
+      "id": "step:.github/workflows/audit.yml:audit",
+      "type": "step",
+      "name": "audit",
+      "filePath": ".github/workflows/audit.yml",
+      "lineRange": [
+        16,
+        60
+      ],
+      "summary": "唯一作业：检出代码、安装 Node.js、执行审计门禁并在 PR 上发布就绪度评分评论。",
+      "tags": [
+        "ci-cd",
+        "job",
+        "loop-audit"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "step:.github/workflows/audit.yml:build-test-run-loop-audit",
+      "type": "step",
+      "name": "Build, test & run loop-audit on the reference + starters",
+      "filePath": ".github/workflows/audit.yml",
+      "lineRange": [
+        27,
+        28
+      ],
+      "summary": "调用 ci-audit-gates.sh 构建、测试 loop-audit 并对参考仓库及 starter 项目执行就绪度扫描。",
+      "tags": [
+        "ci-cd",
+        "quality-gate",
+        "loop-audit"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/audit.yml:comment-pr-with-loop-readiness-score",
+      "type": "step",
+      "name": "Comment PR with loop readiness score",
+      "filePath": ".github/workflows/audit.yml",
+      "lineRange": [
+        30,
+        60
+      ],
+      "summary": "仅在 pull_request 事件时读取 /tmp/audit.json，将分数、等级与建议格式化为 Markdown 并创建 PR 评论。",
+      "tags": [
+        "ci-cd",
+        "github-script",
+        "pull-request"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "pipeline:.github/workflows/changelog-drafter.yml",
+      "type": "pipeline",
+      "name": "changelog-drafter.yml",
+      "filePath": ".github/workflows/changelog-drafter.yml",
+      "summary": "每周一自动扫描自上次 tag 以来的提交，创建或更新 release-prep 议题以辅助人工起草发布说明（L1 仅报告）。",
+      "tags": [
+        "ci-cd",
+        "changelog",
+        "dogfood",
+        "release-prep"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "step:.github/workflows/changelog-drafter.yml:draft",
+      "type": "step",
+      "name": "draft",
+      "filePath": ".github/workflows/changelog-drafter.yml",
+      "lineRange": [
+        13,
+        86
+      ],
+      "summary": "draft 作业：汇总发布窗口 git 历史并通过 GitHub API 维护带 release-prep 标签的议题。",
+      "tags": [
+        "ci-cd",
+        "job",
+        "release-prep"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "step:.github/workflows/changelog-drafter.yml:summarize-release-window",
+      "type": "step",
+      "name": "Summarize release window",
+      "filePath": ".github/workflows/changelog-drafter.yml",
+      "lineRange": [
+        20,
+        27
+      ],
+      "summary": "解析最近 tag 与提交时间窗口，输出 last_tag 和 since 供后续议题正文引用。",
+      "tags": [
+        "ci-cd",
+        "git",
+        "release-prep"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/changelog-drafter.yml:open-or-update-release-prep-issue",
+      "type": "step",
+      "name": "Open or update release-prep issue (L1 — human drafts notes)",
+      "filePath": ".github/workflows/changelog-drafter.yml",
+      "lineRange": [
+        29,
+        86
+      ],
+      "summary": "查找已有 release-prep 议题并追加周扫描刷新评论，或创建新议题与标签，引导人工完成 RELEASE_NOTES_DRAFT。",
+      "tags": [
+        "ci-cd",
+        "github-script",
+        "release-prep"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "pipeline:.github/workflows/daily-triage.yml",
+      "type": "pipeline",
+      "name": "daily-triage.yml",
+      "filePath": ".github/workflows/daily-triage.yml",
+      "summary": "工作日定时执行 loop 日常分诊：审计就绪度、更新 STATE.md 与运行日志、内联跑 validate/audit 门禁并自动开 PR 合并状态更新。",
+      "tags": [
+        "ci-cd",
+        "daily-triage",
+        "dogfood",
+        "automation",
+        "state-management"
+      ],
+      "complexity": "complex",
+      "languageNotes": "最复杂的工作流，内联执行门禁以绕过 GITHUB_TOKEN 无法触发 PR 工作流的限制，并手动发布 commit status。"
+    },
+    {
+      "id": "step:.github/workflows/daily-triage.yml:triage",
+      "type": "step",
+      "name": "triage",
+      "filePath": ".github/workflows/daily-triage.yml",
+      "lineRange": [
+        15,
+        228
+      ],
+      "summary": "triage 作业：串联审计、工作流健康检查、STATE.md 更新、运行日志追加、门禁验证与自动 PR 全流程。",
+      "tags": [
+        "ci-cd",
+        "job",
+        "daily-triage"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "step:.github/workflows/daily-triage.yml:build-loop-audit",
+      "type": "step",
+      "name": "Build loop-audit",
+      "filePath": ".github/workflows/daily-triage.yml",
+      "lineRange": [
+        30,
+        34
+      ],
+      "summary": "在 tools/loop-audit 目录执行 npm ci 与 npm run build，为后续 CLI 审计准备 dist 产物。",
+      "tags": [
+        "ci-cd",
+        "loop-audit",
+        "build"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/daily-triage.yml:run-reference-audit",
+      "type": "step",
+      "name": "Run reference audit",
+      "filePath": ".github/workflows/daily-triage.yml",
+      "lineRange": [
+        36,
+        44
+      ],
+      "summary": "调用 loop-audit CLI 对仓库根目录执行 --json 审计，提取 score 与 level 写入步骤输出。",
+      "tags": [
+        "ci-cd",
+        "loop-audit",
+        "quality-gate"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/daily-triage.yml:check-workflow-health",
+      "type": "step",
+      "name": "Check workflow health",
+      "filePath": ".github/workflows/daily-triage.yml",
+      "lineRange": [
+        46,
+        57
+      ],
+      "summary": "通过 gh run list 检查 validate-patterns 与 audit 工作流最近一次运行结论，统计失败数量。",
+      "tags": [
+        "ci-cd",
+        "monitoring",
+        "workflow-health"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/daily-triage.yml:update-state-md",
+      "type": "step",
+      "name": "Update STATE.md",
+      "filePath": ".github/workflows/daily-triage.yml",
+      "lineRange": [
+        59,
+        88
+      ],
+      "summary": "根据审计分数、等级与失败工作流数重写 STATE.md，记录高优先级待办与观察列表。",
+      "tags": [
+        "ci-cd",
+        "state-management",
+        "documentation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "step:.github/workflows/daily-triage.yml:append-loop-run-log",
+      "type": "step",
+      "name": "Append loop-run-log.md",
+      "filePath": ".github/workflows/daily-triage.yml",
+      "lineRange": [
+        90,
+        122
+      ],
+      "summary": "计算运行时长与结果，构造 JSON 条目并调用 append-run-log.mjs 追加到 loop-run-log.md。",
+      "tags": [
+        "ci-cd",
+        "logging",
+        "daily-triage"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "step:.github/workflows/daily-triage.yml:run-validate-gates",
+      "type": "step",
+      "name": "Run validate gates (for PR status)",
+      "filePath": ".github/workflows/daily-triage.yml",
+      "lineRange": [
+        124,
+        126
+      ],
+      "summary": "内联执行 ci-validate-gates.sh，为后续手动 commit status 提供 validate 上下文通过依据。",
+      "tags": [
+        "ci-cd",
+        "quality-gate",
+        "validate-patterns"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/daily-triage.yml:run-audit-gates",
+      "type": "step",
+      "name": "Run audit gates (for PR status)",
+      "filePath": ".github/workflows/daily-triage.yml",
+      "lineRange": [
+        128,
+        130
+      ],
+      "summary": "内联执行 ci-audit-gates.sh，确保 audit 门禁在自动化 PR 合并前已通过。",
+      "tags": [
+        "ci-cd",
+        "quality-gate",
+        "loop-audit"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/daily-triage.yml:open-pr-for-state-and-runlog",
+      "type": "step",
+      "name": "Open PR for STATE.md + loop-run-log if changed",
+      "filePath": ".github/workflows/daily-triage.yml",
+      "lineRange": [
+        132,
+        177
+      ],
+      "summary": "若 STATE.md 或 loop-run-log.md 有变更则创建/复用分支、提交、推送并开启带 auto-merge 的 PR。",
+      "tags": [
+        "ci-cd",
+        "pull-request",
+        "automation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "step:.github/workflows/daily-triage.yml:post-commit-statuses",
+      "type": "step",
+      "name": "Post required commit statuses for branch protection",
+      "filePath": ".github/workflows/daily-triage.yml",
+      "lineRange": [
+        179,
+        203
+      ],
+      "summary": "为自动化 PR 的 HEAD commit 手动创建 validate 与 audit 两个 success 状态以满足分支保护规则。",
+      "tags": [
+        "ci-cd",
+        "branch-protection",
+        "github-script"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "step:.github/workflows/daily-triage.yml:open-weekly-loop-report-issue",
+      "type": "step",
+      "name": "Open weekly loop report issue (Mondays)",
+      "filePath": ".github/workflows/daily-triage.yml",
+      "lineRange": [
+        205,
+        228
+      ],
+      "summary": "每周一创建带 loop-report 标签的议题，汇总就绪度分数与运行结果供人工审阅。",
+      "tags": [
+        "ci-cd",
+        "reporting",
+        "issues"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "pipeline:.github/workflows/release-loop-audit.yml",
+      "type": "pipeline",
+      "name": "release-loop-audit.yml",
+      "filePath": ".github/workflows/release-loop-audit.yml",
+      "summary": "在推送 loop-audit-v* 标签时构建、测试 loop-audit 包并通过 npm OIDC 可信发布到公共 registry。",
+      "tags": [
+        "ci-cd",
+        "release",
+        "npm-publish",
+        "loop-audit"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/release-loop-audit.yml:test-and-publish",
+      "type": "step",
+      "name": "test-and-publish",
+      "filePath": ".github/workflows/release-loop-audit.yml",
+      "lineRange": [
+        13,
+        39
+      ],
+      "summary": "test-and-publish 作业：安装依赖、运行测试套件并执行 npm publish --provenance。",
+      "tags": [
+        "ci-cd",
+        "job",
+        "npm-publish"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/release-loop-audit.yml:install-build-test",
+      "type": "step",
+      "name": "Install, build, test",
+      "filePath": ".github/workflows/release-loop-audit.yml",
+      "lineRange": [
+        28,
+        33
+      ],
+      "summary": "在 tools/loop-audit 工作目录执行 npm ci、build 与 test，作为发布前质量门禁。",
+      "tags": [
+        "ci-cd",
+        "test",
+        "loop-audit"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/release-loop-audit.yml:publish-to-npm",
+      "type": "step",
+      "name": "Publish to npm",
+      "filePath": ".github/workflows/release-loop-audit.yml",
+      "lineRange": [
+        35,
+        39
+      ],
+      "summary": "使用 NPM_TOKEN 将 loop-audit 包以 public access 和 provenance 发布到 npmjs.org。",
+      "tags": [
+        "ci-cd",
+        "npm-publish",
+        "deployment"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "pipeline:.github/workflows/release-loop-cost.yml",
+      "type": "pipeline",
+      "name": "release-loop-cost.yml",
+      "filePath": ".github/workflows/release-loop-cost.yml",
+      "summary": "在推送 loop-cost-v* 标签时构建、测试 loop-cost 包并发布到 npm 公共 registry。",
+      "tags": [
+        "ci-cd",
+        "release",
+        "npm-publish",
+        "loop-cost"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/release-loop-cost.yml:test-and-publish",
+      "type": "step",
+      "name": "test-and-publish",
+      "filePath": ".github/workflows/release-loop-cost.yml",
+      "lineRange": [
+        13,
+        39
+      ],
+      "summary": "test-and-publish 作业：对 tools/loop-cost 执行完整测试与 npm 发布流程。",
+      "tags": [
+        "ci-cd",
+        "job",
+        "npm-publish"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/release-loop-cost.yml:install-build-test",
+      "type": "step",
+      "name": "Install, build, test",
+      "filePath": ".github/workflows/release-loop-cost.yml",
+      "lineRange": [
+        28,
+        33
+      ],
+      "summary": "在 tools/loop-cost 目录运行 npm ci、build 与 test 验证发布候选版本。",
+      "tags": [
+        "ci-cd",
+        "test",
+        "loop-cost"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/release-loop-cost.yml:publish-to-npm",
+      "type": "step",
+      "name": "Publish to npm",
+      "filePath": ".github/workflows/release-loop-cost.yml",
+      "lineRange": [
+        35,
+        39
+      ],
+      "summary": "将 loop-cost CLI 包发布到 npm，启用 OIDC provenance 与公共访问权限。",
+      "tags": [
+        "ci-cd",
+        "npm-publish",
+        "deployment"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "pipeline:.github/workflows/release-loop-init.yml",
+      "type": "pipeline",
+      "name": "release-loop-init.yml",
+      "filePath": ".github/workflows/release-loop-init.yml",
+      "summary": "在推送 loop-init-v* 标签时对 loop-init 脚手架工具执行测试并发布到 npm。",
+      "tags": [
+        "ci-cd",
+        "release",
+        "npm-publish",
+        "loop-init"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/release-loop-init.yml:publish",
+      "type": "step",
+      "name": "publish",
+      "filePath": ".github/workflows/release-loop-init.yml",
+      "lineRange": [
+        13,
+        33
+      ],
+      "summary": "publish 作业：检出代码、配置 Node registry 并在单步中完成 test 与 npm publish。",
+      "tags": [
+        "ci-cd",
+        "job",
+        "npm-publish"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/release-loop-init.yml:test-build-publish",
+      "type": "step",
+      "name": "Test, build & publish",
+      "filePath": ".github/workflows/release-loop-init.yml",
+      "lineRange": [
+        26,
+        33
+      ],
+      "summary": "在 tools/loop-init 工作目录依次执行 npm ci、npm test 与 npm publish --provenance。",
+      "tags": [
+        "ci-cd",
+        "npm-publish",
+        "loop-init"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "pipeline:.github/workflows/validate-patterns.yml",
+      "type": "pipeline",
+      "name": "validate-patterns.yml",
+      "filePath": ".github/workflows/validate-patterns.yml",
+      "summary": "在 push/PR 到 main 时运行模式与 registry 校验门禁，确保 patterns 目录与 registry.yaml 一致性。",
+      "tags": [
+        "ci-cd",
+        "quality-gate",
+        "patterns",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/validate-patterns.yml:validate",
+      "type": "step",
+      "name": "validate",
+      "filePath": ".github/workflows/validate-patterns.yml",
+      "lineRange": [
+        10,
+        20
+      ],
+      "summary": "validate 作业：检出仓库、安装 Node.js 并执行 ci-validate-gates.sh 脚本。",
+      "tags": [
+        "ci-cd",
+        "job",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "step:.github/workflows/validate-patterns.yml:run-validate-gates",
+      "type": "step",
+      "name": "Run validate gates",
+      "filePath": ".github/workflows/validate-patterns.yml",
+      "lineRange": [
+        19,
+        20
+      ],
+      "summary": "调用 bash scripts/ci-validate-gates.sh 执行模式文件与 registry 的结构化校验。",
+      "tags": [
+        "ci-cd",
+        "quality-gate",
+        "validation"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "pipeline:.github/workflows/audit.yml",
+      "target": "step:.github/workflows/audit.yml:audit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/audit.yml",
+      "target": "step:.github/workflows/audit.yml:build-test-run-loop-audit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/audit.yml",
+      "target": "step:.github/workflows/audit.yml:comment-pr-with-loop-readiness-score",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/changelog-drafter.yml",
+      "target": "step:.github/workflows/changelog-drafter.yml:draft",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/changelog-drafter.yml",
+      "target": "step:.github/workflows/changelog-drafter.yml:summarize-release-window",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/changelog-drafter.yml",
+      "target": "step:.github/workflows/changelog-drafter.yml:open-or-update-release-prep-issue",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/daily-triage.yml",
+      "target": "step:.github/workflows/daily-triage.yml:triage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/daily-triage.yml",
+      "target": "step:.github/workflows/daily-triage.yml:build-loop-audit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/daily-triage.yml",
+      "target": "step:.github/workflows/daily-triage.yml:run-reference-audit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/daily-triage.yml",
+      "target": "step:.github/workflows/daily-triage.yml:check-workflow-health",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/daily-triage.yml",
+      "target": "step:.github/workflows/daily-triage.yml:update-state-md",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/daily-triage.yml",
+      "target": "step:.github/workflows/daily-triage.yml:append-loop-run-log",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/daily-triage.yml",
+      "target": "step:.github/workflows/daily-triage.yml:run-validate-gates",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/daily-triage.yml",
+      "target": "step:.github/workflows/daily-triage.yml:run-audit-gates",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/daily-triage.yml",
+      "target": "step:.github/workflows/daily-triage.yml:open-pr-for-state-and-runlog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/daily-triage.yml",
+      "target": "step:.github/workflows/daily-triage.yml:post-commit-statuses",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/daily-triage.yml",
+      "target": "step:.github/workflows/daily-triage.yml:open-weekly-loop-report-issue",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/release-loop-audit.yml",
+      "target": "step:.github/workflows/release-loop-audit.yml:test-and-publish",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/release-loop-audit.yml",
+      "target": "step:.github/workflows/release-loop-audit.yml:install-build-test",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/release-loop-audit.yml",
+      "target": "step:.github/workflows/release-loop-audit.yml:publish-to-npm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/release-loop-cost.yml",
+      "target": "step:.github/workflows/release-loop-cost.yml:test-and-publish",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/release-loop-cost.yml",
+      "target": "step:.github/workflows/release-loop-cost.yml:install-build-test",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/release-loop-cost.yml",
+      "target": "step:.github/workflows/release-loop-cost.yml:publish-to-npm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/release-loop-init.yml",
+      "target": "step:.github/workflows/release-loop-init.yml:publish",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/release-loop-init.yml",
+      "target": "step:.github/workflows/release-loop-init.yml:test-build-publish",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/validate-patterns.yml",
+      "target": "step:.github/workflows/validate-patterns.yml:validate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/validate-patterns.yml",
+      "target": "step:.github/workflows/validate-patterns.yml:run-validate-gates",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "pipeline:.github/workflows/audit.yml",
+      "target": "file:scripts/ci-audit-gates.sh",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/audit.yml",
+      "target": "file:tools/loop-audit/src/cli.ts",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/changelog-drafter.yml",
+      "target": "file:patterns/changelog-drafter.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "pipeline:.github/workflows/daily-triage.yml",
+      "target": "file:tools/loop-audit/src/cli.ts",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/daily-triage.yml",
+      "target": "file:scripts/ci-validate-gates.sh",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/daily-triage.yml",
+      "target": "file:scripts/ci-audit-gates.sh",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/daily-triage.yml",
+      "target": "file:scripts/append-run-log.mjs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/daily-triage.yml",
+      "target": "file:STATE.md",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/daily-triage.yml",
+      "target": "file:loop-run-log.md",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/daily-triage.yml",
+      "target": "file:LOOP.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "pipeline:.github/workflows/daily-triage.yml",
+      "target": "pipeline:.github/workflows/audit.yml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/daily-triage.yml",
+      "target": "pipeline:.github/workflows/validate-patterns.yml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/release-loop-audit.yml",
+      "target": "file:tools/loop-audit/package.json",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "pipeline:.github/workflows/release-loop-cost.yml",
+      "target": "file:tools/loop-cost/package.json",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "pipeline:.github/workflows/release-loop-init.yml",
+      "target": "file:tools/loop-init/package.json",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "pipeline:.github/workflows/validate-patterns.yml",
+      "target": "file:scripts/ci-validate-gates.sh",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/audit.yml",
+      "target": "pipeline:.github/workflows/validate-patterns.yml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "pipeline:.github/workflows/daily-triage.yml",
+      "target": "file:docs/RELEASE.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

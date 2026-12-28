@@ -1,0 +1,532 @@
+{
+  "nodes": [
+    {
+      "id": "document:starters/ci-sweeper/.claude/agents/loop-verifier.md",
+      "type": "document",
+      "name": "loop-verifier.md",
+      "filePath": "starters/ci-sweeper/.claude/agents/loop-verifier.md",
+      "summary": "Claude Code 版 CI Sweeper 校验 agent 定义，以 maker/checker 分离方式审查 loop 产出变更，默认 REJECT 直至测试通过且改动范围最小。",
+      "tags": ["documentation", "claude-starter", "loop-verifier", "checker-agent", "ci-sweeper"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/ci-sweeper/.claude/skills/ci-triage/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/ci-sweeper/.claude/skills/ci-triage/SKILL.md",
+      "summary": "Claude Code 版 CI 分流 skill，解析 CI 失败并分类为 flake、regression、env 或 config，在尝试 minimal-fix 前输出结构化诊断与建议动作。",
+      "tags": ["documentation", "claude-starter", "ci-triage", "skill", "classification"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:starters/ci-sweeper/.codex/agents/verifier.toml",
+      "type": "config",
+      "name": "verifier.toml",
+      "filePath": "starters/ci-sweeper/.codex/agents/verifier.toml",
+      "summary": "Codex 版 CI Sweeper 校验子 agent 配置，定义 REJECT 默认立场、五项通过清单及 APPROVE/REJECT/ESCALATE_HUMAN 输出格式。",
+      "tags": ["configuration", "codex-starter", "verifier", "subagent", "ci-sweeper"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/ci-sweeper/.codex/skills/ci-triage/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/ci-sweeper/.codex/skills/ci-triage/SKILL.md",
+      "summary": "Codex 版 CI 分流 skill，与 Claude/Grok 变体内容一致，用于 CI Sweeper loop 中对失败进行分类并决定是否可自动修复。",
+      "tags": ["documentation", "codex-starter", "ci-triage", "skill", "classification"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/ci-sweeper/.grok/skills/ci-triage/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/ci-sweeper/.grok/skills/ci-triage/SKILL.md",
+      "summary": "Grok 版 CI 分流 skill，定义每次 CI 失败的输出模板与 flake/regression/env/config 分类规则，env 类失败须升级人工。",
+      "tags": ["documentation", "grok-starter", "ci-triage", "skill", "classification"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:starters/ci-sweeper/ci-sweeper-state.md.example",
+      "type": "file",
+      "name": "ci-sweeper-state.md.example",
+      "filePath": "starters/ci-sweeper/ci-sweeper-state.md.example",
+      "summary": "CI Sweeper 状态文件模板，跟踪 Active Failures、Watch（flake/infra）与 Resolved 分区，作为 loop 每次运行的持久化 spine。",
+      "tags": ["starter-template", "state-spine", "ci-sweeper", "example", "loop-state"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/ci-sweeper/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "starters/ci-sweeper/README.md",
+      "summary": "CI Sweeper starter 入口文档，说明 loop-init 一键安装、手动复制 skill/state 步骤、15 分钟 `/loop` 启动命令及 flake 不自动修复策略。",
+      "tags": ["documentation", "starter", "ci-sweeper", "entry-point", "quick-start"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/dependency-sweeper/.claude/agents/loop-verifier.md",
+      "type": "document",
+      "name": "loop-verifier.md",
+      "filePath": "starters/dependency-sweeper/.claude/agents/loop-verifier.md",
+      "summary": "Claude Code 版 Dependency Sweeper 校验 agent，独立验证补丁级依赖更新的测试通过与改动范围，拒绝 disable 测试等作弊行为。",
+      "tags": ["documentation", "claude-starter", "loop-verifier", "checker-agent", "dependency-sweeper"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/dependency-sweeper/.claude/skills/dependency-triage/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/dependency-sweeper/.claude/skills/dependency-triage/SKILL.md",
+      "summary": "Claude Code 版依赖分流 skill，扫描 manifest 与 lockfile，按 patch/minor/major 风险分组并标注 CVE，major 与 denylist 包须升级人工。",
+      "tags": ["documentation", "claude-starter", "dependency-triage", "skill", "security"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:starters/dependency-sweeper/.codex/agents/verifier.toml",
+      "type": "config",
+      "name": "verifier.toml",
+      "filePath": "starters/dependency-sweeper/.codex/agents/verifier.toml",
+      "summary": "Codex 版 Dependency Sweeper 校验子 agent TOML 配置，与 CI Sweeper verifier 结构相同，用于 patch-in-worktree 变更的独立审查。",
+      "tags": ["configuration", "codex-starter", "verifier", "subagent", "dependency-sweeper"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/dependency-sweeper/.codex/skills/dependency-triage/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/dependency-sweeper/.codex/skills/dependency-triage/SKILL.md",
+      "summary": "Codex 版依赖分流 skill，定义每个包的输出格式、semver 风险分类及 lockfile 冲突时 escalate-human 规则。",
+      "tags": ["documentation", "codex-starter", "dependency-triage", "skill", "semver"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/dependency-sweeper/.grok/skills/dependency-triage/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/dependency-sweeper/.grok/skills/dependency-triage/SKILL.md",
+      "summary": "Grok 版依赖分流 skill，指导 agent 扫描过时包与已知 CVE，建议 patch-in-worktree 或 escalate-human，禁止捆绑无关更新。",
+      "tags": ["documentation", "grok-starter", "dependency-triage", "skill", "CVE"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:starters/dependency-sweeper/dependency-sweeper-state.md.example",
+      "type": "file",
+      "name": "dependency-sweeper-state.md.example",
+      "filePath": "starters/dependency-sweeper/dependency-sweeper-state.md.example",
+      "summary": "Dependency Sweeper 状态模板，记录 watched manifests、in-flight 更新、denylist 包与人工 override，首周默认 report-only 模式。",
+      "tags": ["starter-template", "state-spine", "dependency-sweeper", "denylist", "example"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/dependency-sweeper/LOOP.md",
+      "type": "document",
+      "name": "LOOP.md",
+      "filePath": "starters/dependency-sweeper/LOOP.md",
+      "summary": "Dependency Sweeper loop 运行配置，定义 6h 调度、L2 patch-only 状态、major/CVE/denylist 人工门禁、worktree 隔离策略与 token 预算上限。",
+      "tags": ["documentation", "loop-config", "dependency-sweeper", "human-gates", "worktree"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/dependency-sweeper/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "starters/dependency-sweeper/README.md",
+      "summary": "Dependency Sweeper starter 完整指南，含 loop-init 三工具安装、6h `/loop` 命令、文件清单及指向 pattern 文档与 week-one 故事的链接。",
+      "tags": ["documentation", "starter", "dependency-sweeper", "entry-point", "L2"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/issue-triage/.claude/agents/loop-verifier.md",
+      "type": "document",
+      "name": "loop-verifier.md",
+      "filePath": "starters/issue-triage/.claude/agents/loop-verifier.md",
+      "summary": "Claude Code 版 Issue Triage L2 校验 agent，在允许自动打标签前审查 label 应用范围与安全性，默认 REJECT 直至证据充分。",
+      "tags": ["documentation", "claude-starter", "loop-verifier", "checker-agent", "issue-triage"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/issue-triage/.claude/skills/issue-triage/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/issue-triage/.claude/skills/issue-triage/SKILL.md",
+      "summary": "Claude Code 版 Issue 分流 skill，扫描 open issue/discussion，去重、P0–P3 评分、提议标签并更新 issue-triage-state.md，L1 禁止自动打标或关闭。",
+      "tags": ["documentation", "claude-starter", "issue-triage", "skill", "L1"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:starters/issue-triage/.codex/agents/verifier.toml",
+      "type": "config",
+      "name": "verifier.toml",
+      "filePath": "starters/issue-triage/.codex/agents/verifier.toml",
+      "summary": "Codex 版 Issue Triage 校验子 agent 配置，供 L2 阶段 label 自动应用前的独立审查，结构与 CI/Dependency verifier 一致。",
+      "tags": ["configuration", "codex-starter", "verifier", "subagent", "issue-triage"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/issue-triage/.codex/skills/issue-triage/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/issue-triage/.codex/skills/issue-triage/SKILL.md",
+      "summary": "Codex 版 Issue 分流 skill，与 Claude/Grok 变体共享 P0–P3 评分表、duplicate 保守匹配规则及 Daily Triage 配对说明。",
+      "tags": ["documentation", "codex-starter", "issue-triage", "skill", "backlog"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:starters/issue-triage/.grok/skills/issue-triage/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/issue-triage/.grok/skills/issue-triage/SKILL.md",
+      "summary": "Grok 版 Issue 分流 skill，维护 Top 5 可执行队列、提议标签与可能重复项，安全/支付/认证类 issue 须 escalate 人工。",
+      "tags": ["documentation", "grok-starter", "issue-triage", "skill", "prioritization"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:starters/issue-triage/.grok/skills/loop-verifier/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/issue-triage/.grok/skills/loop-verifier/SKILL.md",
+      "summary": "Grok 版 loop-verifier skill（Issue Triage 专用），以 skill 而非 agent 形式提供校验清单，供 L2 label 应用前的独立审查。",
+      "tags": ["documentation", "grok-starter", "loop-verifier", "skill", "checker"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:starters/issue-triage/issue-triage-state.md.example",
+      "type": "file",
+      "name": "issue-triage-state.md.example",
+      "filePath": "starters/issue-triage/issue-triage-state.md.example",
+      "summary": "Issue Triage 状态模板，含 Top 5、Proposed Labels、Possible Duplicates、Noise 分区及 L2 allowlist 与 auth/payments 等 denylist 声明。",
+      "tags": ["starter-template", "state-spine", "issue-triage", "backlog", "example"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/issue-triage/LOOP.md",
+      "type": "document",
+      "name": "LOOP.md",
+      "filePath": "starters/issue-triage/LOOP.md",
+      "summary": "Issue Triage loop 配置，定义 2h–1d 调度、L1 propose-only 首周策略、P0/P1 人工门禁，并说明作为 Daily Triage feeder 的配对关系。",
+      "tags": ["documentation", "loop-config", "issue-triage", "feeder-loop", "human-gates"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/issue-triage/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "starters/issue-triage/README.md",
+      "summary": "Issue Triage starter 入口，支持 grok/claude/codex 三工具 loop-init 安装，2h L1 启动命令及安全约束（禁止 auto-label/close）。",
+      "tags": ["documentation", "starter", "issue-triage", "entry-point", "L1"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/minimal-loop-claude/.claude/agents/loop-verifier.md",
+      "type": "document",
+      "name": "loop-verifier.md",
+      "filePath": "starters/minimal-loop-claude/.claude/agents/loop-verifier.md",
+      "summary": "Minimal Loop Claude starter 的通用 loop-verifier agent 定义，与其他 starter 共享相同的五项校验清单与 REJECT 默认立场。",
+      "tags": ["documentation", "claude-starter", "loop-verifier", "checker-agent", "minimal-loop"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:starters/ci-sweeper/README.md",
+      "target": "document:patterns/ci-sweeper.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/ci-sweeper/README.md",
+      "target": "file:starters/ci-sweeper/ci-sweeper-state.md.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/ci-sweeper/README.md",
+      "target": "document:starters/ci-sweeper/.grok/skills/ci-triage/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/ci-sweeper/README.md",
+      "target": "config:examples/github-actions/ci-sweeper.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/ci-sweeper/README.md",
+      "target": "file:templates/SKILL.md.minimal-fix",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:starters/ci-sweeper/README.md",
+      "target": "file:templates/SKILL.md.verifier",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:starters/ci-sweeper/.claude/skills/ci-triage/SKILL.md",
+      "target": "file:starters/ci-sweeper/ci-sweeper-state.md.example",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/ci-sweeper/.codex/skills/ci-triage/SKILL.md",
+      "target": "document:starters/ci-sweeper/.claude/skills/ci-triage/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/ci-sweeper/.grok/skills/ci-triage/SKILL.md",
+      "target": "document:starters/ci-sweeper/.claude/skills/ci-triage/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:starters/ci-sweeper/.codex/agents/verifier.toml",
+      "target": "document:starters/ci-sweeper/.claude/agents/loop-verifier.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/ci-sweeper/.claude/agents/loop-verifier.md",
+      "target": "document:starters/ci-sweeper/.claude/skills/ci-triage/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/dependency-sweeper/README.md",
+      "target": "document:patterns/dependency-sweeper.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/dependency-sweeper/README.md",
+      "target": "document:docs/loop-design-checklist.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/dependency-sweeper/README.md",
+      "target": "document:stories/dependency-sweeper-week-one.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/dependency-sweeper/README.md",
+      "target": "file:starters/dependency-sweeper/dependency-sweeper-state.md.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/dependency-sweeper/README.md",
+      "target": "document:starters/dependency-sweeper/LOOP.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/dependency-sweeper/README.md",
+      "target": "file:templates/SKILL.md.verifier",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:starters/dependency-sweeper/README.md",
+      "target": "file:templates/SKILL.md.minimal-fix",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:starters/dependency-sweeper/LOOP.md",
+      "target": "document:patterns/dependency-sweeper.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/dependency-sweeper/LOOP.md",
+      "target": "document:docs/safety.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/dependency-sweeper/LOOP.md",
+      "target": "file:templates/loop-budget.md.template",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:starters/dependency-sweeper/.claude/skills/dependency-triage/SKILL.md",
+      "target": "file:starters/dependency-sweeper/dependency-sweeper-state.md.example",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/dependency-sweeper/.codex/skills/dependency-triage/SKILL.md",
+      "target": "document:starters/dependency-sweeper/.claude/skills/dependency-triage/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/dependency-sweeper/.grok/skills/dependency-triage/SKILL.md",
+      "target": "document:starters/dependency-sweeper/.claude/skills/dependency-triage/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:starters/dependency-sweeper/.codex/agents/verifier.toml",
+      "target": "document:starters/dependency-sweeper/.claude/agents/loop-verifier.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/dependency-sweeper/.claude/agents/loop-verifier.md",
+      "target": "document:starters/dependency-sweeper/.claude/skills/dependency-triage/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/issue-triage/README.md",
+      "target": "document:patterns/issue-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/issue-triage/README.md",
+      "target": "document:docs/safety.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/issue-triage/README.md",
+      "target": "file:starters/issue-triage/issue-triage-state.md.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/issue-triage/README.md",
+      "target": "document:starters/issue-triage/LOOP.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/issue-triage/LOOP.md",
+      "target": "document:patterns/issue-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/issue-triage/LOOP.md",
+      "target": "document:patterns/daily-triage.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/issue-triage/LOOP.md",
+      "target": "document:examples/grok/issue-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/issue-triage/.claude/skills/issue-triage/SKILL.md",
+      "target": "file:starters/issue-triage/issue-triage-state.md.example",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/issue-triage/.claude/skills/issue-triage/SKILL.md",
+      "target": "document:patterns/daily-triage.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/issue-triage/.codex/skills/issue-triage/SKILL.md",
+      "target": "document:starters/issue-triage/.claude/skills/issue-triage/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/issue-triage/.grok/skills/issue-triage/SKILL.md",
+      "target": "document:starters/issue-triage/.claude/skills/issue-triage/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/issue-triage/.grok/skills/loop-verifier/SKILL.md",
+      "target": "document:starters/issue-triage/.claude/agents/loop-verifier.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:starters/issue-triage/.codex/agents/verifier.toml",
+      "target": "document:starters/issue-triage/.claude/agents/loop-verifier.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/issue-triage/.claude/agents/loop-verifier.md",
+      "target": "document:starters/issue-triage/.claude/skills/issue-triage/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-claude/.claude/agents/loop-verifier.md",
+      "target": "document:starters/ci-sweeper/.claude/agents/loop-verifier.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-claude/.claude/agents/loop-verifier.md",
+      "target": "document:starters/dependency-sweeper/.claude/agents/loop-verifier.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-claude/.claude/agents/loop-verifier.md",
+      "target": "document:starters/issue-triage/.claude/agents/loop-verifier.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "nodes": [
+    {
+      "id": "document:tools/loop-audit/CHANGELOG.md",
+      "type": "document",
+      "name": "CHANGELOG.md",
+      "filePath": "tools/loop-audit/CHANGELOG.md",
+      "summary": "记录 @cobusgreyling/loop-audit npm 包的版本变更历史，涵盖 L0–L3 评分 CLI、--suggest/--md 输出格式、loopActivity 检测及 npm 元数据优化等里程碑。",
+      "tags": [
+        "documentation",
+        "changelog",
+        "release-notes",
+        "loop-audit",
+        "version-history"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:tools/loop-audit/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "tools/loop-audit/README.md",
+      "summary": "loop-audit CLI 使用文档，说明 npx 安装运行、--json/--md/--suggest 选项、CI 退出码、npm 发布流程及 v1.4+ 审计信号与 L0–L3 级别定义。",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "cli",
+        "loop-readiness",
+        "getting-started"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:tools/loop-audit/package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "tools/loop-audit/package.json",
+      "summary": "loop-audit npm 包清单，定义 bin 入口 loop-audit、build/test/prepublishOnly 脚本、Node ≥18 引擎要求及 TypeScript 开发依赖，用于本地构建与公开发布。",
+      "tags": [
+        "configuration",
+        "npm",
+        "build-system",
+        "loop-audit",
+        "cli"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "type: module 与 bin 指向 dist/cli.js，发布 files 仅含 dist 与 README.md。"
+    },
+    {
+      "id": "config:tools/loop-audit/tsconfig.json",
+      "type": "config",
+      "name": "tsconfig.json",
+      "filePath": "tools/loop-audit/tsconfig.json",
+      "summary": "loop-audit TypeScript 编译配置，启用 strict 模式、NodeNext 模块解析，将 src/ 编译输出至 dist/ 并生成声明文件。",
+      "tags": [
+        "configuration",
+        "typescript",
+        "build-system",
+        "compiler-options"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:tools/loop-audit/CHANGELOG.md",
+      "target": "config:tools/loop-audit/package.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:tools/loop-audit/CHANGELOG.md",
+      "target": "file:tools/loop-audit/src/auditor.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:tools/loop-audit/CHANGELOG.md",
+      "target": "file:tools/loop-audit/test/auditor.test.mjs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:tools/loop-audit/README.md",
+      "target": "file:tools/loop-audit/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:tools/loop-audit/README.md",
+      "target": "file:tools/loop-audit/src/auditor.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:tools/loop-audit/README.md",
+      "target": "document:docs/loop-design-checklist.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:tools/loop-audit/README.md",
+      "target": "file:scripts/before-after-demo.sh",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:tools/loop-audit/README.md",
+      "target": "config:patterns/registry.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:tools/loop-audit/README.md",
+      "target": "config:tools/loop-audit/package.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:tools/loop-audit/package.json",
+      "target": "config:tools/loop-audit/tsconfig.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tools/loop-audit/package.json",
+      "target": "file:tools/loop-audit/src/cli.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tools/loop-audit/package.json",
+      "target": "file:tools/loop-audit/test/auditor.test.mjs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tools/loop-audit/package.json",
+      "target": "file:scripts/before-after-demo.sh",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tools/loop-audit/package.json",
+      "target": "document:tools/loop-audit/README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:tools/loop-audit/tsconfig.json",
+      "target": "file:tools/loop-audit/src/auditor.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tools/loop-audit/tsconfig.json",
+      "target": "file:tools/loop-audit/src/cli.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tools/loop-audit/tsconfig.json",
+      "target": "file:tools/loop-audit/src/reporter.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

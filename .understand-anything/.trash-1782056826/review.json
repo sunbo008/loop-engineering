@@ -1,0 +1,35 @@
+{
+  "issues": [],
+  "warnings": [
+    "Node 'config:.github/FUNDING.yml' has no edges (orphan)",
+    "Node 'file:scripts/upload-social-preview.sh' has no edges (orphan)"
+  ],
+  "stats": {
+    "totalNodes": 269,
+    "totalEdges": 783,
+    "totalLayers": 9,
+    "tourSteps": 11,
+    "nodeTypes": {
+      "file": 39,
+      "function": 29,
+      "pipeline": 7,
+      "step": 27,
+      "config": 36,
+      "document": 131
+    },
+    "edgeTypes": {
+      "contains": 56,
+      "exports": 10,
+      "imports": 4,
+      "calls": 32,
+      "triggers": 11,
+      "depends_on": 61,
+      "related": 151,
+      "documents": 412,
+      "configures": 33,
+      "defines_schema": 6,
+      "tested_by": 4,
+      "deploys": 3
+    }
+  }
+}

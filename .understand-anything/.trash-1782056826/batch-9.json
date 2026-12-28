@@ -1,0 +1,233 @@
+{
+  "nodes": [
+    {
+      "id": "document:examples/github-actions/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "examples/github-actions/README.md",
+      "summary": "GitHub Actions 示例目录文档，说明在无 TUI 会话下如何通过事件驱动与定时工作流收集上下文、更新状态文件，并将 agent 调用步骤接入 Codex、repository_dispatch 或自定义脚本。",
+      "tags": ["documentation", "github-actions", "examples", "agent-wiring", "ci-cd"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:examples/github-actions/changelog-drafter.yml",
+      "type": "config",
+      "name": "changelog-drafter.yml",
+      "filePath": "examples/github-actions/changelog-drafter.yml",
+      "summary": "Changelog Drafter 模式的示例 GitHub Actions 工作流：每日定时或手动触发，占位步骤提示生成 RELEASE_NOTES_DRAFT.md 并更新 changelog-drafter-state.md，可选在 tracking issue 上留言。",
+      "tags": ["configuration", "github-actions", "changelog-drafter", "scheduled", "example"],
+      "complexity": "simple",
+      "languageNotes": "示例工作流末尾含非 YAML 占位文本，部署前需清理。"
+    },
+    {
+      "id": "config:examples/github-actions/ci-sweeper.yml",
+      "type": "config",
+      "name": "ci-sweeper.yml",
+      "filePath": "examples/github-actions/ci-sweeper.yml",
+      "summary": "CI Sweeper 示例工作流：监听 main 分支上任意 workflow 失败事件，将失败上下文追加到 ci-sweeper-state.md，并预留 agent 分类失败、worktree 修复与开 PR 的调用点。",
+      "tags": ["configuration", "github-actions", "ci-sweeper", "event-driven", "example"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:examples/github-actions/daily-triage.yml",
+      "type": "config",
+      "name": "daily-triage.yml",
+      "filePath": "examples/github-actions/daily-triage.yml",
+      "summary": "Daily Triage 示例工作流：工作日 UTC 08:00 定时运行，通过 gh 收集近期 CI 运行、确保 STATE.md 存在，占位步骤调用 loop-triage skill 并上传状态制品。",
+      "tags": ["configuration", "github-actions", "daily-triage", "scheduled", "example"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:examples/github-actions/dependency-sweeper.yml",
+      "type": "config",
+      "name": "dependency-sweeper.yml",
+      "filePath": "examples/github-actions/dependency-sweeper.yml",
+      "summary": "Dependency Sweeper 示例工作流：每 6 小时定时触发，占位步骤提示运行 npm audit/outdated、在 worktree 中做 patch 级修复并更新 dependency-sweeper-state.md，major 升级需人工升级。",
+      "tags": ["configuration", "github-actions", "dependency-sweeper", "scheduled", "example"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:examples/github-actions/issue-triage.yml",
+      "type": "config",
+      "name": "issue-triage.yml",
+      "filePath": "examples/github-actions/issue-triage.yml",
+      "summary": "Issue Triage 示例工作流：工作日每 2 小时及 issue 打开/重开/加标签时触发，列出 open issues、维护 issue-triage-state.md，L1 阶段仅提案标签与优先级不自动应用。",
+      "tags": ["configuration", "github-actions", "issue-triage", "event-driven", "example"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:examples/github-actions/post-merge-cleanup.yml",
+      "type": "config",
+      "name": "post-merge-cleanup.yml",
+      "filePath": "examples/github-actions/post-merge-cleanup.yml",
+      "summary": "Post-Merge Cleanup 示例工作流：main 推送与夜间定时触发，列出近期 merge 并在 diff 中扫描 TODO/FIXME/remove after/deprecated 信号，将发现追加到 post-merge-state.md。",
+      "tags": ["configuration", "github-actions", "post-merge-cleanup", "event-driven", "example"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:examples/github-actions/pr-babysitter.yml",
+      "type": "config",
+      "name": "pr-babysitter.yml",
+      "filePath": "examples/github-actions/pr-babysitter.yml",
+      "summary": "PR Babysitter 示例工作流：每 15 分钟定时检查 open PR，占位步骤提示运行 pr-review-triage 并更新 pr-babysitter-state.md，首周禁止自动合并。",
+      "tags": ["configuration", "github-actions", "pr-babysitter", "scheduled", "example"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:examples/github-actions/README.md",
+      "target": "config:examples/github-actions/daily-triage.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/github-actions/README.md",
+      "target": "config:examples/github-actions/ci-sweeper.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/github-actions/README.md",
+      "target": "config:examples/github-actions/post-merge-cleanup.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/github-actions/README.md",
+      "target": "config:examples/github-actions/issue-triage.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/github-actions/README.md",
+      "target": "config:examples/github-actions/changelog-drafter.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/github-actions/README.md",
+      "target": "document:docs/safety.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:examples/github-actions/changelog-drafter.yml",
+      "target": "document:patterns/changelog-drafter.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:examples/github-actions/changelog-drafter.yml",
+      "target": "pipeline:.github/workflows/changelog-drafter.yml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:examples/github-actions/ci-sweeper.yml",
+      "target": "document:patterns/ci-sweeper.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:examples/github-actions/ci-sweeper.yml",
+      "target": "document:docs/safety.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:examples/github-actions/daily-triage.yml",
+      "target": "document:patterns/daily-triage.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:examples/github-actions/daily-triage.yml",
+      "target": "pipeline:.github/workflows/daily-triage.yml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:examples/github-actions/daily-triage.yml",
+      "target": "file:starters/minimal-loop/STATE.md.example",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:examples/github-actions/daily-triage.yml",
+      "target": "document:skills/loop-triage/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:examples/github-actions/daily-triage.yml",
+      "target": "document:examples/github-actions/README.md",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:examples/github-actions/dependency-sweeper.yml",
+      "target": "document:patterns/dependency-sweeper.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:examples/github-actions/issue-triage.yml",
+      "target": "document:patterns/issue-triage.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:examples/github-actions/issue-triage.yml",
+      "target": "file:starters/issue-triage/issue-triage-state.md.example",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:examples/github-actions/issue-triage.yml",
+      "target": "document:examples/grok/issue-triage.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:examples/github-actions/issue-triage.yml",
+      "target": "document:examples/github-actions/README.md",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:examples/github-actions/post-merge-cleanup.yml",
+      "target": "document:patterns/post-merge-cleanup.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:examples/github-actions/pr-babysitter.yml",
+      "target": "document:patterns/pr-babysitter.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

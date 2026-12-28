@@ -1,0 +1,300 @@
+{
+  "nodes": [
+    {
+      "id": "document:examples/claude-code/changelog-drafter.md",
+      "type": "document",
+      "name": "changelog-drafter.md",
+      "filePath": "examples/claude-code/changelog-drafter.md",
+      "summary": "Claude Code 变更日志起草循环的最小示例，展示如何通过 /loop 1d 调用 changelog-scan 与 draft-release-notes 技能，在 L1 阶段仅生成 RELEASE_NOTES_DRAFT.md 草稿并更新状态文件，发布需人工批准。",
+      "tags": [
+        "documentation",
+        "claude-code",
+        "loop-pattern",
+        "changelog-drafter",
+        "examples"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:examples/claude-code/ci-sweeper.md",
+      "type": "document",
+      "name": "ci-sweeper.md",
+      "filePath": "examples/claude-code/ci-sweeper.md",
+      "summary": "Claude Code CI 清扫循环示例，每 15 分钟运行 ci-triage 技能更新 ci-sweeper-state.md，先分类失败再在 worktree 中经 verifier 修复明确回归，最多 3 次尝试后升级基础设施与安全类失败。",
+      "tags": [
+        "documentation",
+        "claude-code",
+        "loop-pattern",
+        "ci-sweeper",
+        "examples"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:examples/claude-code/daily-triage.md",
+      "type": "document",
+      "name": "daily-triage.md",
+      "filePath": "examples/claude-code/daily-triage.md",
+      "summary": "Claude Code 日常分诊模式的完整操作指南，涵盖 L1 仅报告、L3+ 小范围自动修复、loop-triage 技能与 loop-verifier 子代理配置，以及 /goal 作为一次性替代方案。",
+      "tags": [
+        "documentation",
+        "claude-code",
+        "loop-pattern",
+        "daily-triage",
+        "examples"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:examples/claude-code/dependency-sweeper.md",
+      "type": "document",
+      "name": "dependency-sweeper.md",
+      "filePath": "examples/claude-code/dependency-sweeper.md",
+      "summary": "Claude Code 依赖清扫循环示例，每 6 小时运行 dependency-triage 技能进行补丁级更新，在 worktree 中经 verifier 验证，主版本与高严重 CVE 需人工升级。",
+      "tags": [
+        "documentation",
+        "claude-code",
+        "loop-pattern",
+        "dependency-sweeper",
+        "examples"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:examples/claude-code/issue-triage.md",
+      "type": "document",
+      "name": "issue-triage.md",
+      "filePath": "examples/claude-code/issue-triage.md",
+      "summary": "Claude Code Issue 分诊模式的详细指南，说明 L1 提议式分诊、loop-init 脚手架、状态文件 schema、L2 标签白名单，以及与 daily-triage 和 GitHub Actions 的协作方式。",
+      "tags": [
+        "documentation",
+        "claude-code",
+        "loop-pattern",
+        "issue-triage",
+        "examples"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:examples/claude-code/post-merge-cleanup.md",
+      "type": "document",
+      "name": "post-merge-cleanup.md",
+      "filePath": "examples/claude-code/post-merge-cleanup.md",
+      "summary": "Claude Code 合并后清理循环示例，每日运行 post-merge-scan 技能更新 post-merge-state.md，仅处理小修复并将大技术债开 ticket，denylist 路径变更需人工批准。",
+      "tags": [
+        "documentation",
+        "claude-code",
+        "loop-pattern",
+        "post-merge-cleanup",
+        "examples"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:examples/claude-code/pr-babysitter.md",
+      "type": "document",
+      "name": "pr-babysitter.md",
+      "filePath": "examples/claude-code/pr-babysitter.md",
+      "summary": "Claude Code PR 看护循环指南，展示 /loop 5m /babysit 或显式 triage 命令如何监控开放 PR 的 CI 与评审，在 worktree 中提议最小修复并经 verifier 批准后更新 pr-babysitter-state.md。",
+      "tags": [
+        "documentation",
+        "claude-code",
+        "loop-pattern",
+        "pr-babysitter",
+        "examples"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:examples/claude-code/changelog-drafter.md",
+      "target": "document:starters/changelog-drafter/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/changelog-drafter.md",
+      "target": "document:patterns/changelog-drafter.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/changelog-drafter.md",
+      "target": "document:starters/changelog-drafter/.claude/skills/changelog-scan/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/changelog-drafter.md",
+      "target": "document:starters/changelog-drafter/.claude/skills/draft-release-notes/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/ci-sweeper.md",
+      "target": "document:starters/ci-sweeper/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/ci-sweeper.md",
+      "target": "document:starters/ci-sweeper/.claude/skills/ci-triage/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/ci-sweeper.md",
+      "target": "document:patterns/ci-sweeper.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/daily-triage.md",
+      "target": "file:templates/SKILL.md.loop-triage",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/daily-triage.md",
+      "target": "file:templates/SKILL.md.verifier",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/daily-triage.md",
+      "target": "document:docs/primitives-matrix.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/daily-triage.md",
+      "target": "document:patterns/daily-triage.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/daily-triage.md",
+      "target": "document:starters/minimal-loop-claude/README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/dependency-sweeper.md",
+      "target": "document:patterns/dependency-sweeper.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/dependency-sweeper.md",
+      "target": "document:starters/dependency-sweeper/README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/issue-triage.md",
+      "target": "document:patterns/issue-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/issue-triage.md",
+      "target": "document:docs/primitives-matrix.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/issue-triage.md",
+      "target": "config:examples/github-actions/issue-triage.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/issue-triage.md",
+      "target": "file:templates/SKILL.md.issue-triage",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/issue-triage.md",
+      "target": "file:templates/SKILL.md.verifier",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/issue-triage.md",
+      "target": "document:examples/claude-code/daily-triage.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/issue-triage.md",
+      "target": "document:starters/issue-triage/README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/post-merge-cleanup.md",
+      "target": "document:starters/post-merge-cleanup/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/post-merge-cleanup.md",
+      "target": "document:patterns/post-merge-cleanup.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/post-merge-cleanup.md",
+      "target": "document:starters/post-merge-cleanup/.claude/skills/post-merge-scan/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/pr-babysitter.md",
+      "target": "document:starters/pr-babysitter/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/pr-babysitter.md",
+      "target": "document:patterns/pr-babysitter.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:examples/claude-code/pr-babysitter.md",
+      "target": "file:starters/pr-babysitter/pr-babysitter-state.md.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

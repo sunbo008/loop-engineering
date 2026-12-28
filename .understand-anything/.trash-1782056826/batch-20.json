@@ -1,0 +1,801 @@
+{
+  "nodes": [
+    {
+      "id": "document:starters/minimal-loop-claude/.claude/skills/loop-triage/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/minimal-loop-claude/.claude/skills/loop-triage/SKILL.md",
+      "summary": "Claude Code 版 loop-triage 技能定义，指导代理分诊 CI 失败、Issue 与近期变更，输出高优先级、观察项、噪声与状态更新四段式 Markdown 报告，供 L1 仅报告循环写入 STATE.md。",
+      "tags": [
+        "documentation",
+        "claude-code",
+        "loop-triage",
+        "daily-triage",
+        "starter"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/minimal-loop-claude/LOOP.md",
+      "type": "document",
+      "name": "LOOP.md",
+      "filePath": "starters/minimal-loop-claude/LOOP.md",
+      "summary": "Minimal Loop（Claude Code）团队循环配置文档，定义 Daily Triage 1d L1 调度、人工门禁、worktree 隔离、MCP 连接器范围与零子代理预算，并链接 daily-triage 模式与设计清单。",
+      "tags": [
+        "documentation",
+        "claude-code",
+        "loop-config",
+        "daily-triage",
+        "l1-report-only"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/minimal-loop-claude/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "starters/minimal-loop-claude/README.md",
+      "summary": "Claude Code 最小循环 starter 快速入门，说明如何复制 loop-triage 技能、verifier 代理与 STATE/LOOP 模板，以 /loop 1d 启动 L1 仅报告分诊并在校准后升级 L2。",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "claude-code",
+        "starter",
+        "daily-triage"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:starters/minimal-loop-claude/STATE.md.example",
+      "type": "file",
+      "name": "STATE.md.example",
+      "filePath": "starters/minimal-loop-claude/STATE.md.example",
+      "summary": "Claude Code minimal-loop 状态文件示例模板，提供高优先级、观察列表、噪声分区与上次运行时间戳骨架，复制为 STATE.md 后作为循环跨运行记忆中枢。",
+      "tags": [
+        "starter",
+        "state-spine",
+        "template",
+        "daily-triage",
+        "l1-report-only"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:starters/minimal-loop-codex/.codex/agents/verifier.toml",
+      "type": "config",
+      "name": "verifier.toml",
+      "filePath": "starters/minimal-loop-codex/.codex/agents/verifier.toml",
+      "summary": "Codex minimal-loop 的 checker 子代理配置，定义 maker/checker 分离下的范围、意图、测试与风险五项验收清单，默认 REJECT 直至证据充分，用于 L2+ 自动修复门禁。",
+      "tags": [
+        "configuration",
+        "codex",
+        "verifier",
+        "maker-checker",
+        "starter"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/minimal-loop-codex/.codex/skills/loop-triage/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/minimal-loop-codex/.codex/skills/loop-triage/SKILL.md",
+      "summary": "Codex 版 loop-triage 技能，与 Claude/Grok 变体内容一致，指导每日分诊并生成结构化 findings 报告，供 Codex Automation 读取 STATE.md 后追加优先级条目。",
+      "tags": [
+        "documentation",
+        "codex",
+        "loop-triage",
+        "daily-triage",
+        "starter"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/minimal-loop-codex/LOOP.md",
+      "type": "document",
+      "name": "LOOP.md",
+      "filePath": "starters/minimal-loop-codex/LOOP.md",
+      "summary": "Minimal Loop（Codex）循环配置，记录 Daily Triage 1d L1 状态、人工门禁、worktree 与 MCP 策略及预算约束，供团队在 Codex Automations 旁共享运行规范。",
+      "tags": [
+        "documentation",
+        "codex",
+        "loop-config",
+        "daily-triage",
+        "l1-report-only"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/minimal-loop-codex/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "starters/minimal-loop-codex/README.md",
+      "summary": "Codex 最小循环 starter 指南，涵盖技能与 verifier.toml 复制步骤、Codex Automation 字段配置、首周仅报告策略及后续启用 minimal-fix 的 L2 升级路径。",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "codex",
+        "starter",
+        "daily-triage"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:starters/minimal-loop-codex/STATE.md.example",
+      "type": "file",
+      "name": "STATE.md.example",
+      "filePath": "starters/minimal-loop-codex/STATE.md.example",
+      "summary": "Codex minimal-loop 状态模板，与 Claude 变体结构相同，提供分诊结果分区与运行日志占位，复制为 STATE.md 供 Automation 与人工晨读共用。",
+      "tags": [
+        "starter",
+        "state-spine",
+        "template",
+        "codex",
+        "daily-triage"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/minimal-loop/.grok/skills/loop-triage/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/minimal-loop/.grok/skills/loop-triage/SKILL.md",
+      "summary": "Grok 版 loop-triage 技能，定义输入源、四段式输出格式与简洁分诊规则，是 Grok TUI /loop 1d 日常分诊循环的核心可调用技能。",
+      "tags": [
+        "documentation",
+        "grok",
+        "loop-triage",
+        "daily-triage",
+        "starter"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/minimal-loop/LOOP.md",
+      "type": "document",
+      "name": "LOOP.md",
+      "filePath": "starters/minimal-loop/LOOP.md",
+      "summary": "Grok minimal-loop 循环配置，列出 Daily Triage 1d L1 调度、人工门禁、loop-budget 与 loop-run-log 预算约束及 loop-cost 估算命令，并链接 daily-triage 模式文档。",
+      "tags": [
+        "documentation",
+        "grok",
+        "loop-config",
+        "daily-triage",
+        "budget"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/minimal-loop/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "starters/minimal-loop/README.md",
+      "summary": "Grok 默认 minimal-loop starter 入口，说明复制 loop-triage 与 STATE 模板、启动 /loop 1d 仅报告分诊，并交叉引用 Claude Code 与 Codex 专用 starter 变体。",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "grok",
+        "starter",
+        "daily-triage"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:starters/minimal-loop/STATE.md.example",
+      "type": "file",
+      "name": "STATE.md.example",
+      "filePath": "starters/minimal-loop/STATE.md.example",
+      "summary": "Grok minimal-loop 状态文件示例，提供高优先级、观察与噪声分区模板，作为 loop-triage 技能跨运行持久化输出的默认落盘格式。",
+      "tags": [
+        "starter",
+        "state-spine",
+        "template",
+        "grok",
+        "daily-triage"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/post-merge-cleanup/.claude/agents/loop-verifier.md",
+      "type": "document",
+      "name": "loop-verifier.md",
+      "filePath": "starters/post-merge-cleanup/.claude/agents/loop-verifier.md",
+      "summary": "Post-Merge Cleanup starter 的 Claude Code verifier 子代理定义，执行范围、意图、测试、防作弊与风险五项检查，输出 APPROVE/REJECT/ESCALATE_HUMAN 裁决以保护 L2 小修复质量。",
+      "tags": [
+        "documentation",
+        "claude-code",
+        "verifier",
+        "maker-checker",
+        "post-merge-cleanup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/post-merge-cleanup/.claude/skills/post-merge-scan/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/post-merge-cleanup/.claude/skills/post-merge-scan/SKILL.md",
+      "summary": "Claude Code 版 post-merge-scan 技能，扫描近 7 天合并到 main 的 PR，识别 TODO、废弃 API、断链与过期 feature flag，并按风险与工作量建议 minimal-fix 或开 ticket。",
+      "tags": [
+        "documentation",
+        "claude-code",
+        "post-merge-scan",
+        "post-merge-cleanup",
+        "starter"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:starters/post-merge-cleanup/.codex/agents/verifier.toml",
+      "type": "config",
+      "name": "verifier.toml",
+      "filePath": "starters/post-merge-cleanup/.codex/agents/verifier.toml",
+      "summary": "Post-Merge Cleanup Codex verifier 代理配置，与 Claude loop-verifier 语义对齐，在合并后清理循环的 worktree 修复路径上充当独立 checker 门禁。",
+      "tags": [
+        "configuration",
+        "codex",
+        "verifier",
+        "post-merge-cleanup",
+        "starter"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/post-merge-cleanup/.codex/skills/post-merge-scan/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/post-merge-cleanup/.codex/skills/post-merge-scan/SKILL.md",
+      "summary": "Codex 版 post-merge-scan 技能，与 Claude/Grok 变体一致，为合并后清理循环生成按 PR 分组的 follow-up 清单并约束大重构须升级人工。",
+      "tags": [
+        "documentation",
+        "codex",
+        "post-merge-scan",
+        "post-merge-cleanup",
+        "starter"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/post-merge-cleanup/.grok/skills/post-merge-scan/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/post-merge-cleanup/.grok/skills/post-merge-scan/SKILL.md",
+      "summary": "Grok 版 post-merge-scan 技能，定义每合并 PR 的输出 schema 与 TODO/废弃/断链/flag 扫描规则，供 /loop 1d 非高峰时段运行的清理循环调用。",
+      "tags": [
+        "documentation",
+        "grok",
+        "post-merge-scan",
+        "post-merge-cleanup",
+        "starter"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/post-merge-cleanup/LOOP.md",
+      "type": "document",
+      "name": "LOOP.md",
+      "filePath": "starters/post-merge-cleanup/LOOP.md",
+      "summary": "Post-Merge Cleanup 循环配置，设定 1d L1 首周仅报告、架构债务与 feature flag 人工门禁、L2 最多 2 次子代理及非高峰运行窗口，并链接 post-merge-cleanup 模式。",
+      "tags": [
+        "documentation",
+        "loop-config",
+        "post-merge-cleanup",
+        "l1-report-only",
+        "starter"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:starters/post-merge-cleanup/post-merge-state.md.example",
+      "type": "file",
+      "name": "post-merge-state.md.example",
+      "filePath": "starters/post-merge-cleanup/post-merge-state.md.example",
+      "summary": "合并后清理状态文件示例，跟踪待处理 follow-up、14 天内已完成项、人工延期决策及 auth/payments/infra denylist 路径，复制为 post-merge-state.md 供循环更新。",
+      "tags": [
+        "starter",
+        "state-spine",
+        "template",
+        "post-merge-cleanup",
+        "denylist"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/post-merge-cleanup/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "starters/post-merge-cleanup/README.md",
+      "summary": "Post-Merge Cleanup starter 快速入门，支持 loop-init 一键脚手架或手动复制 Grok 技能与状态模板，说明 /loop 1d 扫描合并并强调小修复与 denylist 安全约束。",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "post-merge-cleanup",
+        "starter",
+        "grok"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/pr-babysitter/.claude/agents/loop-verifier.md",
+      "type": "document",
+      "name": "loop-verifier.md",
+      "filePath": "starters/pr-babysitter/.claude/agents/loop-verifier.md",
+      "summary": "PR Babysitter starter 的 Claude Code verifier 子代理，在 PR 看护循环提议 minimal-fix 或 rebase 后独立验证范围与测试，默认拒绝直至证据充分。",
+      "tags": [
+        "documentation",
+        "claude-code",
+        "verifier",
+        "pr-babysitter",
+        "maker-checker"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/pr-babysitter/.claude/skills/pr-review-triage/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/pr-babysitter/.claude/skills/pr-review-triage/SKILL.md",
+      "summary": "Claude Code 版 pr-review-triage 技能，按 PR 报告 CI 状态、评审意见、阻塞评论与 merge readiness，并建议 none/minimal-fix/rebase/escalate-human 等循环动作。",
+      "tags": [
+        "documentation",
+        "claude-code",
+        "pr-review-triage",
+        "pr-babysitter",
+        "starter"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:starters/pr-babysitter/.codex/agents/verifier.toml",
+      "type": "config",
+      "name": "verifier.toml",
+      "filePath": "starters/pr-babysitter/.codex/agents/verifier.toml",
+      "summary": "PR Babysitter Codex verifier 配置，定义 checker 验收清单与 REJECT 默认立场，供 Codex 环境下 PR 看护循环在 worktree 中验证提议修复时使用。",
+      "tags": [
+        "configuration",
+        "codex",
+        "verifier",
+        "pr-babysitter",
+        "starter"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:starters/pr-babysitter/.codex/skills/pr-review-triage/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "starters/pr-babysitter/.codex/skills/pr-review-triage/SKILL.md",
+      "summary": "Codex 版 pr-review-triage 技能，与 Claude 变体一致，评估开放 PR 的 CI、审批与阻塞评论，遵守项目 required checks 策略并识别超 4 天 idle 需人工接手的情况。",
+      "tags": [
+        "documentation",
+        "codex",
+        "pr-review-triage",
+        "pr-babysitter",
+        "starter"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:starters/minimal-loop-claude/README.md",
+      "target": "document:starters/minimal-loop-claude/.claude/skills/loop-triage/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-claude/README.md",
+      "target": "document:starters/minimal-loop-claude/LOOP.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-claude/README.md",
+      "target": "file:starters/minimal-loop-claude/STATE.md.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-claude/README.md",
+      "target": "document:patterns/daily-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-claude/README.md",
+      "target": "document:docs/loop-design-checklist.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-claude/README.md",
+      "target": "document:examples/claude-code/daily-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-claude/README.md",
+      "target": "document:starters/minimal-loop-claude/.claude/agents/loop-verifier.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-claude/README.md",
+      "target": "file:templates/SKILL.md.minimal-fix",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-claude/LOOP.md",
+      "target": "document:patterns/daily-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-claude/LOOP.md",
+      "target": "document:docs/loop-design-checklist.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-claude/LOOP.md",
+      "target": "document:docs/safety.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-claude/.claude/skills/loop-triage/SKILL.md",
+      "target": "document:skills/loop-triage/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-claude/.claude/skills/loop-triage/SKILL.md",
+      "target": "file:templates/SKILL.md.loop-triage",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-claude/.claude/skills/loop-triage/SKILL.md",
+      "target": "document:starters/minimal-loop-codex/.codex/skills/loop-triage/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-claude/.claude/skills/loop-triage/SKILL.md",
+      "target": "document:starters/minimal-loop/.grok/skills/loop-triage/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:starters/minimal-loop-claude/STATE.md.example",
+      "target": "file:templates/STATE.md.template",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-codex/README.md",
+      "target": "document:starters/minimal-loop-codex/.codex/skills/loop-triage/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-codex/README.md",
+      "target": "config:starters/minimal-loop-codex/.codex/agents/verifier.toml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-codex/README.md",
+      "target": "document:starters/minimal-loop-codex/LOOP.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-codex/README.md",
+      "target": "file:starters/minimal-loop-codex/STATE.md.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-codex/README.md",
+      "target": "document:patterns/daily-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-codex/README.md",
+      "target": "document:examples/codex/daily-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-codex/README.md",
+      "target": "document:docs/loop-design-checklist.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-codex/LOOP.md",
+      "target": "document:patterns/daily-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-codex/LOOP.md",
+      "target": "document:docs/loop-design-checklist.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop-codex/LOOP.md",
+      "target": "document:docs/safety.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:starters/minimal-loop-codex/.codex/agents/verifier.toml",
+      "target": "file:templates/SKILL.md.verifier",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:starters/minimal-loop-codex/STATE.md.example",
+      "target": "file:templates/STATE.md.template",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop/README.md",
+      "target": "document:starters/minimal-loop/.grok/skills/loop-triage/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop/README.md",
+      "target": "file:starters/minimal-loop/STATE.md.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop/README.md",
+      "target": "document:starters/minimal-loop/LOOP.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop/README.md",
+      "target": "document:starters/minimal-loop-claude/README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop/README.md",
+      "target": "document:starters/minimal-loop-codex/README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop/README.md",
+      "target": "document:patterns/daily-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop/README.md",
+      "target": "document:docs/loop-design-checklist.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop/LOOP.md",
+      "target": "document:patterns/daily-triage.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop/LOOP.md",
+      "target": "document:docs/loop-design-checklist.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop/LOOP.md",
+      "target": "document:loop-budget.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/minimal-loop/LOOP.md",
+      "target": "document:loop-run-log.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:starters/minimal-loop/STATE.md.example",
+      "target": "file:templates/STATE.md.template",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/post-merge-cleanup/README.md",
+      "target": "document:patterns/post-merge-cleanup.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/post-merge-cleanup/README.md",
+      "target": "document:starters/post-merge-cleanup/.grok/skills/post-merge-scan/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/post-merge-cleanup/README.md",
+      "target": "file:starters/post-merge-cleanup/post-merge-state.md.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/post-merge-cleanup/README.md",
+      "target": "document:starters/post-merge-cleanup/LOOP.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/post-merge-cleanup/README.md",
+      "target": "document:docs/safety.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/post-merge-cleanup/README.md",
+      "target": "document:examples/claude-code/post-merge-cleanup.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/post-merge-cleanup/LOOP.md",
+      "target": "document:patterns/post-merge-cleanup.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/post-merge-cleanup/.claude/skills/post-merge-scan/SKILL.md",
+      "target": "document:starters/post-merge-cleanup/.codex/skills/post-merge-scan/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/post-merge-cleanup/.claude/skills/post-merge-scan/SKILL.md",
+      "target": "document:starters/post-merge-cleanup/.grok/skills/post-merge-scan/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/post-merge-cleanup/.claude/skills/post-merge-scan/SKILL.md",
+      "target": "document:patterns/post-merge-cleanup.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/post-merge-cleanup/.claude/skills/post-merge-scan/SKILL.md",
+      "target": "document:skills/minimal-fix/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/post-merge-cleanup/.claude/agents/loop-verifier.md",
+      "target": "document:skills/loop-verifier/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:starters/post-merge-cleanup/.codex/agents/verifier.toml",
+      "target": "file:templates/SKILL.md.verifier",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:starters/post-merge-cleanup/post-merge-state.md.example",
+      "target": "document:patterns/post-merge-cleanup.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/pr-babysitter/.claude/skills/pr-review-triage/SKILL.md",
+      "target": "document:starters/pr-babysitter/.codex/skills/pr-review-triage/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/pr-babysitter/.claude/skills/pr-review-triage/SKILL.md",
+      "target": "document:patterns/pr-babysitter.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/pr-babysitter/.claude/skills/pr-review-triage/SKILL.md",
+      "target": "document:skills/minimal-fix/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:starters/pr-babysitter/.claude/agents/loop-verifier.md",
+      "target": "document:skills/loop-verifier/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:starters/pr-babysitter/.codex/agents/verifier.toml",
+      "target": "file:templates/SKILL.md.verifier",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:starters/pr-babysitter/.codex/skills/pr-review-triage/SKILL.md",
+      "target": "document:patterns/pr-babysitter.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

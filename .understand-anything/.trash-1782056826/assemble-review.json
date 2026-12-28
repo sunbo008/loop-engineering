@@ -1,0 +1,17 @@
+{
+  "fixedSectionOk": true,
+  "nodesRecovered": 0,
+  "edgesRestored": 79,
+  "crossBatchEdgesAdded": 0,
+  "typesRemapped": 0,
+  "complexityRemapped": 0,
+  "notes": [
+    "Merge script 'Fixed' section is reasonable: 2 tested_by edge direction flips only; no systemic ID normalization was needed beyond prefix mismatches.",
+    "All 79 dropped edges were recovered by remapping file: targets to document:/config:/pipeline: prefixes to match actual node IDs (54 file→document, 16 file→config, 5 file→pipeline, 2 document→config).",
+    "Breakdown of restored edges: 52 documents, 13 depends_on, 4 related, 3 deploys, 3 configures, 2 triggers, 2 tested_by.",
+    "No nodes lacked IDs, had unknown types, or had unmapped complexity values in batch files.",
+    "Import map cross-batch checks passed: cli.ts→auditor.ts/reporter.ts and loop-cost cli→estimator imports edges already present.",
+    "Final graph: 269 nodes, 783 edges (704 post-merge + 79 restored); zero dangling edge references.",
+    "783 vs original 781 batch edges: +2 from tested_by direction flips applied by merge script."
+  ]
+}

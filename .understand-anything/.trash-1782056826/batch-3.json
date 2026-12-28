@@ -1,0 +1,162 @@
+{
+  "nodes": [
+    {
+      "id": "config:.github/FUNDING.yml",
+      "type": "config",
+      "name": "FUNDING.yml",
+      "filePath": ".github/FUNDING.yml",
+      "summary": "GitHub 赞助配置文件，将仓库的 Funding 链接指向维护者 cobusgreyling 的 GitHub 账户。",
+      "tags": ["configuration", "github", "funding", "sponsorship"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.github/PULL_REQUEST_TEMPLATE.md",
+      "type": "document",
+      "name": "PULL_REQUEST_TEMPLATE.md",
+      "filePath": ".github/PULL_REQUEST_TEMPLATE.md",
+      "summary": "Pull Request 默认模板，通过结构化清单强制贡献者遵循模式注册、文档链接、安全引用与 loop-audit 验证等仓库质量标准。",
+      "tags": ["documentation", "pull-request", "contributing", "quality-gate"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:.github/dependabot.yml",
+      "type": "config",
+      "name": "dependabot.yml",
+      "filePath": ".github/dependabot.yml",
+      "summary": "Dependabot 自动化依赖更新配置，每周扫描 tools/loop-audit 与 tools/loop-init 的 npm 包以及仓库根目录的 GitHub Actions 版本。",
+      "tags": ["configuration", "dependabot", "dependency-management", "ci-cd"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.github/ruleset-main-protection.json",
+      "type": "config",
+      "name": "ruleset-main-protection.json",
+      "filePath": ".github/ruleset-main-protection.json",
+      "summary": "GitHub 分支保护规则集定义，对默认分支启用删除/非快进保护，并强制 validate 与 audit 两项 CI 状态检查通过后方可合并。",
+      "tags": ["configuration", "branch-protection", "security", "ci-cd"],
+      "complexity": "moderate",
+      "languageNotes": "JSON 格式的 GitHub Ruleset API 导出，通过 required_status_checks 上下文名称与 CI 工作流绑定。"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:.github/PULL_REQUEST_TEMPLATE.md",
+      "target": "document:CONTRIBUTING.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.github/PULL_REQUEST_TEMPLATE.md",
+      "target": "document:templates/pattern-template.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.github/PULL_REQUEST_TEMPLATE.md",
+      "target": "config:patterns/registry.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.github/PULL_REQUEST_TEMPLATE.md",
+      "target": "document:README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.github/PULL_REQUEST_TEMPLATE.md",
+      "target": "document:patterns/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.github/PULL_REQUEST_TEMPLATE.md",
+      "target": "document:starters/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.github/PULL_REQUEST_TEMPLATE.md",
+      "target": "file:docs/index.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.github/PULL_REQUEST_TEMPLATE.md",
+      "target": "document:docs/safety.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.github/PULL_REQUEST_TEMPLATE.md",
+      "target": "file:tools/loop-audit/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:.github/dependabot.yml",
+      "target": "config:tools/loop-audit/package.json",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.github/dependabot.yml",
+      "target": "config:tools/loop-init/package.json",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.github/dependabot.yml",
+      "target": "pipeline:.github/workflows/audit.yml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.github/dependabot.yml",
+      "target": "pipeline:.github/workflows/validate-patterns.yml",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.github/ruleset-main-protection.json",
+      "target": "pipeline:.github/workflows/validate-patterns.yml",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.github/ruleset-main-protection.json",
+      "target": "pipeline:.github/workflows/audit.yml",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:.github/PULL_REQUEST_TEMPLATE.md",
+      "target": "config:.github/ruleset-main-protection.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:.github/dependabot.yml",
+      "target": "config:.github/ruleset-main-protection.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

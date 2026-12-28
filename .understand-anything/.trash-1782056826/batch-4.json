@@ -1,0 +1,154 @@
+{
+  "nodes": [
+    {
+      "id": "document:.github/ISSUE_TEMPLATE/bug-report.md",
+      "type": "document",
+      "name": "bug-report.md",
+      "filePath": ".github/ISSUE_TEMPLATE/bug-report.md",
+      "summary": "GitHub 缺陷报告 Issue 模板，用于报告参考文档、starter、loop-audit 或文档中的错误与审计结果异常，并引导提交者提供复现步骤、环境与 loop-audit 输出。",
+      "tags": ["documentation", "issue-template", "bug-report", "loop-audit", "contributor-guide"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.github/ISSUE_TEMPLATE/config.yml",
+      "type": "config",
+      "name": "config.yml",
+      "filePath": ".github/ISSUE_TEMPLATE/config.yml",
+      "summary": "GitHub Issue 模板全局配置：禁用空白 Issue、定义 Discussions 与文档站点联系链接，并预注册 pattern-request、story、tooling、docs 等标签供各模板使用。",
+      "tags": ["configuration", "github-issues", "labels", "contributor-guide", "community"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.github/ISSUE_TEMPLATE/pattern-request.md",
+      "type": "document",
+      "name": "pattern-request.md",
+      "filePath": ".github/ISSUE_TEMPLATE/pattern-request.md",
+      "summary": "GitHub 模式请求 Issue 模板，引导贡献者描述新 loop 模式的名称、问题域、节奏、风险等级与人工门禁，并说明接受后将转化为 patterns 文档、registry 条目与 starter。",
+      "tags": ["documentation", "issue-template", "pattern-request", "contributor-guide", "patterns"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.github/ISSUE_TEMPLATE/share-story.md",
+      "type": "document",
+      "name": "share-story.md",
+      "filePath": ".github/ISSUE_TEMPLATE/share-story.md",
+      "summary": "GitHub 生产故事分享 Issue 模板，收集真实 loop 工程经验（含失败案例），要求填写所用模式、成果指标、可执行教训与当前无人值守运行级别。",
+      "tags": ["documentation", "issue-template", "story", "contributor-guide", "failure-stories"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:.github/ISSUE_TEMPLATE/config.yml",
+      "target": "document:.github/ISSUE_TEMPLATE/bug-report.md",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.github/ISSUE_TEMPLATE/config.yml",
+      "target": "document:.github/ISSUE_TEMPLATE/pattern-request.md",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.github/ISSUE_TEMPLATE/config.yml",
+      "target": "document:.github/ISSUE_TEMPLATE/share-story.md",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:.github/ISSUE_TEMPLATE/bug-report.md",
+      "target": "document:docs/safety.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.github/ISSUE_TEMPLATE/bug-report.md",
+      "target": "document:docs/failure-modes.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.github/ISSUE_TEMPLATE/bug-report.md",
+      "target": "document:tools/loop-audit/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.github/ISSUE_TEMPLATE/pattern-request.md",
+      "target": "document:patterns/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.github/ISSUE_TEMPLATE/pattern-request.md",
+      "target": "config:patterns/registry.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.github/ISSUE_TEMPLATE/pattern-request.md",
+      "target": "document:starters/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.github/ISSUE_TEMPLATE/pattern-request.md",
+      "target": "document:stories/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.github/ISSUE_TEMPLATE/pattern-request.md",
+      "target": "document:templates/pattern-template.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.github/ISSUE_TEMPLATE/share-story.md",
+      "target": "document:stories/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.github/ISSUE_TEMPLATE/share-story.md",
+      "target": "document:patterns/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.github/ISSUE_TEMPLATE/bug-report.md",
+      "target": "document:.github/ISSUE_TEMPLATE/pattern-request.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.github/ISSUE_TEMPLATE/bug-report.md",
+      "target": "document:.github/ISSUE_TEMPLATE/share-story.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.github/ISSUE_TEMPLATE/pattern-request.md",
+      "target": "document:.github/ISSUE_TEMPLATE/share-story.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

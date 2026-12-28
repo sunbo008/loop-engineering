@@ -1,0 +1,185 @@
+{
+  "nodes": [
+    {
+      "id": "document:tools/loop-init/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "tools/loop-init/README.md",
+      "summary": "loop-init CLI 使用文档，说明通过 npx 按 pattern 与 tool（grok/claude/codex）脚手架化 loop 工程 starter，涵盖七种模式、默认 state 文件、L2 附加模板及与 loop-audit、loop-cost 的配套工作流。",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "cli",
+        "scaffold",
+        "getting-started"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:tools/loop-init/package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "tools/loop-init/package.json",
+      "summary": "@cobusgreyling/loop-init npm 包清单，定义 loop-init bin 入口、bundle/build/test 脚本链、发布 files（dist、starters、templates）及 Node ≥18 引擎要求。",
+      "tags": [
+        "configuration",
+        "npm",
+        "build-system",
+        "loop-init",
+        "cli"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "build 先执行 bundle-assets 再 tsc；prepublishOnly 强制跑 test 确保发布前 bundle 与编译通过。"
+    },
+    {
+      "id": "config:tools/loop-init/registry.yaml",
+      "type": "config",
+      "name": "registry.yaml",
+      "filePath": "tools/loop-init/registry.yaml",
+      "summary": "七种 loop 模式的机器可读注册表，记录 id、目标、节奏、风险、工具、技能、starter 路径、week_one_mode 及 token 成本上限，供 loop-audit、loop-cost 与脚手架工具共享。",
+      "tags": [
+        "configuration",
+        "pattern-registry",
+        "schema-definition",
+        "cost-tracking",
+        "loop-patterns"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:tools/loop-init/tsconfig.json",
+      "type": "config",
+      "name": "tsconfig.json",
+      "filePath": "tools/loop-init/tsconfig.json",
+      "summary": "loop-init TypeScript 编译配置，启用 strict 与 NodeNext 模块解析，将 src/ 编译至 dist/ 并生成 .d.ts 声明文件。",
+      "tags": [
+        "configuration",
+        "typescript",
+        "build-system",
+        "compiler-options"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:tools/loop-init/README.md",
+      "target": "file:tools/loop-init/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:tools/loop-init/README.md",
+      "target": "config:tools/loop-init/package.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:tools/loop-init/README.md",
+      "target": "document:docs/RELEASE.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:tools/loop-init/README.md",
+      "target": "file:tools/loop-audit/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:tools/loop-init/README.md",
+      "target": "file:tools/loop-cost/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:tools/loop-init/README.md",
+      "target": "config:patterns/registry.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:tools/loop-init/package.json",
+      "target": "config:tools/loop-init/tsconfig.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tools/loop-init/package.json",
+      "target": "file:tools/loop-init/src/cli.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tools/loop-init/package.json",
+      "target": "file:tools/loop-init/scripts/bundle-assets.mjs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tools/loop-init/package.json",
+      "target": "file:tools/loop-init/test/cli.test.mjs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tools/loop-init/package.json",
+      "target": "document:tools/loop-init/README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:tools/loop-init/registry.yaml",
+      "target": "config:patterns/registry.yaml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tools/loop-init/registry.yaml",
+      "target": "file:tools/loop-init/src/cli.ts",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "config:tools/loop-init/registry.yaml",
+      "target": "file:tools/loop-audit/src/auditor.ts",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "config:tools/loop-init/registry.yaml",
+      "target": "file:tools/loop-cost/src/estimator.ts",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "config:tools/loop-init/registry.yaml",
+      "target": "file:tools/loop-init/scripts/bundle-assets.mjs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tools/loop-init/tsconfig.json",
+      "target": "file:tools/loop-init/src/cli.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}
